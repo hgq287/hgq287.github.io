@@ -1,8 +1,8 @@
 ---
 slug: "cloud-run-cost-defense-armor-cdn"
-title: "Cloud Run cost defense: Armor, CDN, and locked ingress"
+title: "Stopping bot traffic from running up your Cloud Run bill: Cloud Armor, CDN, and locked-down ingress"
 date: "2026-05-13"
-excerpt: "How we cut scanner noise before it burns Cloud Run budget: Cloud Armor at the LB, CDN negative caching, and no public *.run.app bypass."
+excerpt: "How we stopped scanner traffic from eating our Cloud Run budget: Cloud Armor at the load balancer, CDN caching for 404s, and no public back door through *.run.app."
 tags:
   - Cloud Run
   - Cloud Armor
@@ -12,112 +12,117 @@ tags:
   - Cost optimization
 ---
 
-## Why the bill jumps
+## Why the bill jumped
 
-Cloud Run billing spiked. Logs Explorer showed the usual scanner noise:
+Our Cloud Run bill spiked. Logs Explorer showed the usual scanner traffic:
 
 - `GET /wp-login.php`
 - `GET /wp-admin/setup-config.php`
 - `GET /.env`
 
-The app is **Next.js**, not WordPress. No PHP on the stack. Every probe still returns **404**, and you still pay for it.
+The app is Next.js, not WordPress, and there's no PHP anywhere. Every one of those requests returned a 404, and we still paid for every one.
 
-Cloud Run bills **requests** and **instance time** (CPU/memory while instances handle concurrency). A scanner does not need a real page. Enough parallel junk can:
+Cloud Run charges for requests and for instance time (CPU and memory while instances are handling requests). A scanner doesn't need to find a real page to cost you money. Enough junk requests at once can:
 
-- **Raise concurrency** and keep instances busy on cheap 404s.
-- **Trigger autoscaling** and cold starts when bursts outrun idle capacity.
+- Keep instances busy serving cheap 404s.
+- Trigger autoscaling and cold starts when bursts arrive faster than idle instances can handle them.
 
-Next.js middleware can block some of this, but it still burns **container CPU**. Cheaper to cut noise at the **load balancer**: deny obvious paths before Cloud Run sees them, and let the **CDN cache 404s** so repeat probes skip the origin.
+Next.js middleware can block some of this, but it still uses container CPU to do it. It's cheaper to stop the noise at the load balancer, before Cloud Run ever sees it, and to let the CDN cache 404s so repeated probes never reach the app.
 
-## Architecture: three layers
+## The setup: three layers
 
 ![Cloud Armor, CDN, and Cloud Run defense layers](/images/systems/cloud-run-edge-defense.svg)
 
-Requests hit the external HTTPS load balancer first. Cloud Armor evaluates policy there, so blocked requests are denied before they reach Cloud Run. Allowed requests then pass through Cloud CDN. Cache hits are served from the edge, and cache misses go through the serverless NEG to the Cloud Run revision.
+Requests arrive at an external HTTPS load balancer. Cloud CDN serves anything it already has cached. Requests that miss the cache are checked by Cloud Armor, and only the ones it allows go through to Cloud Run.
 
-| Layer | Role | What you gain |
+| Layer | What it does | What you get |
 | :--- | :--- | :--- |
-| **Cloud Armor** | WAF-style rules on the **backend service** attached to the load balancer | Obvious scanner paths return **403** at the LB edge; traffic **does not reach** the serverless NEG or Cloud Run. |
-| **Cloud CDN** | Edge caching, including **negative caching** for error responses | After a path legitimately returns **404** once, repeat requests can be served from the edge (very low origin cost). |
-| **Ingress control** | Cloud Run accepts only **internal + load-balanced** traffic | The default **`*.run.app`** URL is no longer a public bypass around Armor and CDN. Users hit **your domain on the LB** only. |
+| **Cloud Armor** | Firewall rules attached to the load balancer's backend service | Obvious scanner paths are blocked at the load balancer and never reach Cloud Run |
+| **Cloud CDN** | Caches responses at Google's edge, including error responses (negative caching) | Once a path returns a 404, repeat requests can be answered from the cache at almost no cost |
+| **Ingress control** | Cloud Run accepts only internal and load-balanced traffic | The default `*.run.app` URL stops being a public back door around Armor and the CDN |
+
+A note on the order. A normal Cloud Armor policy is a backend security policy, and it only checks requests that miss the CDN cache. Cached responses are served before it runs. If you need rules to apply before the cache too, Cloud Armor also offers edge security policies, which run before the CDN. For blocking scanners, the backend policy is enough, because blocked requests still never reach Cloud Run.
 
 ## Layer 1: Cloud Armor as the first filter
 
-Bots rotate IPs, so a static IP block list does not scale. **Custom rules** in a Cloud Armor **security policy** use **CEL** (Common Expression Language) on request attributes; regex uses **RE2** via `matches()`.
+Bots constantly change IP addresses, so a fixed IP block list doesn't keep up. Instead, write custom rules in a Cloud Armor security policy. Rules use CEL (Common Expression Language) to check request details, and `matches()` uses RE2 regular expressions.
 
-**Examples (tune priorities to your policy):**
+Some examples (adjust the priorities to fit your policy):
 
-- **PHP probes:** deny paths ending in `.php` (adjust if you ever serve real `.php` assets; most Next.js stacks do not).
+**Block PHP probes.** Deny any path ending in `.php`. Change this if you really serve `.php` files, which most Next.js apps don't.
 
 ```text
 request.path.matches('(?i:.*\\.php$)')
 ```
 
-- **WordPress-shaped paths** (normalize case if your clients send odd casing. `contains` is literal; `request.path.lower()` is an option per the [rules language reference](https://docs.cloud.google.com/armor/docs/rules-language-reference)):
+**Block WordPress paths.** `contains` is case-sensitive, so use `request.path.lower()` if scanners send odd capitalization (see the [rules language reference](https://docs.cloud.google.com/armor/docs/rules-language-reference)).
 
 ```text
-request.path.contains('/wp-admin/') || request.path.contains('/wp-content/')
+request.path.lower().contains('/wp-admin/') || request.path.lower().contains('/wp-content/')
 ```
 
-- **Sensitive file extensions** (extend as needed):
+**Block requests for sensitive files.** Extend the list as needed.
 
 ```text
 request.path.matches('(?i:.*\\.(env|git|bak|sql|config)(/|$))')
 ```
 
-**Rules that matter:**
+A few things matter here:
 
-- Put **specific rules above broad ones** in priority order.
-- **Managed rules** (OWASP CRS, Google-managed rules, Adaptive Protection) catch attack classes regex misses and are worth adding on top of path blocks.
-- **False positives:** test in preview mode if you can, then `deny(403)` (or `deny(404)` if you do not want to advertise a block).
+- Put specific rules at a higher priority than broad ones.
+- Managed rules (OWASP Core Rule Set, Google's preconfigured rules, and Adaptive Protection) catch whole classes of attacks that path rules miss, so add them on top of your own rules.
+- Rate-limiting rules are worth adding too, so a single client can't flood you even on paths you didn't think of.
+- To avoid blocking real users, run new rules in preview mode first. Then switch to `deny(403)`, or `deny(404)` if you'd rather not reveal that you're blocking.
 
-Deny actions evaluated at the **load balancer** mean those requests **never invoke** Cloud Run: no container CPU for that request line item.
+Requests denied at the load balancer never reach Cloud Run, so they cost no container time.
 
-## Layer 2: CDN negative caching, not "cache everything"
+## Layer 2: cache 404s, not everything
 
-Do not turn on **force-cache-all** (`CACHE_MODE_FORCE_CACHE_ALL` or the console equivalent) for a **dynamic** Next.js app. It can cache **200** responses that should stay private or vary per user.
+Don't turn on "force cache all" (`FORCE_CACHE_ALL`) for a dynamic Next.js app. It can cache successful responses that should be private or that differ per user.
 
-For scanner traffic, use **negative caching**:
+For scanner traffic, use negative caching instead:
 
-- Configure the backend service / CDN settings so **404** (and optionally **403** if your origin returns them for unknown routes) can be cached at the edge for a bounded TTL (for example **many hours** for static junk paths).
-- **Trade-off:** a long **404** TTL also freezes real mistakes. Ship a bad route, and the edge may keep serving 404 until expiry. Balance scan noise vs recovery time, or purge cache when possible.
+- Set the CDN to cache 404 responses (and 403s, if your app returns them for unknown routes) for a limited time. For junk paths, that can be many hours.
+- There's a trade-off. A long 404 cache time also preserves real mistakes. If you ship a broken route, the CDN may keep serving the 404 until it expires. Balance less scanner noise against how quickly you can recover, or invalidate the cache when you need to.
 
-Use normal cache rules for static assets (`public/`, hashed filenames). Do not force one cache mode over the whole app.
+Use normal caching rules for static assets, such as files in `public/` and files with hashed names. Don't force one cache mode on the whole app.
 
-## Layer 3: Close the `*.run.app` bypass
+## Layer 3: close the `*.run.app` back door
 
-If the load balancer is public but the **Cloud Run service URL** is still open to the internet, scanners will hit **`https://<service>-<hash>-<region>.a.run.app`** directly and **skip Cloud Armor and CDN**.
+If the load balancer is public but the Cloud Run service's own URL is still open to the internet, scanners can go straight to `https://<service>-<hash>-<region>.a.run.app` and skip Cloud Armor and the CDN entirely.
 
-**Fix (console wording):** set Cloud Run **Ingress** to **Allow internal traffic and traffic from Cloud Load Balancing**. At the API level, ingress is limited to internal sources and Google Cloud external HTTP(S) load balancers. See current [Cloud Run ingress documentation](https://cloud.google.com/run/docs/securing/ingress) for exact labels in your project.
+The fix is to set Cloud Run's ingress to **"Internal and Cloud Load Balancing"**. Cloud Run then only accepts traffic from inside your network and from Google Cloud load balancers. Check the [Cloud Run ingress documentation](https://cloud.google.com/run/docs/securing/ingress) for the exact options.
 
-Pair that with **DNS and TLS on the external HTTPS load balancer** as the only customer-facing entry.
+Then make the load balancer, with your domain and TLS certificate, the only public way in.
+
+## A safety net: cap the instances
+
+Set a maximum number of instances on the Cloud Run service. If something gets past all three layers, the cap limits how much a traffic spike can cost you. Pick a number with headroom above your real peak traffic.
 
 ## Setup steps
 
-1. **Serverless NEG**: point a serverless Network Endpoint Group at the **Cloud Run** service (region, service name).
-2. **Backend service**: use that NEG as the backend; enable **Cloud CDN** when it fits your caching plan.
-3. **URL map + HTTPS proxy + forwarding rule**: create a global external **Application Load Balancer (HTTP/S)** in front of the backend.
-4. **Cloud Armor**: create a security policy, attach it to the **backend service**, and add CEL rules (start strict on obvious scanner paths).
-5. **CDN tuning**: enable **negative caching** for **404** (optional **403**); avoid blanket **force-cache-all** for dynamic apps.
-6. **Cloud Run ingress**: restrict to **internal + Cloud Load Balancing**; verify the default `run.app` URL no longer accepts public probes.
-7. **Validate**: run `curl` against the LB hostname and direct `run.app`; confirm denied paths never appear in **Cloud Run request logs**.
+1. **Serverless NEG:** create a serverless network endpoint group that points to the Cloud Run service.
+2. **Backend service:** use that NEG as the backend, and turn on Cloud CDN if it fits your caching plan.
+3. **Load balancer:** create a global external Application Load Balancer (URL map, HTTPS proxy, and forwarding rule) in front of the backend service.
+4. **Cloud Armor:** create a security policy, attach it to the backend service, and add your rules. Start strict on obvious scanner paths.
+5. **CDN settings:** turn on negative caching for 404s (and optionally 403s). Avoid "force cache all" for dynamic apps.
+6. **Cloud Run ingress:** restrict it to internal and Cloud Load Balancing traffic, and set a maximum instance count.
+7. **Check it works:** `curl` both the load balancer's domain and the `run.app` URL. The `run.app` URL should refuse public requests, and blocked paths should never show up in Cloud Run's request logs.
 
-## What to look for in logs
+## What to look for in the logs
 
-Log field names change between schema versions; search by intent:
+Log field names change between versions, so search for these patterns rather than exact field names:
 
-- **Load Balancer / Armor:** filter for **deny** outcomes, matched rule names, and **low backend request volume** for garbage paths.
-- **CDN:** filter for **cache fill / hit** indicators vs **origin round-trips**; repeat scans of the same dead path should show **edge satisfaction** rather than new Cloud Run instances spinning up.
-- **Cloud Run:** request logs trend toward **legitimate routes** (for example **200** on real pages) rather than dense **404** storms during idle periods.
+- **Load balancer and Cloud Armor:** denied requests, which rules matched them, and very few garbage-path requests reaching the backend.
+- **CDN:** cache hits vs trips to the origin. Repeated scans of the same dead path should be answered from the cache, not start new Cloud Run instances.
+- **Cloud Run:** request logs should be mostly real routes (200s on real pages), not floods of 404s during quiet periods.
 
-Before hardening, **"Starting new instance"** often lined up with scan bursts. Afterward that noise drops on blocked paths. The origin either never sees them, or sees them once per cache key before negative caching kicks in.
+Before these changes, "Starting new instance" log entries often lined up with scan bursts. Afterward, that mostly went away for blocked paths. Cloud Run either never sees those requests, or sees them once per cached path before negative caching takes over.
 
-## LB cost
+## What the load balancer costs
 
-A global HTTPS load balancer is not free. Forwarding rules, proxy infrastructure, and data processing costs vary by region.
+A global HTTPS load balancer isn't free. You pay for forwarding rules, the proxy, and data processing, and prices vary by region. It can still be cheaper than letting scanner traffic drive up Cloud Run instance time with no limit, so compare it against what the junk traffic is actually costing you.
 
-It is still cheaper than letting scanner concurrency drive **Cloud Run** instance time without a cap.
+To sum up: middleware can block bad requests, but it spends container resources doing it. Cloud Armor on the backend service, negative caching where it's safe, and ingress limited to the load balancer stop junk before your app ever runs.
 
-Middleware can express policy; it spends **container** resources. **Cloud Armor** on the backend service, **CDN negative caching** where safe, and **ingress locked to load balancing only** cut junk before your revision runs.
-
-For Terraform, codify the NEG, backend service, URL map, Armor attachment, and CDN flags next to the Cloud Run service, using the same split as in [Cloud delivery with Cloud Run, Terraform, and Artifact Registry](/ops/cloud-run-terraform-artifact-registry-delivery-flow).
+If you use Terraform, define the NEG, backend service, URL map, Cloud Armor policy, and CDN settings next to the Cloud Run service, using the same structure as in [Shipping to Cloud Run with Terraform and Artifact Registry](/ops/cloud-run-terraform-artifact-registry-delivery-flow).

@@ -7,77 +7,73 @@
 9:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"ViewportBoundary"]
 b:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"MetadataBoundary"]
 d:I[68027,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"default"]
-:HL["/_next/static/chunks/1dd946962db2aff3.css","style"]
-:HL["/_next/static/media/47df9ba1c7236d3b-s.p.7bbb93ea.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/68d403cf9f2c68c5-s.p.f9f15f61.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"P":null,"b":"rrGoOIWmKaAzaMY7DuA2_","c":["","systems","grpc-real-systems-contracts-deadlines-streaming"],"q":"","i":false,"f":[[["",{"children":["systems",{"children":[["slug","grpc-real-systems-contracts-deadlines-streaming","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dd946962db2aff3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/58689c96b0676c41.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"source_sans_3_ef15b96b-module__iXAkeG__variable source_serif_4_ee15e1dc-module__HXKgIG__variable","children":["$","body",null,{"className":"font-sans antialiased","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Person\",\"@id\":\"https://hgq287.github.io/#person\",\"name\":\"Hung Q. Truong\",\"url\":\"https://hgq287.github.io\",\"sameAs\":[\"https://www.linkedin.com/in/hgq287\",\"https://github.com/hgq287\",\"https://stackoverflow.com/users/12345813/hgq287\"],\"jobTitle\":\"Systems Architect; Principal AI Engineer\"},{\"@type\":\"WebSite\",\"@id\":\"https://hgq287.github.io/#website\",\"name\":\"Hg's Portfolio\",\"url\":\"https://hgq287.github.io\",\"description\":\"Systems Architect, 15+ years. Shared engines in Rust, Swift, and C++. Edge AI, on-device inference, and delivery on GCP and GitHub Actions.\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https://hgq287.github.io/#person\"}}]}"}}],["$","$L2",null,{"attribute":"data-theme","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L5",[["$","script","script-0",{"src":"/_next/static/chunks/3c82362000d007a2.js","async":true,"nonce":"$undefined"}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],{},null,false,false]},null,false,false]},null,false,false]},null,false,false],["$","$1","h",{"children":[null,["$","$L9",null,{"children":"$@a"}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$7",null,{"name":"Next.Metadata","children":"$@c"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$d",[]],"S":true}
+:HL["/_next/static/chunks/327a8e241ea18b5c.css","style"]
+:HL["/_next/static/media/47df9ba1c7236d3b-s.p.62a2f842.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/68d403cf9f2c68c5-s.p.fe21a1cd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"P":null,"b":"rFgl8yUYhCLiZHJVJjDwW","c":["","systems","grpc-real-systems-contracts-deadlines-streaming"],"q":"","i":false,"f":[[["",{"children":["systems",{"children":[["slug","grpc-real-systems-contracts-deadlines-streaming","d"],{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/327a8e241ea18b5c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/58689c96b0676c41.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"source_sans_3_ef15b96b-module__iXAkeG__variable source_serif_4_ee15e1dc-module__HXKgIG__variable","children":["$","body",null,{"className":"font-sans antialiased","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Person\",\"@id\":\"https://hgq287.github.io/#person\",\"name\":\"Hung Q. Truong\",\"url\":\"https://hgq287.github.io\",\"sameAs\":[\"https://www.linkedin.com/in/hgq287\",\"https://github.com/hgq287\",\"https://stackoverflow.com/users/12345813/hgq287\"],\"jobTitle\":\"Systems Architect; Principal AI Engineer\"},{\"@type\":\"WebSite\",\"@id\":\"https://hgq287.github.io/#website\",\"name\":\"Hg's Portfolio\",\"url\":\"https://hgq287.github.io\",\"description\":\"Systems Architect, 15+ years. Shared engines in Rust, Swift, and C++. Edge AI, on-device inference, and delivery on GCP and GitHub Actions.\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https://hgq287.github.io/#person\"}}]}"}}],["$","$L2",null,{"attribute":"data-theme","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L5",[["$","script","script-0",{"src":"/_next/static/chunks/3c82362000d007a2.js","async":true,"nonce":"$undefined"}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],{},null,false,false]},null,false,false]},null,false,false]},null,false,false],["$","$1","h",{"children":[null,["$","$L9",null,{"children":"$@a"}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$7",null,{"name":"Next.Metadata","children":"$@c"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$d",[]],"S":true}
 f:I[66576,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
 10:I[8100,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
-e:T52c,{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"gRPC in real systems: contracts, deadlines, and streaming","description":"When a service needs a fast answer, gRPC is a great fit. This post shows a small TypeScript setup, the failure modes that bite teams, and what Netflix and Uber learned at scale.","datePublished":"2026-06-12T00:00:00.000Z","author":{"@type":"Person","@id":"https://hgq287.github.io/#person","name":"Hung Q. Truong"},"url":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming","mainEntityOfPage":{"@type":"WebPage","@id":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"},"isPartOf":{"@type":"WebSite","@id":"https://hgq287.github.io/#website","name":"Hg's Portfolio","url":"https://hgq287.github.io"},"publisher":{"@type":"Organization","name":"Hg's Portfolio","url":"https://hgq287.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hgq287.github.io/"},{"@type":"ListItem","position":2,"name":"Systems","item":"https://hgq287.github.io/systems"},{"@type":"ListItem","position":3,"name":"gRPC in real systems: contracts, deadlines, and streaming","item":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"}]}]}5:["$","div",null,{"className":"blog-page","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$e"}}],["$","$Lf",null,{"title":"gRPC in real systems: contracts, deadlines, and streaming","headline":"When a service needs a fast answer, gRPC is a great fit. This post shows a small TypeScript setup, the failure modes that bite teams, and what Netflix and Uber learned at scale."}],["$","div",null,{"className":"blog-layout","children":[["$","$L10",null,{"allPostsMetadata":[{"slug":"tauri-rust-desktop-apps","title":"Shipping one desktop app on Mac and Windows: Tauri, Rust, and what I would not do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I would not do twice, and the CI path that ships Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka is not just a queue. It is a durable event log that lets many systems react, recover, and replay. This post shows a small TypeScript setup and the production lessons from LinkedIn and Uber.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When a service needs a fast answer, gRPC is a great fit. This post shows a small TypeScript setup, the failure modes that bite teams, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Next.js on a 2GB VPS: what broke in real CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Dual Next.js apps on one Vultr VPS: GitHub Actions, nginx, GHCR 403, weird AAAA records, and the CSS routing bug we hit.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy data planes: contracts that actually ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8/FP16 artifacts, backend contracts, buffer ownership, and why zero-copy still needs explicit sync points on edge SoCs.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, DAG runtimes, and real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"A working model for edge inference: stages, bounded queues, executor mapping, and why DRAM and thermal limits often beat raw NPU FLOPs.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker blueprint: architecture and the commands that matter","date":"2026-03-10T00:00:00.000Z","excerpt":"VM vs container, core Docker commands, networking, Compose, and a short architect checklist.","tags":["Docker","DevOps","Architecture"],"featured":false},{"slug":"ops-blueprint-universal-deployment-playbook","title":"Ops blueprint: a deployment playbook you can reuse","date":"2025-12-16T00:00:00.000Z","excerpt":"Repeatable builds, runtime parity, secrets, Compose templates, and an incident checklist that works across stacks.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false}],"activeSlug":"grpc-real-systems-contracts-deadlines-streaming","basePath":"/systems","sidebarTitle":"All Articles","variant":"desktop"}],"$L11","$L12"]}],"$L13"]}]
+e:T52a,{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"gRPC in real systems: contracts, deadlines, and streaming","description":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale.","datePublished":"2026-06-12T00:00:00.000Z","author":{"@type":"Person","@id":"https://hgq287.github.io/#person","name":"Hung Q. Truong"},"url":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming","mainEntityOfPage":{"@type":"WebPage","@id":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"},"isPartOf":{"@type":"WebSite","@id":"https://hgq287.github.io/#website","name":"Hg's Portfolio","url":"https://hgq287.github.io"},"publisher":{"@type":"Organization","name":"Hg's Portfolio","url":"https://hgq287.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hgq287.github.io/"},{"@type":"ListItem","position":2,"name":"Systems","item":"https://hgq287.github.io/systems"},{"@type":"ListItem","position":3,"name":"gRPC in real systems: contracts, deadlines, and streaming","item":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"}]}]}5:["$","div",null,{"className":"blog-page","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$e"}}],["$","$Lf",null,{"title":"gRPC in real systems: contracts, deadlines, and streaming","headline":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale."}],["$","div",null,{"className":"blog-layout","children":[["$","$L10",null,{"allPostsMetadata":[{"slug":"tauri-rust-desktop-apps","title":"One desktop app on Mac and Windows: Tauri, Rust, and what I wouldn't do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I'd do differently, and the CI setup that ships to Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka isn't just a queue. It's a durable event log that lets many systems react, recover, and replay. A small TypeScript example, and what LinkedIn and Uber learned running it.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Running Next.js on a 2GB VPS: what broke in our CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Two Next.js apps on one small Vultr server: GitHub Actions, nginx, a GHCR 403 we couldn't fix, a stray IPv6 record, and a CSS bug from sharing one domain.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy buffers: the contracts that make edge AI ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, scheduling, and the real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"How I structure video AI on embedded chips: pipeline stages, bounded queues, which hardware runs what, and why memory bandwidth and heat usually limit you before the NPU does.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker basics: how it works and the commands I actually use","date":"2026-03-10T00:00:00.000Z","excerpt":"Containers vs virtual machines, the everyday Docker commands, networking, Compose, and a short checklist.","tags":["Docker","DevOps","Architecture"],"featured":false},{"slug":"ops-blueprint-universal-deployment-playbook","title":"A deployment playbook you can reuse across projects","date":"2025-12-16T00:00:00.000Z","excerpt":"How I ship web apps and APIs with Docker: repeatable builds, matching prod, handling secrets, rolling back, and what to do when something looks wrong.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false}],"activeSlug":"grpc-real-systems-contracts-deadlines-streaming","basePath":"/systems","sidebarTitle":"All Articles","variant":"desktop"}],"$L11","$L12"]}],"$L13"]}]
 14:I[13192,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
-45:I[87667,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
+3c:I[87667,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
 :HL["/images/systems/grpc-service-call-boundary.svg","image"]
-11:["$","main",null,{"className":"blog-main","children":[["$","$L10",null,{"allPostsMetadata":"$5:props:children:2:props:children:0:props:allPostsMetadata","activeSlug":"grpc-real-systems-contracts-deadlines-streaming","basePath":"/systems","sidebarTitle":"All Articles","variant":"mobile"}],["$","article",null,{"children":[["$","h1",null,{"className":"blog-article-title","children":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","div",null,{"className":"blog-article-meta","children":["$","$L14",null,{"date":"2026-06-12T00:00:00.000Z","tags":"$5:props:children:2:props:children:0:props:allPostsMetadata:2:tags","tagBasePath":"/systems"}]}],["$","div",null,{"className":"blog-prose","children":["$","div",null,{"className":"prose prose-neutral dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-strong:font-semibold prose-li:mb-1.5 prose-a:text-accent-fg prose-a:no-underline hover:prose-a:underline prose-text-foreground","children":[["$","p","p-0",{"children":["You usually reach for gRPC when Service A needs an answer from Service B ",["$","strong","strong-0",{"children":"now"}],", not later."]}],"\n",["$","p","p-1",{"children":"This post is not a framework tour. It focuses on what makes gRPC worth it in production:"}],"\n",["$","ul","ul-0",{"children":["\n",["$","li","li-0",{"children":"A typed contract that does not drift"}],"\n",["$","li","li-1",{"children":"Deadlines that prevent slow calls from melting your fleet"}],"\n",["$","li","li-2",{"children":"Streaming when you need a long-lived, efficient connection"}],"\n"]}],"\n",["$","h2","h2-0",{"id":"table-of-contents","className":"pt-20 -mt-20","children":"Table of contents"}],"\n",["$","ol","ol-0",{"children":["\n",["$","li","li-0",{"children":["$","a","a-0",{"href":"#1-scenario","children":"Scenario"}]}],"\n",["$","li","li-1",{"children":["$","a","a-0",{"href":"#2-what-grpc-is-in-one-minute","children":"What gRPC is, in one minute"}]}],"\n",["$","li","li-2",{"children":["$","a","a-0",{"href":"#3-the-contract-proto-rules-that-keep-you-safe","children":"The contract: proto rules that keep you safe"}]}],"\n",["$","li","li-3",{"children":["$","a","a-0",{"href":"#4-a-tiny-typescript-lab-unary--deadline","children":"A tiny TypeScript lab (unary + deadline)"}]}],"\n",["$","li","li-4",{"children":["$","a","a-0",{"href":"#5-streaming-when-it-is-actually-the-right-tool","children":"Streaming: when it is actually the right tool"}]}],"\n",["$","li","li-5",{"children":["$","a","a-0",{"href":"#6-case-studies-netflix-and-uber","children":"Case studies: Netflix and Uber"}]}],"\n",["$","li","li-6",{"children":["$","a","a-0",{"href":"#7-the-real-failure-modes","children":"The real failure modes"}]}],"\n",["$","li","li-7",{"children":["$","a","a-0",{"href":"#8-checklist","children":"Checklist"}]}],"\n"]}],"\n",["$","h2","h2-1",{"id":"1-scenario","className":"pt-20 -mt-20","children":"1. Scenario"}],"\n",["$","p","p-2",{"children":"You run an Order API. Before you accept an order, you must check Inventory:"}],"\n",["$","ul","ul-1",{"children":["\n",["$","li","li-0",{"children":"Target: p95 under 50 ms"}],"\n",["$","li","li-1",{"children":"Data is small and structured (SKU, quantity, availability)"}],"\n",["$","li","li-2",{"children":"A slow dependency must not block worker threads forever"}],"\n"]}],"\n",["$","p","p-3",{"children":"This is a synchronous call. If Order waits, the customer waits."}],"\n",["$","p","p-4",{"children":"That is the shape where gRPC is a strong default."}],"\n",["$","p","p-5",{"children":["$","img","img-0",{"src":"/images/systems/grpc-service-call-boundary.svg","alt":"gRPC service call boundary"}]}],"\n",["$","h2","h2-2",{"id":"2-what-grpc-is-in-one-minute","className":"pt-20 -mt-20","children":"2. What gRPC is, in one minute"}],"\n",["$","p","p-6",{"children":"gRPC is RPC over HTTP/2 with a strongly typed interface definition (protobuf)."}],"\n",["$","p","p-7",{"children":["You define the service once in a ",["$","code","code-0",{"children":".proto"}]," file:"]}],"\n",["$","ul","ul-2",{"children":["\n",["$","li","li-0",{"children":"Both sides generate code from the same contract"}],"\n",["$","li","li-1",{"children":"Payloads are small (binary protobuf, not JSON text)"}],"\n","$L15","\n"]}],"\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44"]}]}]]}]]}]
-46:T16e3,
-You usually reach for gRPC when Service A needs an answer from Service B **now**, not later.
+11:["$","main",null,{"className":"blog-main","children":[["$","$L10",null,{"allPostsMetadata":"$5:props:children:2:props:children:0:props:allPostsMetadata","activeSlug":"grpc-real-systems-contracts-deadlines-streaming","basePath":"/systems","sidebarTitle":"All Articles","variant":"mobile"}],["$","article",null,{"children":[["$","h1",null,{"className":"blog-article-title","children":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","div",null,{"className":"blog-article-meta","children":["$","$L14",null,{"date":"2026-06-12T00:00:00.000Z","tags":"$5:props:children:2:props:children:0:props:allPostsMetadata:2:tags","tagBasePath":"/systems"}]}],["$","div",null,{"className":"blog-prose","children":["$","div",null,{"className":"prose prose-neutral dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-strong:font-semibold prose-li:mb-1.5 prose-a:text-accent-fg prose-a:no-underline hover:prose-a:underline prose-text-foreground","children":[["$","p","p-0",{"children":"You usually reach for gRPC when one service needs an answer from another right now, not later."}],"\n",["$","p","p-1",{"children":"This isn't a framework tour. It's about the three things that make gRPC worth it in production:"}],"\n",["$","ul","ul-0",{"children":["\n",["$","li","li-0",{"children":"A typed contract that both sides share, so they don't drift apart."}],"\n",["$","li","li-1",{"children":"Deadlines, so one slow service can't drag down everything that calls it."}],"\n",["$","li","li-2",{"children":"Streaming, for the cases where you need a long-lived connection."}],"\n"]}],"\n",["$","h2","h2-0",{"id":"contents","className":"pt-20 -mt-20","children":"Contents"}],"\n",["$","ol","ol-0",{"children":["\n",["$","li","li-0",{"children":["$","a","a-0",{"href":"#1-the-scenario","children":"The scenario"}]}],"\n",["$","li","li-1",{"children":["$","a","a-0",{"href":"#2-grpc-in-one-minute","children":"gRPC in one minute"}]}],"\n",["$","li","li-2",{"children":["$","a","a-0",{"href":"#3-the-contract-rules-that-keep-old-clients-working","children":"The contract: rules that keep old clients working"}]}],"\n",["$","li","li-3",{"children":["$","a","a-0",{"href":"#4-a-small-typescript-example-with-a-deadline","children":"A small TypeScript example with a deadline"}]}],"\n",["$","li","li-4",{"children":["$","a","a-0",{"href":"#5-when-streaming-is-the-right-tool","children":"When streaming is the right tool"}]}],"\n",["$","li","li-5",{"children":["$","a","a-0",{"href":"#6-what-netflix-and-uber-learned","children":"What Netflix and Uber learned"}]}],"\n",["$","li","li-6",{"children":["$","a","a-0",{"href":"#7-where-teams-get-hurt","children":"Where teams get hurt"}]}],"\n",["$","li","li-7",{"children":["$","a","a-0",{"href":"#8-checklist","children":"Checklist"}]}],"\n"]}],"\n",["$","h2","h2-1",{"id":"1-the-scenario","className":"pt-20 -mt-20","children":"1. The scenario"}],"\n",["$","p","p-2",{"children":"You run an Order API. Before accepting an order, it has to check stock with an Inventory service:"}],"\n",["$","ul","ul-1",{"children":["\n",["$","li","li-0",{"children":"The check should take under 50 ms for 95% of requests."}],"\n",["$","li","li-1",{"children":"The data is small and structured: SKU, quantity, and whether it's available."}],"\n",["$","li","li-2",{"children":"A slow Inventory service must not tie up the Order service's workers forever."}],"\n"]}],"\n",["$","p","p-3",{"children":"This is a synchronous call. While Order waits, the customer waits. That's exactly the kind of call where gRPC is a strong default."}],"\n",["$","p","p-4",{"children":["$","img","img-0",{"src":"/images/systems/grpc-service-call-boundary.svg","alt":"gRPC service call boundary"}]}],"\n",["$","h2","h2-2",{"id":"2-grpc-in-one-minute","className":"pt-20 -mt-20","children":"2. gRPC in one minute"}],"\n",["$","p","p-5",{"children":"gRPC is a way for services to call each other over HTTP/2, using a strongly typed interface written in Protocol Buffers (protobuf)."}],"\n",["$","p","p-6",{"children":["You define the service once in a ",["$","code","code-0",{"children":".proto"}]," file, and then:"]}],"\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b"]}]}]]}]]}]
+3d:T1ce9,
+You usually reach for gRPC when one service needs an answer from another right now, not later.
 
-This post is not a framework tour. It focuses on what makes gRPC worth it in production:
+This isn't a framework tour. It's about the three things that make gRPC worth it in production:
 
-- A typed contract that does not drift
-- Deadlines that prevent slow calls from melting your fleet
-- Streaming when you need a long-lived, efficient connection
+- A typed contract that both sides share, so they don't drift apart.
+- Deadlines, so one slow service can't drag down everything that calls it.
+- Streaming, for the cases where you need a long-lived connection.
 
-## Table of contents
+## Contents
 
-1. [Scenario](#1-scenario)
-2. [What gRPC is, in one minute](#2-what-grpc-is-in-one-minute)
-3. [The contract: proto rules that keep you safe](#3-the-contract-proto-rules-that-keep-you-safe)
-4. [A tiny TypeScript lab (unary + deadline)](#4-a-tiny-typescript-lab-unary--deadline)
-5. [Streaming: when it is actually the right tool](#5-streaming-when-it-is-actually-the-right-tool)
-6. [Case studies: Netflix and Uber](#6-case-studies-netflix-and-uber)
-7. [The real failure modes](#7-the-real-failure-modes)
+1. [The scenario](#1-the-scenario)
+2. [gRPC in one minute](#2-grpc-in-one-minute)
+3. [The contract: rules that keep old clients working](#3-the-contract-rules-that-keep-old-clients-working)
+4. [A small TypeScript example with a deadline](#4-a-small-typescript-example-with-a-deadline)
+5. [When streaming is the right tool](#5-when-streaming-is-the-right-tool)
+6. [What Netflix and Uber learned](#6-what-netflix-and-uber-learned)
+7. [Where teams get hurt](#7-where-teams-get-hurt)
 8. [Checklist](#8-checklist)
 
-## 1. Scenario
+## 1. The scenario
 
-You run an Order API. Before you accept an order, you must check Inventory:
+You run an Order API. Before accepting an order, it has to check stock with an Inventory service:
 
-- Target: p95 under 50 ms
-- Data is small and structured (SKU, quantity, availability)
-- A slow dependency must not block worker threads forever
+- The check should take under 50 ms for 95% of requests.
+- The data is small and structured: SKU, quantity, and whether it's available.
+- A slow Inventory service must not tie up the Order service's workers forever.
 
-This is a synchronous call. If Order waits, the customer waits.
-
-That is the shape where gRPC is a strong default.
+This is a synchronous call. While Order waits, the customer waits. That's exactly the kind of call where gRPC is a strong default.
 
 ![gRPC service call boundary](/images/systems/grpc-service-call-boundary.svg)
 
-## 2. What gRPC is, in one minute
+## 2. gRPC in one minute
 
-gRPC is RPC over HTTP/2 with a strongly typed interface definition (protobuf).
+gRPC is a way for services to call each other over HTTP/2, using a strongly typed interface written in Protocol Buffers (protobuf).
 
-You define the service once in a `.proto` file:
+You define the service once in a `.proto` file, and then:
 
-- Both sides generate code from the same contract
-- Payloads are small (binary protobuf, not JSON text)
-- HTTP/2 keeps connections efficient (multiplexing, header compression)
+- Both sides generate their code from that same file.
+- Messages are compact binary protobuf, not JSON text.
+- HTTP/2 lets many calls share one connection and compresses headers.
 
-The part that matters most is not speed. It is that the contract and clients stay consistent.
+Speed is nice, but it isn't the main benefit. The main benefit is that the contract and every client generated from it stay in sync.
 
-## 3. The contract: proto rules that keep you safe
+## 3. The contract: rules that keep old clients working
 
-If you only remember one thing, remember this:
+If you remember one thing from this post, make it this: a `.proto` file is a public API, so treat it like one.
 
-**Proto files are an API. Treat them like one.**
+A few rules keep older clients working as the contract changes:
 
-Basic rules that keep old clients working:
+- Never reuse a field number.
+- When you remove a field, mark its number (and name) as `reserved` so nobody reuses it by accident.
+- Add new fields instead of changing what existing ones mean. Renaming is safe on the wire, but changing a field's meaning or type is not.
+- Keep messages small and stable.
 
-- Never reuse field numbers
-- Only add optional fields, do not rename or change meaning lightly
-- Reserve removed field numbers
-- Keep messages small and stable
-
-Example contract:
+Here's a contract for the Inventory check:
 
 ```proto
 syntax = "proto3";
@@ -99,31 +95,34 @@ message CheckAvailabilityResponse {
 }
 ```
 
-## 4. A tiny TypeScript lab (unary + deadline)
+## 4. A small TypeScript example with a deadline
 
-Libraries to look at:
+This uses `@grpc/grpc-js` and `@grpc/proto-loader`.
 
-- `@grpc/grpc-js`
-- `@grpc/proto-loader`
-
-Server sketch:
+The server side. The stock number here is a placeholder; a real handler would look it up:
 
 ```ts
 import * as grpc from '@grpc/grpc-js';
 
-function checkAvailability(call: grpc.ServerUnaryCall<any, any>, callback: grpc.sendUnaryData<any>) {
+function checkAvailability(
+  call: grpc.ServerUnaryCall<any, any>,
+  callback: grpc.sendUnaryData<any>,
+) {
   const { sku, quantity } = call.request;
-  const available = sku !== '' && quantity > 0;
-  callback(null, { available, available_quantity: available ? 42 : 0 });
+  const inStock = 42; // placeholder: look this up in your inventory store
+  const available = sku !== '' && quantity > 0 && quantity <= inStock;
+  callback(null, { available, available_quantity: inStock });
 }
 ```
 
-Client sketch with a deadline:
+The client side, with a deadline:
 
 ```ts
 import * as grpc from '@grpc/grpc-js';
 
-const deadline = new Date(Date.now() + 50);
+// Give the call a little more room than the p95 target,
+// otherwise roughly 1 in 20 normal requests would time out.
+const deadline = new Date(Date.now() + 150);
 
 client.CheckAvailability(
   { sku: 'SKU-123', quantity: 2 },
@@ -131,148 +130,114 @@ client.CheckAvailability(
   (err: grpc.ServiceError | null, res?: any) => {
     if (err) {
       if (err.code === grpc.status.DEADLINE_EXCEEDED) {
-        // treat as a normal failure, not an incident
+        // An expected failure: fall back, or tell the user to retry.
       }
       return;
     }
     // use res.available
-  }
+  },
 );
 ```
 
-Deadlines are not optional.
-If you do not set them, you will eventually have a slow dependency and a pile-up behind it.
+Deadlines aren't optional. Without them, sooner or later a dependency slows down and requests pile up behind it. And note the number: if the deadline is the same as your p95 target, you'll fail about 5% of perfectly normal calls by design. Set it from your overall latency budget, not your average.
 
-## 5. Streaming: when it is actually the right tool
+## 5. When streaming is the right tool
 
-Do not add streaming because it looks advanced.
-Use streaming when you need a long-lived channel:
+Don't add streaming because it looks advanced. Use it when you actually need a connection that stays open:
 
-- Mobile push connection with acknowledgements
-- Live updates to a dashboard
-- Low-latency fanout where polling is wasteful
+- A push connection to mobile apps, with delivery acknowledgements.
+- Live updates to a dashboard.
+- Sending updates to many clients where polling would waste resources.
 
-If you just need request, response, unary calls are simpler and easier to debug.
+If all you need is one request and one response, a normal (unary) call is simpler and much easier to debug.
 
-## 6. Case studies: Netflix and Uber
+## 6. What Netflix and Uber learned
 
-These are different companies, but the lessons are the same.
+These are very different companies, but they came to similar conclusions.
 
-### Netflix: contracts and codegen are the big win
+### Netflix: the contract and generated code were the big win
 
-Netflix chose gRPC largely for the interface definition and generated clients.
-At scale, the time saved is not microseconds per call. It is engineering time and fewer client bugs.
+According to the [CNCF case study on Netflix](https://www.cncf.io/case-studies/netflix/), Netflix's platform team evaluated several options and chose gRPC mostly for the interface definition and the code generated from it, which also worked across the languages their engineers were using. At that scale, the savings aren't microseconds per call. They're engineering time and fewer bugs in hand-written clients.
 
-Reference: CNCF Netflix case study on gRPC.
+### Uber: streaming for mobile push
 
-### Uber: streaming for mobile push, better tail latency
+In [Uber's write-up on its next-generation push platform](https://www.uber.com/blog/ubers-next-gen-push-platform-on-grpc/), Uber describes moving its mobile push system to bidirectional gRPC streaming. Keeping messages and their acknowledgements on one stream improved connection latency and made delivery more reliable.
 
-Uber moved parts of their push platform to gRPC streaming.
-They reported better p95 connection latency and improved delivery acknowledgement reliability by keeping everything on one stream.
+## 7. Where teams get hurt
 
-Reference: Uber engineering write-up on their next-gen push platform over gRPC.
-
-## 7. The real failure modes
-
-These are the ones that bite teams early.
+These are the problems that show up early.
 
 ### 7.1 No deadlines
 
-If you ship without deadlines:
-
-- slow calls pile up
-- retries increase pressure
-- the system fails in a spiral
-
-Set deadlines everywhere and propagate them across hops.
+Without deadlines, slow calls pile up, retries add even more load, and the system can spiral down. Set a deadline on every call and pass the remaining time along to downstream calls, so a request doesn't keep working after the caller has given up. If you retry, limit the number of retries and back off between them.
 
 ### 7.2 Too much data in one call
 
-gRPC is not a free pass to send large payloads.
+gRPC isn't a free pass to send large payloads. Big messages raise tail latency, use more memory, and add garbage-collection pressure in languages like Java, Go, and Node.js. gRPC also caps incoming messages at 4 MB by default. Keep messages small and paginate when you need more.
 
-Large messages:
+### 7.3 Browsers
 
-- increase tail latency
-- stress memory
-- increase GC pressure in managed runtimes
+Browsers can't speak native gRPC the way servers can. If browsers need to call the service, you'll usually put something in front: gRPC-Web through a proxy such as Envoy, or a regular HTTP/JSON API.
 
-Prefer small messages and paginate when needed.
+### 7.4 Debugging
 
-### 7.3 Browser constraints
+With REST, you can `curl` an endpoint and read the JSON. With gRPC, plan ahead for:
 
-Browsers cannot talk to native gRPC the same way servers do.
-If you need browser clients, you usually add a gateway (gRPC-Web or an HTTP API in front).
-
-### 7.4 Debugging without good tooling
-
-With REST, you can curl and read JSON.
-With gRPC, you should plan for:
-
-- structured logs (method name, status, latency)
-- tracing
-- a standard way to test locally (grpcurl, or a small dev client)
+- Structured logs with the method name, status code, and latency.
+- Distributed tracing.
+- A standard way to call services locally, such as `grpcurl` or a small dev client.
 
 ## 8. Checklist
 
-Before you pick gRPC for a service boundary:
+Before choosing gRPC for a service boundary, check that:
 
-1. The call is synchronous and needs a bounded latency budget.
-2. You will enforce deadlines by default.
-3. You can keep a shared proto contract stable (versioning discipline).
-4. You have a plan for observability (status codes, latency, tracing).
-5. You are not doing this for browsers without a gateway plan.
-
-12:["$","$L45",null,{"content":"$46"}]
+1. The call is synchronous and has a clear latency budget.
+2. You'll set deadlines on every call by default.
+3. You can keep a shared `.proto` contract stable and versioned.
+4. You have a plan for observability: status codes, latency, and tracing.
+5. If browsers need access, you have a plan for a gateway.
+12:["$","$L3c",null,{"content":"$3d"}]
 13:["$","footer",null,{"children":["$","div",null,{"className":"site-footer-inner","children":[["$","div",null,{"className":"home-links","children":[["$","a",null,{"href":"https://stackoverflow.com/users/12345813/hgq287","target":"_blank","rel":"noopener noreferrer","children":"↗ stackoverflow"}],["$","span",null,{"className":"home-links-sep","children":"/"}],["$","a",null,{"href":"https://github.com/hgq287","target":"_blank","rel":"noopener noreferrer","children":"↗ github"}],["$","span",null,{"className":"home-links-sep","children":"/"}],["$","a",null,{"href":"https://github.com/hgq287/hgq287.github.io","target":"_blank","rel":"noopener noreferrer","children":"↗ view source"}]]}],["$","div",null,{"className":"home-footer-second-row","children":["$","span",null,{"className":"home-footer-copy","children":["© ",2026," MIT Licensed"]}]}]]}]}]
-47:I[60956,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"CodeBlockWithCopy"]
-15:["$","li","li-2",{"children":"HTTP/2 keeps connections efficient (multiplexing, header compression)"}]
-16:["$","p","p-8",{"children":"The part that matters most is not speed. It is that the contract and clients stay consistent."}]
-17:["$","h2","h2-3",{"id":"3-the-contract-proto-rules-that-keep-you-safe","className":"pt-20 -mt-20","children":"3. The contract: proto rules that keep you safe"}]
-18:["$","p","p-9",{"children":"If you only remember one thing, remember this:"}]
-19:["$","p","p-10",{"children":["$","strong","strong-0",{"children":"Proto files are an API. Treat them like one."}]}]
-1a:["$","p","p-11",{"children":"Basic rules that keep old clients working:"}]
-1b:["$","ul","ul-3",{"children":["\n",["$","li","li-0",{"children":"Never reuse field numbers"}],"\n",["$","li","li-1",{"children":"Only add optional fields, do not rename or change meaning lightly"}],"\n",["$","li","li-2",{"children":"Reserve removed field numbers"}],"\n",["$","li","li-3",{"children":"Keep messages small and stable"}],"\n"]}]
-1c:["$","p","p-12",{"children":"Example contract:"}]
-1d:["$","$L47","pre-0",{"code":"syntax = \"proto3\";\n\npackage inventory.v1;\n\nservice InventoryService {\n  rpc CheckAvailability(CheckAvailabilityRequest) returns (CheckAvailabilityResponse);\n}\n\nmessage CheckAvailabilityRequest {\n  string sku = 1;\n  int32 quantity = 2;\n}\n\nmessage CheckAvailabilityResponse {\n  bool available = 1;\n  int32 available_quantity = 2;\n}\n","children":["$","code","code-0",{"className":"language-proto","children":"syntax = \"proto3\";\n\npackage inventory.v1;\n\nservice InventoryService {\n  rpc CheckAvailability(CheckAvailabilityRequest) returns (CheckAvailabilityResponse);\n}\n\nmessage CheckAvailabilityRequest {\n  string sku = 1;\n  int32 quantity = 2;\n}\n\nmessage CheckAvailabilityResponse {\n  bool available = 1;\n  int32 available_quantity = 2;\n}\n"}]}]
-1e:["$","h2","h2-4",{"id":"4-a-tiny-typescript-lab-unary-deadline","className":"pt-20 -mt-20","children":"4. A tiny TypeScript lab (unary + deadline)"}]
-1f:["$","p","p-13",{"children":"Libraries to look at:"}]
-20:["$","ul","ul-4",{"children":["\n",["$","li","li-0",{"children":["$","code","code-0",{"children":"@grpc/grpc-js"}]}],"\n",["$","li","li-1",{"children":["$","code","code-0",{"children":"@grpc/proto-loader"}]}],"\n"]}]
-21:["$","p","p-14",{"children":"Server sketch:"}]
-22:["$","$L47","pre-1",{"code":"import * as grpc from '@grpc/grpc-js';\n\nfunction checkAvailability(call: grpc.ServerUnaryCall<any, any>, callback: grpc.sendUnaryData<any>) {\n  const { sku, quantity } = call.request;\n  const available = sku !== '' && quantity > 0;\n  callback(null, { available, available_quantity: available ? 42 : 0 });\n}\n","children":["$","code","code-0",{"className":"language-ts","children":"import * as grpc from '@grpc/grpc-js';\n\nfunction checkAvailability(call: grpc.ServerUnaryCall<any, any>, callback: grpc.sendUnaryData<any>) {\n  const { sku, quantity } = call.request;\n  const available = sku !== '' && quantity > 0;\n  callback(null, { available, available_quantity: available ? 42 : 0 });\n}\n"}]}]
-23:["$","p","p-15",{"children":"Client sketch with a deadline:"}]
-24:["$","$L47","pre-2",{"code":"import * as grpc from '@grpc/grpc-js';\n\nconst deadline = new Date(Date.now() + 50);\n\nclient.CheckAvailability(\n  { sku: 'SKU-123', quantity: 2 },\n  { deadline },\n  (err: grpc.ServiceError | null, res?: any) => {\n    if (err) {\n      if (err.code === grpc.status.DEADLINE_EXCEEDED) {\n        // treat as a normal failure, not an incident\n      }\n      return;\n    }\n    // use res.available\n  }\n);\n","children":["$","code","code-0",{"className":"language-ts","children":"import * as grpc from '@grpc/grpc-js';\n\nconst deadline = new Date(Date.now() + 50);\n\nclient.CheckAvailability(\n  { sku: 'SKU-123', quantity: 2 },\n  { deadline },\n  (err: grpc.ServiceError | null, res?: any) => {\n    if (err) {\n      if (err.code === grpc.status.DEADLINE_EXCEEDED) {\n        // treat as a normal failure, not an incident\n      }\n      return;\n    }\n    // use res.available\n  }\n);\n"}]}]
-25:["$","p","p-16",{"children":"Deadlines are not optional.\nIf you do not set them, you will eventually have a slow dependency and a pile-up behind it."}]
-26:["$","h2","h2-5",{"id":"5-streaming-when-it-is-actually-the-right-tool","className":"pt-20 -mt-20","children":"5. Streaming: when it is actually the right tool"}]
-27:["$","p","p-17",{"children":"Do not add streaming because it looks advanced.\nUse streaming when you need a long-lived channel:"}]
-28:["$","ul","ul-5",{"children":["\n",["$","li","li-0",{"children":"Mobile push connection with acknowledgements"}],"\n",["$","li","li-1",{"children":"Live updates to a dashboard"}],"\n",["$","li","li-2",{"children":"Low-latency fanout where polling is wasteful"}],"\n"]}]
-29:["$","p","p-18",{"children":"If you just need request, response, unary calls are simpler and easier to debug."}]
-2a:["$","h2","h2-6",{"id":"6-case-studies-netflix-and-uber","className":"pt-20 -mt-20","children":"6. Case studies: Netflix and Uber"}]
-2b:["$","p","p-19",{"children":"These are different companies, but the lessons are the same."}]
-2c:["$","h3","h3-0",{"id":"netflix-contracts-and-codegen-are-the-big-win","className":"pt-20 -mt-20","children":"Netflix: contracts and codegen are the big win"}]
-2d:["$","p","p-20",{"children":"Netflix chose gRPC largely for the interface definition and generated clients.\nAt scale, the time saved is not microseconds per call. It is engineering time and fewer client bugs."}]
-2e:["$","p","p-21",{"children":"Reference: CNCF Netflix case study on gRPC."}]
-2f:["$","h3","h3-1",{"id":"uber-streaming-for-mobile-push-better-tail-latency","className":"pt-20 -mt-20","children":"Uber: streaming for mobile push, better tail latency"}]
-30:["$","p","p-22",{"children":"Uber moved parts of their push platform to gRPC streaming.\nThey reported better p95 connection latency and improved delivery acknowledgement reliability by keeping everything on one stream."}]
-31:["$","p","p-23",{"children":"Reference: Uber engineering write-up on their next-gen push platform over gRPC."}]
-32:["$","h2","h2-7",{"id":"7-the-real-failure-modes","className":"pt-20 -mt-20","children":"7. The real failure modes"}]
-33:["$","p","p-24",{"children":"These are the ones that bite teams early."}]
-34:["$","h3","h3-2",{"id":"71-no-deadlines","className":"pt-20 -mt-20","children":"7.1 No deadlines"}]
-35:["$","p","p-25",{"children":"If you ship without deadlines:"}]
-36:["$","ul","ul-6",{"children":["\n",["$","li","li-0",{"children":"slow calls pile up"}],"\n",["$","li","li-1",{"children":"retries increase pressure"}],"\n",["$","li","li-2",{"children":"the system fails in a spiral"}],"\n"]}]
-37:["$","p","p-26",{"children":"Set deadlines everywhere and propagate them across hops."}]
-38:["$","h3","h3-3",{"id":"72-too-much-data-in-one-call","className":"pt-20 -mt-20","children":"7.2 Too much data in one call"}]
-39:["$","p","p-27",{"children":"gRPC is not a free pass to send large payloads."}]
-3a:["$","p","p-28",{"children":"Large messages:"}]
-3b:["$","ul","ul-7",{"children":["\n",["$","li","li-0",{"children":"increase tail latency"}],"\n",["$","li","li-1",{"children":"stress memory"}],"\n",["$","li","li-2",{"children":"increase GC pressure in managed runtimes"}],"\n"]}]
-3c:["$","p","p-29",{"children":"Prefer small messages and paginate when needed."}]
-3d:["$","h3","h3-4",{"id":"73-browser-constraints","className":"pt-20 -mt-20","children":"7.3 Browser constraints"}]
-3e:["$","p","p-30",{"children":"Browsers cannot talk to native gRPC the same way servers do.\nIf you need browser clients, you usually add a gateway (gRPC-Web or an HTTP API in front)."}]
-3f:["$","h3","h3-5",{"id":"74-debugging-without-good-tooling","className":"pt-20 -mt-20","children":"7.4 Debugging without good tooling"}]
-40:["$","p","p-31",{"children":"With REST, you can curl and read JSON.\nWith gRPC, you should plan for:"}]
-41:["$","ul","ul-8",{"children":["\n",["$","li","li-0",{"children":"structured logs (method name, status, latency)"}],"\n",["$","li","li-1",{"children":"tracing"}],"\n",["$","li","li-2",{"children":"a standard way to test locally (grpcurl, or a small dev client)"}],"\n"]}]
-42:["$","h2","h2-8",{"id":"8-checklist","className":"pt-20 -mt-20","children":"8. Checklist"}]
-43:["$","p","p-32",{"children":"Before you pick gRPC for a service boundary:"}]
-44:["$","ol","ol-1",{"children":["\n",["$","li","li-0",{"children":"The call is synchronous and needs a bounded latency budget."}],"\n",["$","li","li-1",{"children":"You will enforce deadlines by default."}],"\n",["$","li","li-2",{"children":"You can keep a shared proto contract stable (versioning discipline)."}],"\n",["$","li","li-3",{"children":"You have a plan for observability (status codes, latency, tracing)."}],"\n",["$","li","li-4",{"children":"You are not doing this for browsers without a gateway plan."}],"\n"]}]
+3e:I[60956,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"CodeBlockWithCopy"]
+15:["$","ul","ul-2",{"children":["\n",["$","li","li-0",{"children":"Both sides generate their code from that same file."}],"\n",["$","li","li-1",{"children":"Messages are compact binary protobuf, not JSON text."}],"\n",["$","li","li-2",{"children":"HTTP/2 lets many calls share one connection and compresses headers."}],"\n"]}]
+16:["$","p","p-7",{"children":"Speed is nice, but it isn't the main benefit. The main benefit is that the contract and every client generated from it stay in sync."}]
+17:["$","h2","h2-3",{"id":"3-the-contract-rules-that-keep-old-clients-working","className":"pt-20 -mt-20","children":"3. The contract: rules that keep old clients working"}]
+18:["$","p","p-8",{"children":["If you remember one thing from this post, make it this: a ",["$","code","code-0",{"children":".proto"}]," file is a public API, so treat it like one."]}]
+19:["$","p","p-9",{"children":"A few rules keep older clients working as the contract changes:"}]
+1a:["$","ul","ul-3",{"children":["\n",["$","li","li-0",{"children":"Never reuse a field number."}],"\n",["$","li","li-1",{"children":["When you remove a field, mark its number (and name) as ",["$","code","code-0",{"children":"reserved"}]," so nobody reuses it by accident."]}],"\n",["$","li","li-2",{"children":"Add new fields instead of changing what existing ones mean. Renaming is safe on the wire, but changing a field's meaning or type is not."}],"\n",["$","li","li-3",{"children":"Keep messages small and stable."}],"\n"]}]
+1b:["$","p","p-10",{"children":"Here's a contract for the Inventory check:"}]
+1c:["$","$L3e","pre-0",{"code":"syntax = \"proto3\";\n\npackage inventory.v1;\n\nservice InventoryService {\n  rpc CheckAvailability(CheckAvailabilityRequest) returns (CheckAvailabilityResponse);\n}\n\nmessage CheckAvailabilityRequest {\n  string sku = 1;\n  int32 quantity = 2;\n}\n\nmessage CheckAvailabilityResponse {\n  bool available = 1;\n  int32 available_quantity = 2;\n}\n","children":["$","code","code-0",{"className":"language-proto","children":"syntax = \"proto3\";\n\npackage inventory.v1;\n\nservice InventoryService {\n  rpc CheckAvailability(CheckAvailabilityRequest) returns (CheckAvailabilityResponse);\n}\n\nmessage CheckAvailabilityRequest {\n  string sku = 1;\n  int32 quantity = 2;\n}\n\nmessage CheckAvailabilityResponse {\n  bool available = 1;\n  int32 available_quantity = 2;\n}\n"}]}]
+1d:["$","h2","h2-4",{"id":"4-a-small-typescript-example-with-a-deadline","className":"pt-20 -mt-20","children":"4. A small TypeScript example with a deadline"}]
+1e:["$","p","p-11",{"children":["This uses ",["$","code","code-0",{"children":"@grpc/grpc-js"}]," and ",["$","code","code-1",{"children":"@grpc/proto-loader"}],"."]}]
+1f:["$","p","p-12",{"children":"The server side. The stock number here is a placeholder; a real handler would look it up:"}]
+20:["$","$L3e","pre-1",{"code":"import * as grpc from '@grpc/grpc-js';\n\nfunction checkAvailability(\n  call: grpc.ServerUnaryCall<any, any>,\n  callback: grpc.sendUnaryData<any>,\n) {\n  const { sku, quantity } = call.request;\n  const inStock = 42; // placeholder: look this up in your inventory store\n  const available = sku !== '' && quantity > 0 && quantity <= inStock;\n  callback(null, { available, available_quantity: inStock });\n}\n","children":["$","code","code-0",{"className":"language-ts","children":"import * as grpc from '@grpc/grpc-js';\n\nfunction checkAvailability(\n  call: grpc.ServerUnaryCall<any, any>,\n  callback: grpc.sendUnaryData<any>,\n) {\n  const { sku, quantity } = call.request;\n  const inStock = 42; // placeholder: look this up in your inventory store\n  const available = sku !== '' && quantity > 0 && quantity <= inStock;\n  callback(null, { available, available_quantity: inStock });\n}\n"}]}]
+21:["$","p","p-13",{"children":"The client side, with a deadline:"}]
+22:["$","$L3e","pre-2",{"code":"import * as grpc from '@grpc/grpc-js';\n\n// Give the call a little more room than the p95 target,\n// otherwise roughly 1 in 20 normal requests would time out.\nconst deadline = new Date(Date.now() + 150);\n\nclient.CheckAvailability(\n  { sku: 'SKU-123', quantity: 2 },\n  { deadline },\n  (err: grpc.ServiceError | null, res?: any) => {\n    if (err) {\n      if (err.code === grpc.status.DEADLINE_EXCEEDED) {\n        // An expected failure: fall back, or tell the user to retry.\n      }\n      return;\n    }\n    // use res.available\n  },\n);\n","children":["$","code","code-0",{"className":"language-ts","children":"import * as grpc from '@grpc/grpc-js';\n\n// Give the call a little more room than the p95 target,\n// otherwise roughly 1 in 20 normal requests would time out.\nconst deadline = new Date(Date.now() + 150);\n\nclient.CheckAvailability(\n  { sku: 'SKU-123', quantity: 2 },\n  { deadline },\n  (err: grpc.ServiceError | null, res?: any) => {\n    if (err) {\n      if (err.code === grpc.status.DEADLINE_EXCEEDED) {\n        // An expected failure: fall back, or tell the user to retry.\n      }\n      return;\n    }\n    // use res.available\n  },\n);\n"}]}]
+23:["$","p","p-14",{"children":"Deadlines aren't optional. Without them, sooner or later a dependency slows down and requests pile up behind it. And note the number: if the deadline is the same as your p95 target, you'll fail about 5% of perfectly normal calls by design. Set it from your overall latency budget, not your average."}]
+24:["$","h2","h2-5",{"id":"5-when-streaming-is-the-right-tool","className":"pt-20 -mt-20","children":"5. When streaming is the right tool"}]
+25:["$","p","p-15",{"children":"Don't add streaming because it looks advanced. Use it when you actually need a connection that stays open:"}]
+26:["$","ul","ul-4",{"children":["\n",["$","li","li-0",{"children":"A push connection to mobile apps, with delivery acknowledgements."}],"\n",["$","li","li-1",{"children":"Live updates to a dashboard."}],"\n",["$","li","li-2",{"children":"Sending updates to many clients where polling would waste resources."}],"\n"]}]
+27:["$","p","p-16",{"children":"If all you need is one request and one response, a normal (unary) call is simpler and much easier to debug."}]
+28:["$","h2","h2-6",{"id":"6-what-netflix-and-uber-learned","className":"pt-20 -mt-20","children":"6. What Netflix and Uber learned"}]
+29:["$","p","p-17",{"children":"These are very different companies, but they came to similar conclusions."}]
+2a:["$","h3","h3-0",{"id":"netflix-the-contract-and-generated-code-were-the-big-win","className":"pt-20 -mt-20","children":"Netflix: the contract and generated code were the big win"}]
+2b:["$","p","p-18",{"children":["According to the ",["$","a","a-0",{"href":"https://www.cncf.io/case-studies/netflix/","children":"CNCF case study on Netflix"}],", Netflix's platform team evaluated several options and chose gRPC mostly for the interface definition and the code generated from it, which also worked across the languages their engineers were using. At that scale, the savings aren't microseconds per call. They're engineering time and fewer bugs in hand-written clients."]}]
+2c:["$","h3","h3-1",{"id":"uber-streaming-for-mobile-push","className":"pt-20 -mt-20","children":"Uber: streaming for mobile push"}]
+2d:["$","p","p-19",{"children":["In ",["$","a","a-0",{"href":"https://www.uber.com/blog/ubers-next-gen-push-platform-on-grpc/","children":"Uber's write-up on its next-generation push platform"}],", Uber describes moving its mobile push system to bidirectional gRPC streaming. Keeping messages and their acknowledgements on one stream improved connection latency and made delivery more reliable."]}]
+2e:["$","h2","h2-7",{"id":"7-where-teams-get-hurt","className":"pt-20 -mt-20","children":"7. Where teams get hurt"}]
+2f:["$","p","p-20",{"children":"These are the problems that show up early."}]
+30:["$","h3","h3-2",{"id":"71-no-deadlines","className":"pt-20 -mt-20","children":"7.1 No deadlines"}]
+31:["$","p","p-21",{"children":"Without deadlines, slow calls pile up, retries add even more load, and the system can spiral down. Set a deadline on every call and pass the remaining time along to downstream calls, so a request doesn't keep working after the caller has given up. If you retry, limit the number of retries and back off between them."}]
+32:["$","h3","h3-3",{"id":"72-too-much-data-in-one-call","className":"pt-20 -mt-20","children":"7.2 Too much data in one call"}]
+33:["$","p","p-22",{"children":"gRPC isn't a free pass to send large payloads. Big messages raise tail latency, use more memory, and add garbage-collection pressure in languages like Java, Go, and Node.js. gRPC also caps incoming messages at 4 MB by default. Keep messages small and paginate when you need more."}]
+34:["$","h3","h3-4",{"id":"73-browsers","className":"pt-20 -mt-20","children":"7.3 Browsers"}]
+35:["$","p","p-23",{"children":"Browsers can't speak native gRPC the way servers can. If browsers need to call the service, you'll usually put something in front: gRPC-Web through a proxy such as Envoy, or a regular HTTP/JSON API."}]
+36:["$","h3","h3-5",{"id":"74-debugging","className":"pt-20 -mt-20","children":"7.4 Debugging"}]
+37:["$","p","p-24",{"children":["With REST, you can ",["$","code","code-0",{"children":"curl"}]," an endpoint and read the JSON. With gRPC, plan ahead for:"]}]
+38:["$","ul","ul-5",{"children":["\n",["$","li","li-0",{"children":"Structured logs with the method name, status code, and latency."}],"\n",["$","li","li-1",{"children":"Distributed tracing."}],"\n",["$","li","li-2",{"children":["A standard way to call services locally, such as ",["$","code","code-0",{"children":"grpcurl"}]," or a small dev client."]}],"\n"]}]
+39:["$","h2","h2-8",{"id":"8-checklist","className":"pt-20 -mt-20","children":"8. Checklist"}]
+3a:["$","p","p-25",{"children":"Before choosing gRPC for a service boundary, check that:"}]
+3b:["$","ol","ol-1",{"children":["\n",["$","li","li-0",{"children":"The call is synchronous and has a clear latency budget."}],"\n",["$","li","li-1",{"children":"You'll set deadlines on every call by default."}],"\n",["$","li","li-2",{"children":["You can keep a shared ",["$","code","code-0",{"children":".proto"}]," contract stable and versioned."]}],"\n",["$","li","li-3",{"children":"You have a plan for observability: status codes, latency, and tracing."}],"\n",["$","li","li-4",{"children":"If browsers need access, you have a plan for a gateway."}],"\n"]}]
 a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-c:[["$","title","0",{"children":"gRPC in real systems: contracts, deadlines, and streaming | Hg's Portfolio"}],["$","meta","1",{"name":"description","content":"When a service needs a fast answer, gRPC is a great fit. This post shows a small TypeScript setup, the failure modes that bite teams, and what Netflix and Uber learned at scale."}],["$","meta","2",{"name":"keywords","content":"gRPC,Microservices,Architecture,TypeScript,Backend"}],["$","link","3",{"rel":"canonical","href":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"}],["$","meta","4",{"name":"google-site-verification","content":"OHqTl_CUC6UNI90uBoGk9FSiU9orGMSq7dWROOccWms"}],["$","meta","5",{"property":"og:title","content":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","meta","6",{"property":"og:description","content":"When a service needs a fast answer, gRPC is a great fit. This post shows a small TypeScript setup, the failure modes that bite teams, and what Netflix and Uber learned at scale."}],["$","meta","7",{"property":"og:url","content":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"}],["$","meta","8",{"property":"og:site_name","content":"Hg's Portfolio"}],["$","meta","9",{"property":"og:image","content":"https://hgq287.github.io/og-default.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","meta","13",{"property":"og:type","content":"article"}],["$","meta","14",{"property":"article:published_time","content":"2026-06-12T00:00:00.000Z"}],["$","meta","15",{"property":"article:tag","content":"gRPC"}],["$","meta","16",{"property":"article:tag","content":"Microservices"}],["$","meta","17",{"property":"article:tag","content":"Architecture"}],["$","meta","18",{"property":"article:tag","content":"TypeScript"}],["$","meta","19",{"property":"article:tag","content":"Backend"}],["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","21",{"name":"twitter:title","content":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","meta","22",{"name":"twitter:description","content":"When a service needs a fast answer, gRPC is a great fit. This post shows a small TypeScript setup, the failure modes that bite teams, and what Netflix and Uber learned at scale."}],["$","meta","23",{"name":"twitter:image","content":"https://hgq287.github.io/og-default.png"}]]
+c:[["$","title","0",{"children":"gRPC in real systems: contracts, deadlines, and streaming | Hg's Portfolio"}],["$","meta","1",{"name":"description","content":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale."}],["$","meta","2",{"name":"keywords","content":"gRPC,Microservices,Architecture,TypeScript,Backend"}],["$","link","3",{"rel":"canonical","href":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"}],["$","meta","4",{"name":"google-site-verification","content":"OHqTl_CUC6UNI90uBoGk9FSiU9orGMSq7dWROOccWms"}],["$","meta","5",{"property":"og:title","content":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","meta","6",{"property":"og:description","content":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale."}],["$","meta","7",{"property":"og:url","content":"https://hgq287.github.io/systems/grpc-real-systems-contracts-deadlines-streaming"}],["$","meta","8",{"property":"og:site_name","content":"Hg's Portfolio"}],["$","meta","9",{"property":"og:image","content":"https://hgq287.github.io/og-default.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","meta","13",{"property":"og:type","content":"article"}],["$","meta","14",{"property":"article:published_time","content":"2026-06-12T00:00:00.000Z"}],["$","meta","15",{"property":"article:tag","content":"gRPC"}],["$","meta","16",{"property":"article:tag","content":"Microservices"}],["$","meta","17",{"property":"article:tag","content":"Architecture"}],["$","meta","18",{"property":"article:tag","content":"TypeScript"}],["$","meta","19",{"property":"article:tag","content":"Backend"}],["$","meta","20",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","21",{"name":"twitter:title","content":"gRPC in real systems: contracts, deadlines, and streaming"}],["$","meta","22",{"name":"twitter:description","content":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale."}],["$","meta","23",{"name":"twitter:image","content":"https://hgq287.github.io/og-default.png"}]]
 8:null

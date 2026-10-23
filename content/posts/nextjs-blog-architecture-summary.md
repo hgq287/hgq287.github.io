@@ -1,8 +1,8 @@
 ---
 slug: "nextjs-blog-architecture-summary"
 title: "How this Next.js blog is put together"
-date: "2025-12-09"
-excerpt: "The stack behind this site: App Router, static generation, Markdown content, and a layout that stays easy to extend."
+date: "2025-08-09"
+excerpt: "The stack behind this site: the App Router, static generation, Markdown posts, and a layout that's easy to extend."
 tags:
 - Next.js
 - Architecture
@@ -11,35 +11,37 @@ tags:
 - Performance
 ---
 
-This site uses App Router, SSG, Markdown content, and static export to GitHub Pages. The setup stays intentionally small, so publishing a new post is routine and low effort.
+This site is built with Next.js using the App Router. Every page is generated at build time from Markdown files and exported as a static site to GitHub Pages. I kept the setup small on purpose, so publishing a new post just means adding a file.
 
-## Core stack
+## The stack
 
-- **Framework:** Next.js (App Router) with React and TypeScript.
-- **Rendering:** Static Site Generation (SSG). Pages are built at build time; no runtime server needed for content.
-- **Content:** Markdown files in `public/content/` (posts in `posts/`, intro in `intro.md`). Front matter (YAML) holds metadata (title, date, excerpt, tags). Content is read at build time via the filesystem and parsed with `gray-matter`.
-- **Styling:** Tailwind CSS plus a global CSS file for layout, header, footer, and blog-specific styles (sidebar, prose, minimap).
-- **Deployment:** Static export (e.g. GitHub Pages). No Node server required.
+- **Framework:** Next.js with the App Router, React, and TypeScript.
+- **Rendering:** Static site generation (SSG). Every page is built ahead of time, so no server is needed to serve content.
+- **Content:** Markdown files in `public/content/`. Posts are in `posts/`, and the home page intro is in `intro.md`. Each file starts with YAML front matter for the title, date, excerpt, and tags. At build time, the files are read from disk and parsed with `gray-matter`.
+- **Styling:** Tailwind CSS, plus one global CSS file for the layout, header, footer, and blog-specific pieces like the sidebar, the article text, and the table of contents.
+- **Hosting:** A static export, so it runs on GitHub Pages with no Node server.
 
-## Structure and layout
+One side effect of keeping the content in `public/` is that the raw Markdown files are published too, and anyone can open them by URL. That's fine for a public blog, but don't put drafts there.
 
-- **Home:** Single column: header, intro (from `intro.md`), list of recent posts, footer. Max width 42rem; padding aligned on left and right.
-- **Blog:** Two-level layout. Blog index shows the latest post; post list lives in a sidebar (desktop) or is reachable via navigation. Each post has its own route `/blog/[slug]`.
-- **Header:** Sticky, shared across home and blog. Navigation items (Home, Blog, Systems) and optional hamburger menu for small screens. When the hamburger is off, nav is centered on mobile.
-- **Footer:** Same on all pages: links (Stack Overflow, GitHub, view source), then copyright.
+## Layout
 
-## Data and content flow
+- **Home page:** One column with the header, the intro from `intro.md`, a list of recent posts, and the footer. The content is at most 42rem wide, with equal padding on both sides.
+- **Blog:** The blog index shows the latest post. On desktop, the list of posts sits in a sidebar. On smaller screens, you reach it through the navigation. Each post has its own page at `/blog/[slug]`.
+- **Header:** It stays at the top of the screen and is the same on every page. It links to Home, Blog, and Systems, and it can show a hamburger menu on small screens. When the hamburger menu is turned off, the links are centered on mobile.
+- **Footer:** The same on every page. It has links to Stack Overflow, GitHub, and the site's source code, then the copyright line.
 
-- **Posts:** Metadata (slug, title, date, excerpt, tags) is read from Markdown front matter. Full post content is loaded by slug when rendering a post page. Posts are sorted by date (newest first).
-- **Intro:** Home intro comes from `public/content/intro.md` (title + body). Optional paragraphs are split by double newline and rendered as separate paragraphs.
-- **Table of contents:** Headings are extracted from post Markdown (e.g. with a utility) to build an on-page minimap for long articles.
+## How content flows
 
-## Performance and optimization
+- **Posts:** Each post's slug, title, date, excerpt, and tags come from its front matter. The full post is loaded by its slug when its page is built. Posts are listed newest first.
+- **Intro:** The home page intro comes from `public/content/intro.md`, which has a title and a body. Paragraphs are split on blank lines, and each one is rendered separately.
+- **Table of contents:** The headings in each post are pulled out of the Markdown to build a small table of contents beside long articles.
 
-- **Static generation:** All post pages are pre-rendered at build time via `generateStaticParams`, so first load is fast and no content API is needed at runtime.
-- **Images:** Next.js `Image` is used where needed (e.g. favicon in the header) for optimization.
-- **Fonts:** Google fonts (e.g. Source Sans 3, Source Serif 4) are loaded via `next/font` with `display: swap` to avoid layout shift.
+## Performance
+
+- **Static pages:** `generateStaticParams` builds every post page ahead of time. Pages load fast, and there's no API to call when someone visits.
+- **Images:** The Next.js `Image` component is used for a few images, like the icon in the header. A static export can't use Next.js's built-in image optimization, because that needs a server. So images are served as they are (`images.unoptimized: true`). Keep image files small before adding them.
+- **Fonts:** Source Sans 3 and Source Serif 4 are loaded from Google Fonts through `next/font`. It hosts the font files with the site and sizes the fallback font to match, which keeps the layout from jumping when the real font loads. `display: swap` shows text right away in the fallback font instead of waiting.
 
 ## Summary
 
-The blog is a static Next.js app. Markdown is the source of truth, pages are pre-rendered, and shared layout keeps the UI consistent. The codebase stays simple and easy to extend with more posts or pages.
+The blog is a static Next.js site. The Markdown files are the single source of content, every page is built ahead of time, and a shared layout keeps the pages consistent. The code stays simple, so adding a post or a page is easy.

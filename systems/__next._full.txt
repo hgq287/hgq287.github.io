@@ -7,99 +7,97 @@
 9:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"ViewportBoundary"]
 b:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"MetadataBoundary"]
 d:I[68027,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"default"]
-:HL["/_next/static/chunks/1dd946962db2aff3.css","style"]
-:HL["/_next/static/media/47df9ba1c7236d3b-s.p.7bbb93ea.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/_next/static/media/68d403cf9f2c68c5-s.p.f9f15f61.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"P":null,"b":"rrGoOIWmKaAzaMY7DuA2_","c":["","systems"],"q":"","i":false,"f":[[["",{"children":["systems",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1dd946962db2aff3.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/58689c96b0676c41.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"source_sans_3_ef15b96b-module__iXAkeG__variable source_serif_4_ee15e1dc-module__HXKgIG__variable","children":["$","body",null,{"className":"font-sans antialiased","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Person\",\"@id\":\"https://hgq287.github.io/#person\",\"name\":\"Hung Q. Truong\",\"url\":\"https://hgq287.github.io\",\"sameAs\":[\"https://www.linkedin.com/in/hgq287\",\"https://github.com/hgq287\",\"https://stackoverflow.com/users/12345813/hgq287\"],\"jobTitle\":\"Systems Architect; Principal AI Engineer\"},{\"@type\":\"WebSite\",\"@id\":\"https://hgq287.github.io/#website\",\"name\":\"Hg's Portfolio\",\"url\":\"https://hgq287.github.io\",\"description\":\"Systems Architect, 15+ years. Shared engines in Rust, Swift, and C++. Edge AI, on-device inference, and delivery on GCP and GitHub Actions.\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https://hgq287.github.io/#person\"}}]}"}}],["$","$L2",null,{"attribute":"data-theme","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L5",[["$","script","script-0",{"src":"/_next/static/chunks/a22b040cde76a1a9.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3c86dd9086b2f598.js","async":true,"nonce":"$undefined"}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],{},null,false,false]},null,false,false]},null,false,false],["$","$1","h",{"children":[null,["$","$L9",null,{"children":"$@a"}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$7",null,{"name":"Next.Metadata","children":"$@c"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$d",[]],"S":true}
+:HL["/_next/static/chunks/327a8e241ea18b5c.css","style"]
+:HL["/_next/static/media/47df9ba1c7236d3b-s.p.62a2f842.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/68d403cf9f2c68c5-s.p.fe21a1cd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"P":null,"b":"rFgl8yUYhCLiZHJVJjDwW","c":["","systems"],"q":"","i":false,"f":[[["",{"children":["systems",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/327a8e241ea18b5c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/58689c96b0676c41.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"source_sans_3_ef15b96b-module__iXAkeG__variable source_serif_4_ee15e1dc-module__HXKgIG__variable","children":["$","body",null,{"className":"font-sans antialiased","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Person\",\"@id\":\"https://hgq287.github.io/#person\",\"name\":\"Hung Q. Truong\",\"url\":\"https://hgq287.github.io\",\"sameAs\":[\"https://www.linkedin.com/in/hgq287\",\"https://github.com/hgq287\",\"https://stackoverflow.com/users/12345813/hgq287\"],\"jobTitle\":\"Systems Architect; Principal AI Engineer\"},{\"@type\":\"WebSite\",\"@id\":\"https://hgq287.github.io/#website\",\"name\":\"Hg's Portfolio\",\"url\":\"https://hgq287.github.io\",\"description\":\"Systems Architect, 15+ years. Shared engines in Rust, Swift, and C++. Edge AI, on-device inference, and delivery on GCP and GitHub Actions.\",\"inLanguage\":\"en-US\",\"publisher\":{\"@id\":\"https://hgq287.github.io/#person\"}}]}"}}],["$","$L2",null,{"attribute":"data-theme","children":["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L4",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L5",[["$","script","script-0",{"src":"/_next/static/chunks/a22b040cde76a1a9.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3c86dd9086b2f598.js","async":true,"nonce":"$undefined"}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],{},null,false,false]},null,false,false]},null,false,false],["$","$1","h",{"children":[null,["$","$L9",null,{"children":"$@a"}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$7",null,{"name":"Next.Metadata","children":"$@c"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],false]],"m":"$undefined","G":["$d",[]],"S":true}
 e:I[11997,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/a22b040cde76a1a9.js","/_next/static/chunks/3c86dd9086b2f598.js"],"default"]
-f:T4d80,
-A lot of desktop advice still assumes you pick a native UI kit per OS, then hope the two products stay in sync. We did not want that. We wanted one design, one engine, two installers.
+f:T59ee,
+A lot of desktop advice still assumes you'll build a native UI for each OS and hope the two versions stay in sync. We didn't want that. We wanted one design, one engine, and two installers.
 
-This is the stack we would pick again for a local utility (scan, classify, talk to OS APIs, optional on-device model): **Tauri 2** for the window, **React** for the chrome, **Rust** for everything that can ruin a user's files.
+This is the stack I'd pick again for a local utility, the kind of app that scans files, sorts them by rules, calls OS APIs, and maybe runs a small on-device model: Tauri 2 for the window, React for the interface, and Rust for everything that could damage a user's files.
 
-Tauri 2 can also target **iOS and Android**. That is a real option, not vapor. It is also the junior sibling of desktop.
+Tauri 2 can also build for iOS and Android. That's a real option, but mobile is clearly less mature than desktop.
 
-Notes below are from building and shipping that kind of app, not from a framework landing page.
+These notes come from building and shipping that kind of app, not from a framework's marketing page. The goal was simple: keep the Mac app, the Windows app, a command-line tool, and a weekly scheduled job on one set of rules, and ship signed installers for both platforms without ending up with two products.
 
-**Goal:** keep Mac, Windows, the CLI, and a weekly job on **one rulebook**, then sign both desktop installers without inventing a second product.
-
-## Table of contents
+## Contents
 
 1. [What Tauri plus Rust actually is](#1-what-tauri-plus-rust-actually-is)
 2. [The trade-off we accepted](#2-the-trade-off-we-accepted)
-3. [Why Tauri, not SwiftUI or WinForms](#3-why-tauri-not-swiftui-or-winforms)
-4. [Why Rust, not Swift-only, KMP, C#, or C++](#4-why-rust-not-swift-only-kmp-c-or-c)
-5. [Can Tauri plus Rust do Slack or ClickUp?](#5-can-tauri-plus-rust-do-slack-or-clickup)
-6. [Mobile: yes you can, you probably should not ship the same app](#6-mobile-yes-you-can-you-probably-should-not-ship-the-same-app)
-7. [On-device AI, Mac vs Windows: a stack that does not fork](#7-on-device-ai-mac-vs-windows-a-stack-that-does-not-fork)
-8. [Performance: what to measure, not what to brag about](#8-performance-what-to-measure-not-what-to-brag-about)
-9. [Database strategy](#9-database-strategy)
-10. [System design (patterns that survive a second OS)](#10-system-design-patterns-that-survive-a-second-os)
-11. [CI/CD, signing, and a workflow that is not a demo](#11-cicd-signing-and-a-workflow-that-is-not-a-demo)
+3. [Why Tauri, not SwiftUI or a Windows UI kit](#3-why-tauri-not-swiftui-or-a-windows-ui-kit)
+4. [Why Rust, not Swift, Kotlin Multiplatform, C#, or C++](#4-why-rust-not-swift-kotlin-multiplatform-c-or-c)
+5. [Could you build Slack or ClickUp with it?](#5-could-you-build-slack-or-clickup-with-it)
+6. [Mobile: you can, but probably not the same app](#6-mobile-you-can-but-probably-not-the-same-app)
+7. [On-device AI that works the same on Mac and Windows](#7-on-device-ai-that-works-the-same-on-mac-and-windows)
+8. [Performance: what to measure](#8-performance-what-to-measure)
+9. [Local data](#9-local-data)
+10. [Design patterns that survive a second OS](#10-design-patterns-that-survive-a-second-os)
+11. [CI/CD and code signing](#11-cicd-and-code-signing)
 12. [Checklist](#12-checklist)
 
 ## 1. What Tauri plus Rust actually is
 
-Tauri is a **thin native shell**. On macOS you get a WKWebView. On Windows you get WebView2. On iOS, WKWebView again. On Android, the system WebView. Your UI is HTML/CSS/JS (we use React). The interesting work lives in a **Rust process** that the webview talks to over a small IPC layer.
+Tauri is a thin native shell around the web view the OS already has: WKWebView on macOS and iOS, WebView2 on Windows, and the system WebView on Android. Your interface is HTML, CSS, and JavaScript (we use React). The real work happens in Rust, and the web view talks to it through a small messaging layer.
 
-That is the opposite of Electron, where Chromium *is* the app. It is also the opposite of SwiftUI, where the UI *is* the Mac.
+That's the opposite of Electron, which bundles its own copy of Chromium with every app. It's also the opposite of SwiftUI, where the interface is tied to Apple's platforms.
 
 ![Tauri plus Rust: one window, one engine](/images/systems/tauri-shell-architecture.svg)
 
-A useful mental model:
+Here's who owns what:
 
-| Piece | Who owns it |
-|-------|-------------|
-| Window, title bar, menus (desktop) | Tauri (OS chrome) |
+| Piece | Owned by |
+|-------|----------|
+| Window, title bar, menus | Tauri (native OS) |
 | Screens, lists, settings | React |
-| Scan, rules, delete, license, schedule | Rust |
-| Trash / Recycle Bin, Finder, Explorer | Tiny Rust (or a few lines of FFI) per OS |
+| Scanning, rules, deleting, licensing, scheduling | Rust |
+| Trash / Recycle Bin, Finder, Explorer | A small amount of OS-specific Rust or native code |
 
-If you put risk logic in React, you will rewrite it in the CLI and again in the weekly job. We did not.
+If you put the risky logic in React, you'll end up rewriting it for the CLI and again for the scheduled job. We didn't.
 
 ## 2. The trade-off we accepted
 
-We traded **native widgets and a faster first Mac (or Windows) UI** for **one engine and one design**.
+We gave up native widgets and a faster first version on one platform. In return we got one engine and one design.
 
 What we gave up:
 
-- SwiftUI / AppKit density. Webview CSS will never look like System Settings.
-- Best-in-class mobile. Tauri on iOS/Android is reuse, not a phone-first product.
-- Hiring. Rust plus a bit of FFI is harder to staff than C# on Windows or Swift on Mac.
-- Day-one speed. A SwiftUI prototype of the list is shorter. The third delete path is more expensive.
+- **The native look.** A web view styled with CSS will never feel quite like macOS System Settings.
+- **A great mobile app.** Tauri on iOS and Android is a way to reuse code, not a way to build a phone-first product.
+- **Easy hiring.** Rust with some native interop is harder to hire for than C# on Windows or Swift on Mac.
+- **Speed on day one.** A SwiftUI prototype is quicker to write. It's the third copy of the delete logic that gets expensive.
 
-What we bought:
+What we got:
 
 - Mac and Windows are the same product, not two roadmaps.
-- GUI, CLI, and a weekly job cannot invent their own Trash rules.
-- A small installer and no bundled Chromium.
-- On-device copy that fails to static rules, not a second AI stack per OS.
+- The app, the CLI, and the scheduled job can't each make up their own rules for what goes to the Trash.
+- A small installer, with no bundled Chromium.
+- On-device AI text that falls back to fixed wording when the model isn't available, instead of a separate AI stack per OS.
 
-If the product is a website in a window, this trade is the wrong one. Stay on Electron. If the product is OS APIs plus a rulebook, this is the trade I would make again.
+If your product is basically a website in a window, this is the wrong trade, and Electron is the better choice. If your product is OS APIs plus a set of rules, this is the trade I'd make again.
 
-The rest of this post is that trade in detail, not a feature list.
+The rest of this post goes through that trade in detail.
 
-## 3. Why Tauri, not SwiftUI or WinForms
+## 3. Why Tauri, not SwiftUI or a Windows UI kit
 
-**SwiftUI** is the right call if the product is Mac-only and you want System Settings density, Widgets, and reviewers who live in Xcode. The cost is a **second product** the day you need Windows. You do not "just add WinUI later." You hire a Windows team or you stall.
+**SwiftUI** is the right choice if the product is Mac-only and you want the most native feel, widgets, and the full Apple toolchain. The cost shows up the day you need Windows: it's a second product. You don't "just add a Windows version later." You hire a Windows team, or the Windows version stalls.
 
-**WinForms / WPF / WinUI** is the same story in reverse. Fine for an internal Windows tool. Painful if the Mac build is supposed to be the same app, not a cousin.
+**WinForms, WPF, or WinUI** is the same story in reverse. They're fine for an internal Windows tool, and painful if the Mac build is supposed to be the same app.
 
-**Electron** would have given us one UI, but we would ship Chromium, eat RAM, and fight autoupdate size. For a disk utility that people leave in the menu bar, that is the wrong default.
+**Electron** would have given us one UI, but we'd be shipping Chromium, using more memory, and dealing with large update downloads. For a disk utility that people leave running in the menu bar, that's the wrong default.
 
-Tauri is the boring middle: one React UI, native webviews the OS already updates, Rust for the kernel.
+Tauri is the sensible middle ground: one React UI, a web view the OS keeps updated, and Rust for the core.
 
 ### SwiftUI vs Tauri, in code
 
-Same job: list leftovers, user confirms, then move to Trash. SwiftUI wants the list and the side effect in the same world.
+The same job in both: show a list of leftover files, let the user confirm, then move them to the Trash. In SwiftUI, the list and the action that deletes things naturally end up in the same place:
 
 ```swift
 struct ReviewView: View {
     @State var items: [Leftover] = []
 
     var body: some View {
-        List(items) { item in
-            Toggle(item.title, isOn: $items[item.id].selected)
+        List($items) { $item in
+            Toggle(item.title, isOn: $item.selected)
         }
         Button("Move to Trash") {
             Task { try await TrashService.move(items.filter(\.selected)) }
@@ -108,14 +106,14 @@ struct ReviewView: View {
 }
 ```
 
-That compiles. Six months later, `TrashService` has grown a CLI, a launchd job, and a "just this once" skip. You now have **three delete paths**.
+That works fine. Six months later, `TrashService` is also being called from a CLI, a scheduled `launchd` job, and a "just this once" special case. Now you have three ways to delete files.
 
-Tauri keeps the list dumb. Rust owns confirm:
+With Tauri, the list stays simple, and Rust owns the decision:
 
 ```rust
 #[tauri::command]
-fn purge_execute(state: State<App>, ids: Vec<String>) -> Result<Receipt, String> {
-    let plan = state.engine.plan_purge(&ids)?;
+fn purge_execute(state: tauri::State<'_, App>, ids: Vec<String>) -> Result<Receipt, String> {
+    let plan = state.engine.plan_purge(&ids).map_err(|e| e.to_string())?;
     state.engine.execute_purge(&plan).map_err(|e| e.to_string())
 }
 ```
@@ -127,195 +125,195 @@ async function confirmTrash(ids: string[]) {
 }
 ```
 
-The React side cannot invent a new delete. The CLI calls the same `execute_purge`. That is the whole point of the split.
+React can't invent a new way to delete things. The CLI calls the same `execute_purge`. That's the whole point of the split.
 
-SwiftUI snippet is shorter on day one. Tauri plus Rust is longer on day one and cheaper when Windows, CLI, and a weekly job show up. That is the same trade as section 2, in code.
+The SwiftUI version is shorter on day one. The Tauri and Rust version is longer on day one, and cheaper once Windows, the CLI, and the scheduled job show up. It's the same trade as section 2, in code.
 
-## 4. Why Rust, not Swift-only, KMP, C#, or C++
+## 4. Why Rust, not Swift, Kotlin Multiplatform, C#, or C++
 
-The UI kit is not the hard part. The hard part is **one set of rules** that must match on Mac, Windows, and a headless CLI.
+The UI toolkit isn't the hard part. The hard part is one set of rules that behaves the same on Mac, on Windows, and in a CLI with no UI at all.
 
 | Option | What you get | What you pay |
 |--------|--------------|--------------|
-| **Rust** | One engine crate. Memory safety. Easy to ship a CLI from the same code. `unsafe` stays at OS edges. | Steeper hiring. Slower UI iteration unless the webview owns chrome. |
-| **Swift + Foundation** | Best Mac APIs. SwiftUI for free. | Windows is a rewrite or a JNI-shaped mess. CLI on Windows is not this codebase. |
-| **Kotlin Multiplatform** | Shared domain on JVM/Native. Decent mobile story. | Desktop is still the weak sibling. ONNX/ORT and Trash APIs are not KMP's home. Two UI toolkits anyway. |
-| **C# (.NET MAUI / Avalonia)** | Fast to staff. Fine Windows story. | Mac is second-class or a different UI. Native Mac Trash and signing are the usual tax. |
-| **C++** | Fast, everywhere. | You *will* leak, and you will debug it on two OS. Not worth it unless you already have that team. |
+| **Rust** | One engine crate, memory safety, and a CLI from the same code. Unsafe code stays at the OS edges. | Harder hiring, and slower UI work unless the web view handles the interface. |
+| **Swift** | The best Mac APIs, and SwiftUI. | Swift does run on Windows, but the tooling and libraries there are much thinner. In practice, Windows becomes a second codebase. |
+| **Kotlin Multiplatform** | Shared logic, and a good mobile story. | Desktop is its weakest target, ONNX Runtime and OS trash APIs aren't well covered, and you still need separate UIs. |
+| **C# (.NET MAUI, Avalonia)** | Easy to hire for, and strong on Windows. | Mac support is weaker, and native Mac features like the Trash and signing take extra work. |
+| **C++** | Fast, and runs everywhere. | Memory bugs are easy to introduce and hard to track down on two OSes. Only worth it if you already have a strong C++ team. |
 
-### Pros of Rust for this class of app
+### Why Rust works well for this kind of app
 
-- One `Engine` for GUI, CLI, and Task Scheduler / launchd.
-- Ports and adapters stay honest: core has no `~/Library` literals.
-- FFI to CoreML/DirectML via a crate is ugly but **one** ugly, not two languages.
-- No GC pauses in a long file walk.
+- One `Engine` serves the GUI, the CLI, and the scheduled job (Task Scheduler on Windows, `launchd` on Mac).
+- The core stays clean: no hard-coded paths like `~/Library` inside the business logic.
+- Calling CoreML or DirectML through a crate isn't pretty, but it's one piece of glue code in one language, not two.
+- There are no garbage-collection pauses during a long file scan.
 
-### Cons
+### The downsides
 
-- Webview CSS is not AppKit. You will fight density and fonts.
-- Async Rust plus a UI thread takes discipline (one engine mutex, don't block the webview).
-- Debug symbols and link times are worse than Swift in Xcode.
-- You still write a little Objective-C or `windows` crate code. Rust does not erase the OS.
+- A web view styled with CSS isn't native. You'll fight spacing and fonts.
+- Async Rust alongside a UI needs discipline: one lock around the engine, and never block the web view.
+- Build times and debugging are slower than Swift in Xcode.
+- You'll still write some Objective-C or Windows API code. Rust doesn't make the OS go away.
 
-KMP is what I would use if the *same* domain had to run in iOS and Android *as first-class clients* next year. For two desktop OSes and a CLI, Rust is the shorter path. If mobile later needs a native look, you can still keep the Rust kernel and put SwiftUI or Compose on top (UniFFI). That is a different product surface, not a Tauri checkbox.
+I'd choose Kotlin Multiplatform if the same logic had to run in strong native iOS and Android apps next year. For two desktop platforms and a CLI, Rust is the shorter path. And if mobile later needs a fully native feel, you can keep the Rust core and put SwiftUI or Jetpack Compose on top of it with UniFFI. That's a separate product decision, not a Tauri setting.
 
-## 5. Can Tauri plus Rust do Slack or ClickUp?
+## 5. Could you build Slack or ClickUp with it?
 
-**A desktop client that looks like Slack?** Yes, with caveats.
+A desktop client that looks like Slack? Yes, with some caveats.
 
-**Slack or ClickUp as a company?** That is not a UI framework question. That is sync, search, presence, billing, and a fleet of services.
+Slack or ClickUp as a whole company? That isn't a UI framework question. It's sync, search, presence, billing, and a lot of backend services.
 
-What Tauri is good at:
+Where Tauri does well:
 
-- Multi-window (Tauri 2).
-- Deep OS integration: notifications, tray, file dialogs, protocol handlers.
-- A big React tree for settings, lists, and editors.
+- Multiple windows (since Tauri 2).
+- Deep OS integration: notifications, the system tray, file dialogs, and custom URL links.
+- A large React interface for settings, lists, and editors.
 
-Where you will hurt:
+Where it gets hard:
 
-- **Huge virtualized lists** in the webview (100k DOM nodes). You virtualize, like you would on the web. Native `NSTableView` still wins for pathological lists.
-- **Realtime** is your protocol (WebSocket, etc.), not Tauri. Rust can own the socket; React renders.
-- **Collaboration CRDTs** belong in a library, not in IPC glue.
-- **App Store / sandbox** is a policy problem. Tauri can ship outside the store, like most pro tools.
+- **Very long lists.** A list with 100,000 items in the web view needs virtualization, just like on the web. A native table view still handles extreme cases better.
+- **Realtime features** depend on your protocol, such as WebSockets, not on Tauri. Rust can own the connection while React renders the results.
+- **Collaborative editing** belongs in a dedicated library, not in the messaging code between the web view and Rust.
+- **App Store sandboxing** is a policy question. Tauri apps can be distributed outside the store, as most pro tools are.
 
-ClickUp and Slack stayed on Electron because they already had a web app and a web org. If your product *is* a website with a desktop wrapper, Electron is still the honest default. If the product is **local state plus OS APIs**, Tauri is the better shell.
+Slack and ClickUp both already had web apps and web teams, so Electron was the natural fit for them. If your product is a website with a desktop wrapper, Electron is still the honest default. If your product is local data plus OS APIs, Tauri is the better shell.
 
-I would not start Slack from zero in Tauri. I would start a **local-first** or **OS-heavy** desktop app in Tauri without blinking.
+I wouldn't start building Slack from scratch in Tauri. I would start a local-first or OS-heavy desktop app in Tauri without hesitating.
 
-## 6. Mobile: yes you can, you probably should not ship the same app
+## 6. Mobile: you can, but probably not the same app
 
-Tauri 2 builds **iOS and Android**. Same React UI, same Rust crate, different webview. Plugins exist (share, some filesystem, camera). That is enough to put a **companion** on a phone: license status, a summary, a settings screen.
+Tauri 2 builds for iOS and Android with the same React UI and the same Rust code, running in a different web view. There are plugins for things like sharing, some file access, and the camera. That's enough for a companion app: license status, a summary, and a settings screen.
 
-It is not enough to pretend the phone is a tiny Mac.
+It's not enough to treat a phone like a small Mac.
 
 | | Desktop Tauri | Mobile Tauri |
 |---|---------------|--------------|
-| Maturity | Fine for a production utility | Newer. Plugin gaps. Store review will surprise you. |
-| Background / schedule | launchd / Task Scheduler | iOS will fight a weekly job. You need native work or you drop the feature. |
-| Files | App Support plus known tool paths | Sandbox, scoped storage. You do not walk another app's folder the way you do on a Mac. |
-| Look | Acceptable if you design for webview | Feels like a website unless you spend real UI time. |
-| Store | Notarize / Authenticode | Privacy forms, encryption export, background limits, IAP rules. |
+| Maturity | Ready for a production utility | Newer, with gaps in plugins. App store review can surprise you. |
+| Background jobs | `launchd` and Task Scheduler | iOS heavily restricts a weekly job. You need native code or you drop the feature. |
+| Files | App support folders and known tool paths | Sandboxed. You can't browse another app's files the way you can on a Mac. |
+| Look and feel | Fine if you design for a web view | Feels like a website unless you put real time into the UI |
+| Distribution | Notarization and Authenticode signing | Privacy forms, encryption declarations, background limits, and in-app purchase rules |
 
-**Same product as an OS-heavy desktop utility:** keep mobile a **smaller surface**, or skip it until desktop is signed and boring. Do not tell the team "one binary, three stores."
+So it depends on what you're building:
 
-**CRUD / chat / dashboard that is already a web app:** mobile Tauri is in the same bucket as Capacitor. Viable. Not automatically better than React Native if mobile *is* the product.
+- **An OS-heavy desktop utility:** keep the mobile app small, or skip it until desktop is signed and stable. Don't tell the team "one binary, three stores."
+- **A CRUD app, chat, or dashboard that's already a web app:** Tauri on mobile is in the same category as Capacitor. It's workable, but not automatically better than React Native if mobile is the main product.
+- **A mobile app that has to feel native:** share the Rust core through UniFFI and build the UI in SwiftUI and Jetpack Compose. You keep the core and drop the idea of one web view everywhere.
 
-**If mobile must feel native:** share **Rust via UniFFI**, UI in SwiftUI and Compose. You keep the kernel. You drop the fantasy of one webview everywhere.
+## 7. On-device AI that works the same on Mac and Windows
 
-That is the mobile half of the same trade: reuse the sidecar, do not clone the desktop contract.
+The goal here is modest: optionally write nicer explanation text, on the user's own machine. Deciding what a file is and whether to delete it stays rule-based. If the model is missing or the GPU session won't start, the app shows the standard wording from the rule catalog and carries on. Scans never call the cloud.
 
-## 7. On-device AI, Mac vs Windows: a stack that does not fork
-
-Goal: optional better **sentences** on this machine. Classification and delete stay deterministic. If the model is missing or the GPU session will not start, show the rulebook copy and move on. No cloud round trip on scan.
-
-**One model file, two execution providers.**
+We use one model file with two execution providers:
 
 | OS | Runtime | If it fails |
 |----|---------|-------------|
-| macOS | ONNX Runtime, **CoreML** only | Catalog copy. Do not silently switch to CPU. |
-| Windows | ONNX Runtime, **DirectML** only | Same. |
+| macOS | ONNX Runtime with CoreML | Show the catalog text. Don't silently fall back to the CPU. |
+| Windows | ONNX Runtime with DirectML | Same. |
 
-Do not ship Apple Foundation Models on Mac and a different story on Windows. You will debug two prompts, two failures, and a support matrix that looks like two products.
+Don't use Apple's Foundation Models on Mac and something different on Windows. You'll end up debugging two prompts and two sets of failures, with a support matrix that looks like two products.
 
-**Do not put ONNX Runtime `.dylib` / `.dll` in a download pack.** Link `ort` into the signed app. The download is **weights plus a manifest** (checksum, byte size, template list). Put it on object storage (R2 or S3). User taps Install, you show size, then stream, verify hash, unzip into Application Support. Scan never hits the network.
+Link ONNX Runtime into the signed app (through the `ort` crate) instead of putting its `.dylib` or `.dll` in a separate download. The download should only be the model weights plus a manifest with a checksum, the file size, and the list of templates. Host it on object storage such as Cloudflare R2 or S3. When the user taps Install, show the size, download it, verify the checksum, and unpack it into the app's support folder. Scans never touch the network.
 
-Keep the model small. A few MB of a **ranker over fixed templates** is enough to fill `{size}` and `{when}`. A 100MB+ instruction model is a second product: tokenizer, KV cache, hallucination, and CoreML vs DirectML drift. Save that for a later pack with a new `arch` field, still display-only.
+Keep the model small. A few megabytes of a model that picks between fixed templates is enough to fill in placeholders like `{size}` and `{when}`. A 100 MB+ instruction-following model is a different product, with a tokenizer, memory cost, hallucinations, and differences between CoreML and DirectML. Save that for a later version, and keep it display-only.
 
-Shape that stays honest:
+The shape that stays honest:
 
 ```plaintext
 features [1, F]  ->  logits [1, N]
-Rust argmax, then fill a template from templates.json
-If N != templates.len() or checksum fails -> catalog
+Rust picks the highest score, then fills that template from templates.json
+If N != number of templates, or the checksum fails -> use catalog text
 ```
 
-Never let the model pick Trash. If you add a `junk_score`, it is a label on screen, not an input to the delete planner.
+Never let the model decide what goes to the Trash. If you add a `junk_score`, it's a label on screen, not an input to the delete planner.
 
-On a phone, the same pack is usually the wrong idea: thermals, store size, and you still must not classify from a model. Desktop first.
+On a phone, the same model pack is usually the wrong idea because of heat, app size limits, and the same rule that the model never classifies files. Desktop comes first.
 
-Trade here: **weaker, smaller, same-on-both-OS copy** vs a flashy OS LLM that only exists on one laptop.
+The trade here is simpler, smaller text that's the same on both platforms, instead of a flashy built-in AI that only exists on one OS.
 
-## 8. Performance: what to measure, not what to brag about
+## 8. Performance: what to measure
 
-Public "Tauri vs Electron" posts usually agree on **installer size** and **idle RAM**. Treat them as order-of-magnitude, not lab numbers.
+Public "Tauri vs Electron" comparisons mostly agree on installer size and idle memory use. Treat these as rough ranges, not lab results:
 
-| | Typical Electron utility | Tauri + system webview |
+| | Typical Electron utility | Tauri with the system web view |
 |---|--------------------------|------------------------|
-| Installer | 80 to 200MB+ | tens of MB if you skip Chromium and skip a fat model |
-| Idle RAM | often 150MB+ | often well under 100MB for a simple shell |
-| File walk | depends on JS vs native | Rust walk is in the same league as C++/Swift |
+| Installer size | 80 to 200 MB+ | Tens of MB, without Chromium or a large model |
+| Idle memory | Often 150 MB+ | Often well under 100 MB for a simple app |
+| Scanning files | Depends on JavaScript vs native code | Rust is in the same range as C++ or Swift |
 
 What actually mattered for us:
 
-- **Do not walk the whole home directory.** Walk known tool paths. The UI is not a Finder clone.
-- One worker / one engine lock. Progress events to the webview. Cancel is a flag, not a second walker.
-- Unload the ONNX session after idle (minutes, not seconds) so a weekly job does not keep a GPU context forever.
-- Profile the webview for list jank before you rewrite Rust.
+- **Don't scan the whole home folder.** Scan the known paths where tools leave files. The app isn't a Finder replacement.
+- **One worker and one engine lock.** Send progress events to the web view. Cancelling sets a flag; it doesn't start a second scanner.
+- **Unload the ONNX session after some idle time** (minutes, not seconds), so the weekly job doesn't hold on to a GPU context forever.
+- **Profile the web view** for list stutter before you start rewriting Rust code.
 
-If your bottleneck is "SwiftUI would be 8ms faster on this table," you picked the wrong war. If the bottleneck is "Windows and Mac disagree on what is safe to delete," you picked the wrong architecture.
+If your bottleneck is "SwiftUI would render this table 8 ms faster," you're fighting the wrong battle. If your bottleneck is "Windows and Mac disagree about what's safe to delete," you have the wrong architecture.
 
-## 9. Database strategy
+## 9. Local data
 
-Desktop local state is still **SQLite**. One file, WAL, busy timeout so the GUI, CLI, and scheduled job can coexist.
+For local data on desktop, use SQLite: one file, with WAL mode and a busy timeout so the app, the CLI, and the scheduled job can all use it at the same time.
 
-Put it in the OS app-support directory, not next to the `.app` (that gets wiped on update).
+Put it in the OS's app data folder, not inside the app bundle, which gets replaced on every update:
 
 ```plaintext
 macOS:    ~/Library/Application Support/<App>/state.sqlite
-Windows:  %APPDATA%\<App>\state.sqlite
+Windows:  %LOCALAPPDATA%\<App>\state.sqlite
 ```
+
+(`%LOCALAPPDATA%` is usually the better fit than `%APPDATA%` for machine-specific state, since `%APPDATA%` can roam between computers on managed networks.)
 
 What belongs in SQLite:
 
-- prefs (theme, toggles)
-- last scan snapshot (cache, not source of truth)
-- receipts for undo (item ids, trash tokens, not display titles as keys)
-- a license blob if you verify offline
+- Preferences such as theme and toggles.
+- The last scan result, as a cache, not as the source of truth.
+- Receipts for undo, keyed by item IDs and trash references, not display names.
+- A license file, if you verify licenses offline.
 
-What does not:
+What doesn't:
 
-- the rule catalog (ship YAML or similar **in the binary**, versioned with the release; do not download rules at scan time)
-- the ONNX weights (files on disk, checksum in `pack.json`)
+- **The rule catalog.** Ship it inside the app as YAML or similar, versioned with each release. Don't download rules during a scan.
+- **The model weights.** Keep them as files on disk, with the checksum in `pack.json`.
 
-Skip Core Data, skip Realm, skip a local Postgres. You do not have a sync server in v1. If you add sync later, SQLite is still the local cache, not the opposite.
+Skip Core Data, Realm, and a local Postgres. Version 1 has no sync server. If you add sync later, SQLite stays as the local cache.
 
-WAL plus a short busy timeout beats "we will use a mutex around the whole engine and hope." You still want that mutex for domain invariants; SQLite is for durability.
+WAL mode with a short busy timeout is better than putting one big lock around the whole engine and hoping. You still want the engine lock to keep the business rules consistent; SQLite's job is just to store data safely.
 
-Mobile can use the same schema in the app sandbox. Do not pretend iCloud or Play backup is your sync story unless you designed it.
+Mobile can use the same schema inside the app sandbox. Just don't treat iCloud or Google backup as your sync system unless you designed it that way.
 
-## 10. System design (patterns that survive a second OS)
+## 10. Design patterns that survive a second OS
 
 ![One engine, many entry points](/images/systems/tauri-hexagon-engine.svg)
 
-### Hexagon
+### Ports and adapters
 
-Core crate: domain, use cases, port traits. No `objc`, no `windows` crate, no `ort`. Platform crate: OS adapters, SQLite, model. Apps (desktop, CLI, later a mobile shell) only construct adapters and call `Engine`.
+The core crate holds the domain logic and the interfaces it needs, with no `objc`, no `windows` crate, and no `ort`. A platform crate holds the OS adapters, SQLite, and the model code. Each app (desktop, CLI, and later maybe mobile) just creates the adapters and calls `Engine`.
 
-### One delete path
+### One way to delete
 
-Plan, then execute. Partial failure writes a partial receipt. Restore uses OS Trash/Recycle tokens, not `mv` from a hidden folder you invented.
+Plan first, then execute. If something fails partway, write a receipt for what did happen. Restoring uses the OS Trash or Recycle Bin, not files you moved into a hidden folder of your own.
 
-### Catalog over ML for class
+### Rules, not machine learning, for classification
 
-New tool = a YAML file and process names, not a new crate.
+Supporting a new tool means adding a YAML file with its paths and process names, not a new crate.
 
-### Fail closed
+### Fail safe
 
-Model down, permission denied, process still running: skip or catalog, never "best effort delete."
+If the model is down, permission is denied, or the target app is still running, skip the item or fall back to the catalog. Never "try to delete it anyway."
 
-This is ordinary staff stuff. The mistake is treating Windows as a flavor flag in the scanner, or treating iOS as "the same binary with a smaller window."
+None of this is exotic. The usual mistake is treating Windows as a flag inside the scanner, or treating iOS as "the same app in a smaller window."
 
-## 11. CI/CD, signing, and a workflow that is not a demo
+## 11. CI/CD and code signing
 
-Build **on GitHub Actions**, not on a laptop, if you care about Windows. Use `macos-latest` and `windows-latest`. First ONNX/ORT compile on a runner will download native libs; budget 20 to 40 minutes the first time, not 5.
+If you care about Windows, build on GitHub Actions, not on a laptop. Use the `macos-latest` and `windows-latest` runners. Expect the first build to take a lot longer than later ones, because Rust dependencies and native libraries like ONNX Runtime have to be downloaded and compiled before caching helps.
 
-Unsigned is fine for internal testers. Public Mac needs **Developer ID + notarize**. Public Windows needs **Authenticode** (EV if you want SmartScreen to calm down). Those are calendar items, not Tauri features.
+Unsigned builds are fine for internal testers. A public Mac release needs a Developer ID certificate and Apple notarization. A public Windows release needs Authenticode signing. Note that since 2024, even an EV certificate no longer skips Microsoft SmartScreen's warning straight away, so new apps build up reputation over time either way. Plan for this early, because none of it is a Tauri feature.
 
-Mobile, if you ever add it, is **Xcode + Play** on top of this, not a third job you copy-paste from `tauri build`. Treat it as a later pipeline.
+If you add mobile later, it means Xcode and Google Play pipelines on top of this, not a third job copied from `tauri build`. Treat it as a separate pipeline.
 
 ![Desktop release on GitHub Actions](/images/systems/tauri-desktop-release.svg)
 
-Sketch of a real desktop workflow (names are examples):
+Here's an outline of a real desktop release workflow (the names are examples):
 
 ```yaml
 name: release
@@ -337,9 +335,14 @@ jobs:
       - run: npm run tauri build
         working-directory: apps/desktop
         env:
+          # Signing
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          # Notarization
           APPLE_ID: ${{ secrets.APPLE_ID }}
-          # apple-action / tauri-action: wire notarize here
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
 
   windows:
     runs-on: windows-latest
@@ -353,21 +356,22 @@ jobs:
         working-directory: apps/desktop
       - run: npm run tauri build
         working-directory: apps/desktop
-        # Authenticode: signtool after NSIS, or tauri-action signing
+        # Authenticode: configure signing in tauri.conf.json,
+        # or sign the installer with signtool after the build.
 ```
 
-`tauri.conf.json` is where bundle id, NSIS vs MSI, and macOS minimum version live. Keep **createUpdaterArtifacts** off until you have a signed update server. Unsigned auto-update is how you teach users to ignore Gatekeeper.
+`tauri.conf.json` is where the bundle ID, the Windows installer type (NSIS or MSI), and the minimum macOS version live. Leave `createUpdaterArtifacts` off until you've set up the updater properly. Tauri's updater requires its own signing key, separate from your code-signing certificates, plus somewhere reliable to host the updates.
 
-### Config vs secrets
+### What goes in git vs CI secrets
 
 | In git | In CI secrets |
 |--------|---------------|
-| bundle id, window size, NSIS current-user | Apple cert, Apple ID, notarize password |
-| public verifying key for licenses | signing certs, R2 keys for packing models |
+| Bundle ID, window size, NSIS per-user install | Apple certificate and password, Apple ID, notarization password |
+| Public key for verifying licenses | Windows signing certificate, updater signing key, R2 keys for uploading models |
 
-Do not bake a model URL that requires a secret. Public HTTPS plus sha256 in the app is enough for a first pack.
+Don't build in a model download URL that needs a secret. A public HTTPS URL plus a SHA-256 checksum in the app is enough for the first version.
 
-### Local loop
+### The local dev loop
 
 ```bash
 cd apps/desktop
@@ -375,101 +379,83 @@ npm install
 npm run tauri dev
 ```
 
-Rust rebuilds on change; the webview reloads. That is the loop that makes Tauri cheaper than two Xcode/Visual Studio solutions.
+Rust rebuilds when you change it, and the web view reloads. That fast loop is a big part of why Tauri is cheaper than maintaining separate Xcode and Visual Studio projects.
 
 ## 12. Checklist
 
-Before you take this stack to a design review:
+Before you take this stack to a design review, check that:
 
-1. The product is **OS APIs plus a rulebook**, not a website in a window. If it is a website, stay on Electron.
-2. Risk logic lives in one Rust `Engine`. GUI, CLI, and launchd / Task Scheduler cannot invent a second delete path.
-3. Core crate has **no** `objc`, `windows`, or `ort`. Platform adapters are constructed at the edge.
-4. Delete is **plan, then execute**. Partial failure writes a partial receipt. Restore uses OS Trash / Recycle tokens.
-5. On-device AI is an optional pack on the same ONNX Runtime: CoreML on Mac, DirectML on Windows, checksum, fail to catalog copy. The model never picks Trash.
-6. SQLite lives in app support, WAL on, receipts for undo. Rules ship in the binary.
-7. CI builds both desktop OS. Public Mac is Developer ID + notarize. Public Windows is Authenticode. Updater stays off until the update server is signed.
-8. Mobile is optional reuse of the sidecar, not the Mac file walker in a pocket.
+1. The product is OS APIs plus a set of rules, not a website in a window. If it's a website, use Electron.
+2. All risky logic lives in one Rust `Engine`. The app, the CLI, and the scheduled job can't each have their own way to delete files.
+3. The core crate has no `objc`, `windows`, or `ort` dependencies. Platform adapters are created at the edges.
+4. Deleting means planning first, then executing. Partial failures write a partial receipt. Restoring uses the OS Trash or Recycle Bin.
+5. On-device AI is an optional download on the same ONNX Runtime (CoreML on Mac, DirectML on Windows), with a checksum and a fallback to catalog text. The model never decides what goes to the Trash.
+6. SQLite lives in the app data folder with WAL on and receipts for undo. Rules ship inside the app.
+7. CI builds for both platforms. Public Mac releases are signed with a Developer ID and notarized. Public Windows releases are Authenticode-signed. The updater stays off until it's set up properly.
+8. Mobile, if you do it, reuses the core. It isn't the Mac file scanner squeezed onto a phone.
 
-If your app is a website in a window, stay on Electron (and maybe Capacitor on phones). If your app is OS APIs plus a rulebook, Tauri and Rust is the desktop stack I would take to a design review without apologizing. Mobile waits until that story is true.
-10:T172f,
-Kafka shines when you want to do work **after** a request, without making the user wait.
+If your app is a website in a window, stay with Electron (and maybe Capacitor on phones). If your app is OS APIs plus a set of rules, Tauri and Rust is the desktop stack I'd defend in any design review. Mobile can wait until that's true.
+10:T1fee,
+Kafka is at its best when work can happen after a request, without making the user wait.
 
-If you only remember one sentence:
+If you remember one sentence from this post, make it this one: Kafka is a durable event log that many consumers can read, each at its own pace.
 
-**Kafka is a durable event log that many consumers can read at their own pace.**
+## Contents
 
-## Table of contents
-
-1. [Scenario](#1-scenario)
+1. [The scenario](#1-the-scenario)
 2. [Queue vs log, in plain language](#2-queue-vs-log-in-plain-language)
-3. [Core model: topic, partition, offset, consumer group](#3-core-model-topic-partition-offset-consumer-group)
-4. [A tiny TypeScript lab (produce, consume, replay)](#4-a-tiny-typescript-lab-produce-consume-replay)
-5. [Delivery semantics: duplicates are normal](#5-delivery-semantics-duplicates-are-normal)
-6. [Case studies: LinkedIn and Uber](#6-case-studies-linkedin-and-uber)
-7. [The real failure modes](#7-the-real-failure-modes)
+3. [The four ideas you need](#3-the-four-ideas-you-need)
+4. [A small TypeScript example: produce, consume, replay](#4-a-small-typescript-example-produce-consume-replay)
+5. [Expect duplicates](#5-expect-duplicates)
+6. [What LinkedIn and Uber learned](#6-what-linkedin-and-uber-learned)
+7. [Where teams get hurt](#7-where-teams-get-hurt)
 8. [Checklist](#8-checklist)
 
-## 1. Scenario
+## 1. The scenario
 
-Checkout succeeds. Now several things must happen:
+A customer checks out successfully. Now several things need to happen: send a receipt email, run fraud checks, update analytics, and notify the warehouse.
 
-- Send an email receipt
-- Run fraud checks
-- Update analytics
-- Notify warehouse
+If Checkout calls each of those services directly and waits:
 
-If Checkout calls all of those services synchronously:
+- The response time becomes the sum of all of them.
+- Any one slow service makes the customer wait.
+- A short outage in one service breaks checkout completely.
 
-- latency becomes the sum of many dependencies
-- any slow system blocks the user
-- a temporary outage turns into a full outage
-
-Instead, Checkout publishes one event: `order.paid`.
-Downstream systems consume it and do their work asynchronously.
+Instead, Checkout publishes a single event, `order.paid`, and each downstream service picks it up and does its work in the background.
 
 ![Kafka event log fanout](/images/systems/kafka-event-log-fanout.svg)
 
-## 2. Queue vs log in plain language
+## 2. Queue vs log, in plain language
 
-It is easy to think Kafka is "just a queue".
-That framing causes bad designs.
+It's tempting to think of Kafka as "just a queue", and that leads to poor designs.
 
-### Queue mental model
+**A queue** hands each message to one worker, and the message disappears once it's handled.
 
-- One message is handled by one worker
-- Once done, it disappears
+**A log**, which is what Kafka is, works differently:
 
-### Log mental model (Kafka)
+- Events are appended to the end of the log and kept for a set retention period.
+- Each consumer keeps track of its own position, called the offset.
+- Several consumer groups can read the same events independently.
+- Replaying old events is a normal operation, not an emergency measure.
 
-- Events are appended to a log
-- Consumers track their own position (offset)
-- Multiple consumer groups can read the same events independently
-- Replay is a normal operation, not a panic move
+That's why Kafka fits so well when many systems need to react to the same event.
 
-That is why Kafka fits "many systems react to the same event" so well.
+## 3. The four ideas you need
 
-## 3. Core model: topic, partition, offset, consumer group
+You don't need to know Kafka's internals to use it well. You need four ideas:
 
-You do not need to memorize internals to use Kafka well.
-You need these four ideas:
+- **Topic:** a named stream of events, such as `order.paid`.
+- **Partition:** a slice of a topic. Events are in order within a partition.
+- **Offset:** a consumer group's position in a partition.
+- **Consumer group:** a set of service instances that share the work of reading a topic.
 
-- **Topic**: a named stream of events, like `order.paid`
-- **Partition**: a shard of that stream, ordered within the partition
-- **Offset**: the position of a consumer in a partition
-- **Consumer group**: a group of instances that share work for one topic
+That has two important consequences. Ordering is only guaranteed within a partition, not across the whole topic, so events that must stay in order (for example, everything about one order) need the same key. And a consumer group can't have more active consumers than there are partitions, so the partition count sets your ceiling for scaling.
 
-Two important consequences:
+## 4. A small TypeScript example: produce, consume, replay
 
-1. Ordering is per partition, not global.
-2. Scaling consumers means you scale by partitions.
+This uses `kafkajs`, which is easy to read for examples. Note that it's no longer actively maintained, so for new production work also look at Confluent's official JavaScript client, `@confluentinc/kafka-javascript`.
 
-## 4. A tiny TypeScript lab (produce, consume, replay)
-
-Library to look at:
-
-- `kafkajs`
-
-Producer sketch:
+The producer, in the Checkout service:
 
 ```ts
 import { Kafka } from 'kafkajs';
@@ -481,12 +467,15 @@ await producer.connect();
 await producer.send({
   topic: 'order.paid',
   messages: [
-    { key: 'order-123', value: JSON.stringify({ orderId: 'order-123', amount: 1999 }) },
+    {
+      key: 'order-123', // same key, same partition, so events for one order stay in order
+      value: JSON.stringify({ eventId: 'evt-9f2c', orderId: 'order-123', amount: 1999 }),
+    },
   ],
 });
 ```
 
-Consumer sketch (email service):
+The consumer, in the email service:
 
 ```ts
 import { Kafka } from 'kafkajs';
@@ -501,162 +490,134 @@ await consumer.run({
   eachMessage: async ({ message }) => {
     const payload = message.value ? JSON.parse(message.value.toString()) : null;
     if (!payload) return;
-    // send email, then commit offset (handled by the client based on config)
+    // Send the email. By default the offset is committed after this
+    // function finishes, so if it throws, the message will be retried.
   },
 });
 ```
 
-Replay idea:
+### Replaying events
 
-- Use a new group id to reprocess everything safely, or
-- Reset offsets for an existing group if you know what you are doing
+There are two ways to reprocess events:
 
-In production, replay is how you recover from downstream bugs without asking upstream to resend.
+- **Start a new consumer group with `fromBeginning: true`.** It reads the topic from the oldest event still kept. A new group with `fromBeginning: false` starts at the newest event, so it won't replay anything.
+- **Reset the offsets of an existing group,** for example with the `kafka-consumer-groups` tool. Stop the group first, and be sure of the position you're resetting to.
 
-## 5. Delivery semantics: duplicates are normal
+Either way, you can only replay what's still within the topic's retention period. And a replay sends events through your handlers again, so it's only safe if they handle duplicates (see the next section). You don't want to resend a year of receipt emails.
 
-In many Kafka setups, you should assume "at least once" delivery.
-That means duplicates can happen.
+Done right, replay is how you recover from a bug in a downstream service without asking the upstream team to send everything again.
 
-Fresh engineers often learn this the hard way:
+## 5. Expect duplicates
 
-- customer gets two emails
-- you charge twice
-- you double-count analytics
+With the usual Kafka setup, delivery is "at least once", which means the same event can arrive more than once.
 
-The fix is not to wish for perfect delivery.
-The fix is to make consumers idempotent.
+Teams new to Kafka often learn this the hard way: a customer gets two receipt emails, an action runs twice, or analytics count the same order twice.
 
-Common patterns:
+The answer isn't to hope for perfect delivery. It's to make every consumer safe to run twice on the same event. The common ways to do that are:
 
-- Use an idempotency key (event id) and store processed ids
-- Make writes upsert-based (insert on conflict do nothing)
-- Design handlers so repeating is safe
+- Give each event a unique ID, and store the IDs you've already processed.
+- Write with upserts, for example `INSERT ... ON CONFLICT DO NOTHING`.
+- Design handlers so that running them again has no extra effect.
 
-## 6. Case studies: LinkedIn and Uber
+Kafka does offer exactly-once processing, but only for reading and writing within Kafka itself. Once your handler sends an email or calls another API, you're back to handling duplicates yourself.
 
-### LinkedIn: Kafka as the company data pipeline
+## 6. What LinkedIn and Uber learned
 
-Kafka started at LinkedIn as a central data pipeline.
-At scale, the key idea is that a durable log lets many teams build consumers without coupling to one producer.
+### LinkedIn: one central data pipeline
 
-Reference: LinkedIn engineering posts about Kafka ecosystem.
+Kafka was created at LinkedIn as a central pipeline for the company's data, and LinkedIn still runs it at very large scale (see [Running Kafka at scale](https://engineering.linkedin.com/kafka/running-kafka-scale)). The key lesson is that a durable log lets many teams build their own consumers without depending on, or coordinating with, the team that produces the data.
 
-### Uber: Kafka for async queueing between microservices
+### Uber: Kafka between microservices
 
-Uber uses Kafka heavily for pub-sub between services.
-They also built a Consumer Proxy to reduce common consumer mistakes and operational headaches.
+Uber uses Kafka heavily for messaging between its services. They also built a Consumer Proxy that sits between Kafka and their services, to take common consumer mistakes and operational work off each team (see [Uber's post on Kafka async queuing with Consumer Proxy](https://www.uber.com/blog/kafka-async-queuing-with-consumer-proxy/)).
 
-Reference: Uber engineering post on Kafka async queuing with Consumer Proxy.
+## 7. Where teams get hurt
 
-## 7. The real failure modes
+### 7.1 Using Kafka when you need an answer now
 
-### 7.1 Treating Kafka like a request path
-
-Kafka is not a good place for "please answer now".
-If you need a bounded response, that is usually gRPC or HTTP.
+Kafka isn't built for "please reply right away." If the caller needs a response within a set time, use gRPC or HTTP.
 
 ### 7.2 Too few partitions
 
-If you have one partition, you have one lane.
-Your consumer group cannot scale beyond that.
+One partition means one lane, and your consumer group can't scale past it. Choose a partition count with growth in mind, but don't go overboard. You can add partitions later, but doing so changes which partition each key maps to, which can break ordering for existing keys.
 
-Pick partition count with growth in mind, but do not overdo it.
+### 7.3 No rules for the data format
 
-### 7.3 No schema discipline
+Free-form JSON gets messy fast. As more teams join, you'll want schemas (Avro, Protobuf, or JSON Schema), a schema registry, and clear rules for changing them.
 
-JSON without rules becomes a mess fast.
-If you scale teams, you eventually want schemas (Avro, protobuf, or JSON schema) plus versioning rules.
+### 7.4 Ignoring consumers falling behind
 
-### 7.4 Ignoring backpressure
+Consumers fall behind sometimes. That's normal. What matters is that you notice and have a plan.
 
-Consumers fall behind.
-That is normal.
-
-You should monitor:
-
-- consumer lag
-- error rates
-- retries
-
-And you should decide what happens when you are behind:
-
-- scale consumers
-- shed non-critical work
-- slow producers in the source system if needed
+Monitor consumer lag (how far behind each group is), error rates, and retries. And decide in advance what you'll do when a group falls behind: add consumers (up to the partition count), skip non-critical work, or slow down producers at the source.
 
 ## 8. Checklist
 
-Before you pick Kafka for a workflow:
+Before choosing Kafka for a workflow, check that:
 
-1. The work can be asynchronous.
-2. You are happy with eventual consistency.
-3. You will handle duplicates safely.
-4. You have a story for replay and backfill.
-5. You can operate it (lag, retries, partitions, retention).
+1. The work can happen in the background.
+2. You're fine with other systems catching up a little later (eventual consistency).
+3. Every consumer handles duplicates safely.
+4. You have a plan for replays and backfills, and retention is long enough for them.
+5. You can operate it: lag, retries, partitions, and retention.
 
-If you need a sync answer with a strict latency budget, use gRPC instead.
+If you need an immediate answer with a strict time limit, use gRPC instead.
+11:T1ce9,
+You usually reach for gRPC when one service needs an answer from another right now, not later.
 
-11:T16e3,
-You usually reach for gRPC when Service A needs an answer from Service B **now**, not later.
+This isn't a framework tour. It's about the three things that make gRPC worth it in production:
 
-This post is not a framework tour. It focuses on what makes gRPC worth it in production:
+- A typed contract that both sides share, so they don't drift apart.
+- Deadlines, so one slow service can't drag down everything that calls it.
+- Streaming, for the cases where you need a long-lived connection.
 
-- A typed contract that does not drift
-- Deadlines that prevent slow calls from melting your fleet
-- Streaming when you need a long-lived, efficient connection
+## Contents
 
-## Table of contents
-
-1. [Scenario](#1-scenario)
-2. [What gRPC is, in one minute](#2-what-grpc-is-in-one-minute)
-3. [The contract: proto rules that keep you safe](#3-the-contract-proto-rules-that-keep-you-safe)
-4. [A tiny TypeScript lab (unary + deadline)](#4-a-tiny-typescript-lab-unary--deadline)
-5. [Streaming: when it is actually the right tool](#5-streaming-when-it-is-actually-the-right-tool)
-6. [Case studies: Netflix and Uber](#6-case-studies-netflix-and-uber)
-7. [The real failure modes](#7-the-real-failure-modes)
+1. [The scenario](#1-the-scenario)
+2. [gRPC in one minute](#2-grpc-in-one-minute)
+3. [The contract: rules that keep old clients working](#3-the-contract-rules-that-keep-old-clients-working)
+4. [A small TypeScript example with a deadline](#4-a-small-typescript-example-with-a-deadline)
+5. [When streaming is the right tool](#5-when-streaming-is-the-right-tool)
+6. [What Netflix and Uber learned](#6-what-netflix-and-uber-learned)
+7. [Where teams get hurt](#7-where-teams-get-hurt)
 8. [Checklist](#8-checklist)
 
-## 1. Scenario
+## 1. The scenario
 
-You run an Order API. Before you accept an order, you must check Inventory:
+You run an Order API. Before accepting an order, it has to check stock with an Inventory service:
 
-- Target: p95 under 50 ms
-- Data is small and structured (SKU, quantity, availability)
-- A slow dependency must not block worker threads forever
+- The check should take under 50 ms for 95% of requests.
+- The data is small and structured: SKU, quantity, and whether it's available.
+- A slow Inventory service must not tie up the Order service's workers forever.
 
-This is a synchronous call. If Order waits, the customer waits.
-
-That is the shape where gRPC is a strong default.
+This is a synchronous call. While Order waits, the customer waits. That's exactly the kind of call where gRPC is a strong default.
 
 ![gRPC service call boundary](/images/systems/grpc-service-call-boundary.svg)
 
-## 2. What gRPC is, in one minute
+## 2. gRPC in one minute
 
-gRPC is RPC over HTTP/2 with a strongly typed interface definition (protobuf).
+gRPC is a way for services to call each other over HTTP/2, using a strongly typed interface written in Protocol Buffers (protobuf).
 
-You define the service once in a `.proto` file:
+You define the service once in a `.proto` file, and then:
 
-- Both sides generate code from the same contract
-- Payloads are small (binary protobuf, not JSON text)
-- HTTP/2 keeps connections efficient (multiplexing, header compression)
+- Both sides generate their code from that same file.
+- Messages are compact binary protobuf, not JSON text.
+- HTTP/2 lets many calls share one connection and compresses headers.
 
-The part that matters most is not speed. It is that the contract and clients stay consistent.
+Speed is nice, but it isn't the main benefit. The main benefit is that the contract and every client generated from it stay in sync.
 
-## 3. The contract: proto rules that keep you safe
+## 3. The contract: rules that keep old clients working
 
-If you only remember one thing, remember this:
+If you remember one thing from this post, make it this: a `.proto` file is a public API, so treat it like one.
 
-**Proto files are an API. Treat them like one.**
+A few rules keep older clients working as the contract changes:
 
-Basic rules that keep old clients working:
+- Never reuse a field number.
+- When you remove a field, mark its number (and name) as `reserved` so nobody reuses it by accident.
+- Add new fields instead of changing what existing ones mean. Renaming is safe on the wire, but changing a field's meaning or type is not.
+- Keep messages small and stable.
 
-- Never reuse field numbers
-- Only add optional fields, do not rename or change meaning lightly
-- Reserve removed field numbers
-- Keep messages small and stable
-
-Example contract:
+Here's a contract for the Inventory check:
 
 ```proto
 syntax = "proto3";
@@ -678,31 +639,34 @@ message CheckAvailabilityResponse {
 }
 ```
 
-## 4. A tiny TypeScript lab (unary + deadline)
+## 4. A small TypeScript example with a deadline
 
-Libraries to look at:
+This uses `@grpc/grpc-js` and `@grpc/proto-loader`.
 
-- `@grpc/grpc-js`
-- `@grpc/proto-loader`
-
-Server sketch:
+The server side. The stock number here is a placeholder; a real handler would look it up:
 
 ```ts
 import * as grpc from '@grpc/grpc-js';
 
-function checkAvailability(call: grpc.ServerUnaryCall<any, any>, callback: grpc.sendUnaryData<any>) {
+function checkAvailability(
+  call: grpc.ServerUnaryCall<any, any>,
+  callback: grpc.sendUnaryData<any>,
+) {
   const { sku, quantity } = call.request;
-  const available = sku !== '' && quantity > 0;
-  callback(null, { available, available_quantity: available ? 42 : 0 });
+  const inStock = 42; // placeholder: look this up in your inventory store
+  const available = sku !== '' && quantity > 0 && quantity <= inStock;
+  callback(null, { available, available_quantity: inStock });
 }
 ```
 
-Client sketch with a deadline:
+The client side, with a deadline:
 
 ```ts
 import * as grpc from '@grpc/grpc-js';
 
-const deadline = new Date(Date.now() + 50);
+// Give the call a little more room than the p95 target,
+// otherwise roughly 1 in 20 normal requests would time out.
+const deadline = new Date(Date.now() + 150);
 
 client.CheckAvailability(
   { sku: 'SKU-123', quantity: 2 },
@@ -710,190 +674,163 @@ client.CheckAvailability(
   (err: grpc.ServiceError | null, res?: any) => {
     if (err) {
       if (err.code === grpc.status.DEADLINE_EXCEEDED) {
-        // treat as a normal failure, not an incident
+        // An expected failure: fall back, or tell the user to retry.
       }
       return;
     }
     // use res.available
-  }
+  },
 );
 ```
 
-Deadlines are not optional.
-If you do not set them, you will eventually have a slow dependency and a pile-up behind it.
+Deadlines aren't optional. Without them, sooner or later a dependency slows down and requests pile up behind it. And note the number: if the deadline is the same as your p95 target, you'll fail about 5% of perfectly normal calls by design. Set it from your overall latency budget, not your average.
 
-## 5. Streaming: when it is actually the right tool
+## 5. When streaming is the right tool
 
-Do not add streaming because it looks advanced.
-Use streaming when you need a long-lived channel:
+Don't add streaming because it looks advanced. Use it when you actually need a connection that stays open:
 
-- Mobile push connection with acknowledgements
-- Live updates to a dashboard
-- Low-latency fanout where polling is wasteful
+- A push connection to mobile apps, with delivery acknowledgements.
+- Live updates to a dashboard.
+- Sending updates to many clients where polling would waste resources.
 
-If you just need request, response, unary calls are simpler and easier to debug.
+If all you need is one request and one response, a normal (unary) call is simpler and much easier to debug.
 
-## 6. Case studies: Netflix and Uber
+## 6. What Netflix and Uber learned
 
-These are different companies, but the lessons are the same.
+These are very different companies, but they came to similar conclusions.
 
-### Netflix: contracts and codegen are the big win
+### Netflix: the contract and generated code were the big win
 
-Netflix chose gRPC largely for the interface definition and generated clients.
-At scale, the time saved is not microseconds per call. It is engineering time and fewer client bugs.
+According to the [CNCF case study on Netflix](https://www.cncf.io/case-studies/netflix/), Netflix's platform team evaluated several options and chose gRPC mostly for the interface definition and the code generated from it, which also worked across the languages their engineers were using. At that scale, the savings aren't microseconds per call. They're engineering time and fewer bugs in hand-written clients.
 
-Reference: CNCF Netflix case study on gRPC.
+### Uber: streaming for mobile push
 
-### Uber: streaming for mobile push, better tail latency
+In [Uber's write-up on its next-generation push platform](https://www.uber.com/blog/ubers-next-gen-push-platform-on-grpc/), Uber describes moving its mobile push system to bidirectional gRPC streaming. Keeping messages and their acknowledgements on one stream improved connection latency and made delivery more reliable.
 
-Uber moved parts of their push platform to gRPC streaming.
-They reported better p95 connection latency and improved delivery acknowledgement reliability by keeping everything on one stream.
+## 7. Where teams get hurt
 
-Reference: Uber engineering write-up on their next-gen push platform over gRPC.
-
-## 7. The real failure modes
-
-These are the ones that bite teams early.
+These are the problems that show up early.
 
 ### 7.1 No deadlines
 
-If you ship without deadlines:
-
-- slow calls pile up
-- retries increase pressure
-- the system fails in a spiral
-
-Set deadlines everywhere and propagate them across hops.
+Without deadlines, slow calls pile up, retries add even more load, and the system can spiral down. Set a deadline on every call and pass the remaining time along to downstream calls, so a request doesn't keep working after the caller has given up. If you retry, limit the number of retries and back off between them.
 
 ### 7.2 Too much data in one call
 
-gRPC is not a free pass to send large payloads.
+gRPC isn't a free pass to send large payloads. Big messages raise tail latency, use more memory, and add garbage-collection pressure in languages like Java, Go, and Node.js. gRPC also caps incoming messages at 4 MB by default. Keep messages small and paginate when you need more.
 
-Large messages:
+### 7.3 Browsers
 
-- increase tail latency
-- stress memory
-- increase GC pressure in managed runtimes
+Browsers can't speak native gRPC the way servers can. If browsers need to call the service, you'll usually put something in front: gRPC-Web through a proxy such as Envoy, or a regular HTTP/JSON API.
 
-Prefer small messages and paginate when needed.
+### 7.4 Debugging
 
-### 7.3 Browser constraints
+With REST, you can `curl` an endpoint and read the JSON. With gRPC, plan ahead for:
 
-Browsers cannot talk to native gRPC the same way servers do.
-If you need browser clients, you usually add a gateway (gRPC-Web or an HTTP API in front).
-
-### 7.4 Debugging without good tooling
-
-With REST, you can curl and read JSON.
-With gRPC, you should plan for:
-
-- structured logs (method name, status, latency)
-- tracing
-- a standard way to test locally (grpcurl, or a small dev client)
+- Structured logs with the method name, status code, and latency.
+- Distributed tracing.
+- A standard way to call services locally, such as `grpcurl` or a small dev client.
 
 ## 8. Checklist
 
-Before you pick gRPC for a service boundary:
+Before choosing gRPC for a service boundary, check that:
 
-1. The call is synchronous and needs a bounded latency budget.
-2. You will enforce deadlines by default.
-3. You can keep a shared proto contract stable (versioning discipline).
-4. You have a plan for observability (status codes, latency, tracing).
-5. You are not doing this for browsers without a gateway plan.
+1. The call is synchronous and has a clear latency budget.
+2. You'll set deadlines on every call by default.
+3. You can keep a shared `.proto` contract stable and versioned.
+4. You have a plan for observability: status codes, latency, and tracing.
+5. If browsers need access, you have a plan for a gateway.
+12:T2567,
+Our production site runs on a small Vultr server with 1 CPU and 2GB of RAM. Google Cloud Run is there only as a backup. Nothing is built on the server itself: we push to `main` and GitHub Actions does the rest.
 
-12:T1f39,
-Production runs on a small Vultr VPS: **1 CPU, 2GB RAM**. Cloud Run stays as failover only. Builds never run on the box. We push `main` and GitHub Actions handles the rest.
+These are notes from a real deployment: what worked, what broke, and what we changed.
 
-Notes below are from a real deploy: what worked, what broke, and what we changed.
+## The setup
 
-## Context: what we chose and what we skipped
+It's one repository with two Next.js apps on the same domain:
 
-The project is one monorepo with **two Next.js apps on one domain**:
+- **The main site** at `/`, which lives at the root of the repo.
+- **The product app** in `apps/web`, served under `/apps/<product-slug>`.
 
-- **Marketing / main site** (`/`): Next.js at the repo root  
-- **Product app**: lives in `apps/web`, public under `/apps/<product-slug>`
+That's two apps, two containers, and one domain.
 
-Two apps, two containers, one domain.
+We kept Cloud Run as a backup so we can point DNS back to it if the server goes down. The server is the main production host because it's cheap, we control it fully, and it's enough for where the product is right now.
 
-We kept **GCP Cloud Run as failover** so we can point DNS back if needed. Primary production is the **VPS** because it is cheap, controllable, and enough for this stage.
+One rule shaped everything else: a 2GB server can't build Next.js. `next build` uses too much memory. So we build on GitHub Actions, push images to GitHub Container Registry (GHCR), and only run them on the server.
 
-A **2GB VPS does not build Next.js on-server.** `next build` eats RAM. Build on **GitHub Actions**, push images to **GHCR**, deploy to the VPS.
-
-## Architecture (compact)
+## How it fits together
 
 ![Request path through nginx on the VPS](/images/systems/nextjs-vps-request-path.svg)
 
-Traffic comes into nginx on the VPS (`80/443`). nginx routes `/` to the site container (`127.0.0.1:8080`) and `/apps/` to the product container (`127.0.0.1:8081`).
+All traffic arrives at nginx on ports 80 and 443. nginx sends `/` to the site container on `127.0.0.1:8080` and `/apps/` to the product container on `127.0.0.1:8081`.
 
 ![CI/CD flow on GitHub Actions](/images/systems/nextjs-vps-cicd.svg)
 
-The CI/CD flow is straightforward:
+The pipeline is simple:
 
 1. Push to `main`.
-2. Build site and product images in GitHub Actions.
-3. Push images to GHCR.
-4. Run smoke tests on the runner.
-5. Ship images to the VPS and run `docker compose up`.
+2. GitHub Actions builds both images.
+3. It pushes them to GHCR.
+4. It runs smoke tests on the CI runner.
+5. It sends the images to the server and runs `docker compose up`.
 
-Containers are **not** exposed to the internet directly. Only **nginx** is public. **Certbot** runs on the nginx **host**, not inside Docker, which keeps TLS and routing simpler.
+The containers aren't exposed to the internet. Only nginx is public. Certbot runs directly on the server next to nginx, not in Docker, which keeps TLS and routing simple.
 
-## Infra layout in the repo
+## How the infra folder is organized
 
-We split concerns clearly:
-
-| Path | Role |
+| Path | What's in it |
 | :--- | :--- |
-| `infra/platforms/shared/` | docker-compose and deploy scripts shared across VPS providers |
-| `infra/platforms/vultr/` | bootstrap, nginx template, and config sync for Vultr |
-| `infra/platforms/gcp/` | Terraform for Cloud Run failover |
+| `infra/platforms/shared/` | Docker Compose files and deploy scripts that work on any VPS provider |
+| `infra/platforms/vultr/` | Server setup script, nginx template, and config sync for Vultr |
+| `infra/platforms/gcp/` | Terraform for the Cloud Run backup |
 
-Later, moving to Hetzner means copying `vultr/` to `hetzner/`, then adjusting bootstrap. **`shared/` stays**.
+If we move to Hetzner later, we copy `vultr/` to `hetzner/` and adjust the setup script. Everything in `shared/` stays the same.
 
-On the VPS, runtime lives at a fixed workspace path, for example:
+On the server, the app lives at a fixed path:
 
 ```plaintext
 /home/<deploy-user>/workspace/projects/<repo-name>/
 ```
 
-One-time bootstrap is at `~/workspace/bootstrap/vultr/`. We skipped `/opt` because the team already had a **workspace** layout. Pick paths and stick to them.
+The one-time setup files are in `~/workspace/bootstrap/vultr/`. We didn't use `/opt` because the team already had a `workspace` layout. The exact path doesn't matter much, as long as you pick one and stick to it.
 
-## GitHub: setup before the workflow
+## GitHub setup before the first run
 
 ### Secrets
 
-In the repo, go to **Settings**, then **Secrets**:
+Add these under the repository's **Settings > Secrets and variables > Actions**:
 
-| Secret | Purpose |
+| Secret | What it is |
 | :--- | :--- |
-| `VULTR_HOST` | VPS IP |
-| `VULTR_USER` | SSH user (e.g. `deploy`) |
-| `VULTR_SSH_KEY` | Deploy private key |
+| `VULTR_HOST` | The server's IP address |
+| `VULTR_USER` | The SSH user, for example `deploy` |
+| `VULTR_SSH_KEY` | The private key CI uses to log in |
 
-Create a **dedicated key pair** for CI and add the public key to `authorized_keys` on the VPS. Do not reuse your daily personal key.
+Create a separate key pair just for CI and add its public key to `authorized_keys` on the server. Don't reuse your personal key.
 
-### Org permissions for Actions
+### Letting Actions push to GHCR
 
-If your **GitHub org** locks `GITHUB_TOKEN` to read-only, the build job **cannot push to GHCR**. An org owner must enable **Read and write** at org level, or the job must declare `permissions: packages: write`.
+If your GitHub organization sets `GITHUB_TOKEN` to read-only, the build job can't push images. Either an org owner allows read and write access, or the workflow adds `permissions: packages: write`.
 
-**GHCR is lowercase:** org `MyOrg` becomes image `ghcr.io/myorg/my-web/site:sha-xxxxxxx`. Tags use `sha-` plus **7 commit chars** so you always know which revision is running.
+GHCR names must be lowercase, so an org called `MyOrg` becomes `ghcr.io/myorg/my-web/site:sha-xxxxxxx`. We tag each image with `sha-` plus the first 7 characters of the commit, so we always know exactly which version is running.
 
-After the first build, open **Packages**, connect your repo, then grant **Actions access**. Skipping this often causes smoke test failures.
+After the first build, open the package's settings, link it to the repository, and give that repository's Actions access. If you skip this, later workflow runs may not be able to pull the image.
 
-## Workflow: three jobs, one pipeline
+## The workflow: three jobs
 
-File: `.github/workflows/deploy-production.yml`
+The workflow lives in `.github/workflows/deploy-production.yml`.
 
 | Job | What it does |
 | :--- | :--- |
-| **build** | Build and push **site** + **product** images; tag `sha-xxxxxxx` and `latest` |
-| **smoke** | Pull on runner, run containers, `curl` `/api/health` and `/apps/<product-slug>` |
-| **deploy** | Ship images to VPS, `compose up` |
+| **build** | Builds and pushes the site and product images, tagged `sha-xxxxxxx` and `latest` |
+| **smoke** | Pulls the images on the runner, starts them, and checks `/api/health` and `/apps/<product-slug>` with `curl` |
+| **deploy** | Sends the images to the server and runs `docker compose up` |
 
-If **smoke passes** but **deploy fails**, the problem is usually **SSH or the VPS**, not the build.
+If smoke passes but deploy fails, the problem is almost always SSH or the server, not the build.
 
-## GHCR pull on VPS vs shipping the image over SSH
+## Why we stopped pulling from GHCR on the server
 
-First attempt on the VPS used the usual pattern:
+The first version did the usual thing on the server:
 
 ```bash
 docker login ghcr.io
@@ -901,31 +838,31 @@ docker compose pull
 docker compose up -d
 ```
 
-On the **runner** this worked. On the **VPS** it failed with **`403 Forbidden`**, even with a PAT scoped to `read:packages`, and even when piping `GITHUB_TOKEN` from CI over SSH.
+This worked on the CI runner. On the server it failed with `403 Forbidden`, both with a personal access token that had `read:packages` and with the workflow's `GITHUB_TOKEN` passed over SSH.
 
-`curl` to the GitHub user API returned **200**. `curl` to the GHCR manifest returned **403**. The token was still valid, but it could not read the org package. **Manage Actions access** on the package helps **workflows in that repo**, not arbitrary VPS pulls with a personal PAT.
+A `curl` to the GitHub user API returned 200, but a `curl` to the GHCR image manifest returned 403. The token was valid, it just wasn't allowed to read the org's package. Giving a repository Actions access to a package only helps workflows in that repository. It doesn't help a personal token pulling from some other machine. If your org uses SAML single sign-on, also check that the token has been authorized for the org, because an unauthorized token behaves the same way.
 
-### What we chose
+### What we did instead
 
-We switched to shipping images from CI: runner pulls (smoke already OK), runs `docker save`, compresses, copies to VPS `/tmp/`, runs `docker load`, deletes the tarball, then executes `DEPLOY_SKIP_PULL=1 ./scripts/deploy.sh`.
+Now CI ships the images directly. The runner already has them from the smoke test, so it runs `docker save`, compresses the result, copies it to `/tmp/` on the server, runs `docker load`, deletes the file, and then runs `DEPLOY_SKIP_PULL=1 ./scripts/deploy.sh`.
 
-| | Pull on VPS | Ship over SSH |
+| | Pull on the server | Ship over SSH |
 | :--- | :--- | :--- |
-| GHCR auth on VPS | Required | Not required |
-| Bandwidth | Smaller if layers cache | Larger each deploy |
-| Reliability (our case) | Failed with 403 | Works |
+| Needs GHCR login on the server | Yes | No |
+| Data transferred | Less, because unchanged layers are cached | The full image every time |
+| Worked for us | No, it failed with 403 | Yes |
 
-We ship over SSH for now. For a small VPS and low traffic, a few extra minutes per deploy is fine. If org GHCR permissions get fixed, we can switch back to pull. `deploy.sh` supports both paths.
+We're sticking with SSH for now. For a small server with light traffic, a few extra minutes per deploy is fine. If the org's GHCR permissions get sorted out, we can switch back, since `deploy.sh` supports both.
 
-`/tmp/` is only a **short-lived** tarball staging area, not where the app runs. Delete after `docker load`.
+`/tmp/` is just a short-lived place for the image file, not where the app runs. Delete the file after `docker load`.
 
-## First-time VPS setup (bootstrap)
+## First-time server setup
 
-`bootstrap.sh` installs: Docker, nginx, certbot, ufw, **2GB swap** (without swap, 2GB RAM hangs easily), copies nginx config to `/etc/nginx/sites-enabled/<app-name>`.
+`bootstrap.sh` installs Docker, nginx, Certbot, and the ufw firewall, adds 2GB of swap, and copies the nginx config to `/etc/nginx/sites-enabled/<app-name>`. Don't skip the swap: without it, a 2GB server freezes easily.
 
-Re-SSH after bootstrap so the **docker** group applies.
+Log out and SSH back in after the script runs, so your user picks up the new `docker` group.
 
-We once had **healthy containers** but **no site** because bootstrap had not run, so there was **no nginx config**. Green `docker ps` does not mean production is done.
+At one point the containers were healthy but the site was down. The setup script had never run, so nginx had no config for the site. A clean `docker ps` doesn't mean production is working.
 
 Quick checks:
 
@@ -936,156 +873,158 @@ curl -H "Host: example.com" http://127.0.0.1/api/health
 
 ## DNS and Certbot
 
-At your DNS provider:
+At your DNS provider, set up:
 
-- **A** `@` to VPS IP  
-- **A** `www` to VPS IP  
-- Remove stray **AAAA** if the VPS has no real IPv6  
+- An **A** record for `@` pointing to the server's IP.
+- An **A** record for `www` pointing to the server's IP.
+- No **AAAA** (IPv6) records unless the server really has IPv6.
 
-Certbot failed with **404**; logs showed odd IPv6 (`2001:4860:...`). Let's Encrypt was hitting the wrong host. Remove AAAA, wait for DNS, then:
+Certbot first failed with a 404, and the logs showed an IPv6 address starting with `2001:4860:`. That range belongs to Google, so it was most likely a leftover record from the Cloud Run setup. Let's Encrypt was checking Google's server instead of ours. We removed the AAAA record, waited for DNS to update, and checked that the challenge path reached our server:
 
 ```bash
 curl http://example.com/.well-known/acme-challenge/test
 ```
 
-When HTTP is stable:
+Once plain HTTP worked, we ran:
 
 ```bash
 sudo certbot --nginx -d example.com -d www.example.com
 ```
 
-## CSS bug: two Next.js apps, one domain
+## The CSS bug from sharing one domain
 
-The **product app** HTML loads under `/apps/...` (product container). Default Next.js CSS lives at `/_next/static/...`, while nginx routes `/` to the **site** container.
+The product app's pages load from `/apps/...`, so nginx sends them to the product container. But by default, Next.js loads its CSS and JavaScript from `/_next/static/...`, and nginx sends `/` paths to the main site container.
 
-Result: the product page renders text, **no styles**. DevTools: CSS **404** or wrong file.
+So the product pages showed text with no styling. In DevTools, the CSS requests returned 404 or loaded the wrong file.
 
-**Fix:** `assetPrefix: "/apps"` in `apps/web/next.config.ts`. Assets become `/apps/_next/static/...` and hit the **product** upstream.
+The fix was setting `assetPrefix: "/apps"` in `apps/web/next.config.ts`. Now its assets load from `/apps/_next/static/...` and reach the product container. Another option is `basePath: "/apps/<product-slug>"`, which moves both the pages and the assets under that path in one setting.
 
-Two apps on one domain: plan **static asset routing up front**, not after launch.
+If you run two apps on one domain, plan how static files are routed before launch, not after.
 
-## After setup: what each release looks like
+## What a normal release looks like now
 
-Mostly:
+1. Merge or push to `main`.
+2. Wait for build, smoke, and deploy to pass.
+3. Check the site in a browser, and do a hard refresh if CSS or JavaScript changed.
 
-1. Merge / push `main`
-2. Actions green (build, smoke, deploy)
-3. Browser check; hard refresh if CSS/JS changed
+There's no manual SSH deploy, and no GHCR pull on the server.
 
-No manual SSH deploy. No GHCR pull on the VPS (with our current ship-over-SSH path).
+CI doesn't touch nginx or the TLS certificates. Changes to either are still done by hand on the server.
 
-CI does **not** change nginx or certs. Reverse proxy or TLS changes are **manual on VPS**.
-
-- **Runtime env** (non-public vars in `.env`): edit on VPS, `docker compose up -d`
-- **`NEXT_PUBLIC_*`**: requires a **new image build** because values are baked at build time
+- **Server-side environment variables** in `.env`: edit the file on the server, then run `docker compose up -d`, which recreates the containers with the new values.
+- **`NEXT_PUBLIC_*` variables:** these are baked in when the app is built, so changing them needs a new image.
 
 ## Checklist
 
-1. GitHub secrets `VULTR_*`, org **Actions** permissions  
-2. VPS: bootstrap + sync config + `.env`  
-3. DNS **A** records; no bogus **AAAA**  
-4. Push `main`, wait for CI  
-5. Certbot after HTTP works  
-6. Verify main site and product path (e.g. `https://example.com/` and `https://example.com/apps/<product-slug>`)  
+1. GitHub secrets (`VULTR_*`) are set, and Actions can push packages.
+2. The server has been set up, with config and `.env` synced.
+3. DNS has the A records and no stray AAAA records.
+4. You've pushed to `main` and CI passed.
+5. Certbot ran after HTTP was working.
+6. Both `https://example.com/` and `https://example.com/apps/<product-slug>` load correctly.
 
-Full copy-paste commands belong in your repo runbook (e.g. `docs/PRODUCTION-DEPLOY.md`).
+Keep the full copy-paste commands in a runbook in your repo, for example `docs/PRODUCTION-DEPLOY.md`.
 
-Production is more than `docker run`: DNS, nginx, TLS, registry auth, and routing two Next.js apps on one hostname. The diagram in tutorials rarely matches org GHCR policy.
+Production is a lot more than `docker run`. It's DNS, nginx, TLS, registry permissions, and routing two Next.js apps on one domain, and tutorials rarely match how your org has set up GHCR.
 
-A **2GB VPS** works if you **build in CI**, **terminate TLS at nginx**, and remember GHCR `403` often means org or package access issues, not just a missing PAT.
-13:T1395,
-Companion to [Edge video AI pipelines: queues, DAG runtimes, and real bottlenecks](/systems/edge-ai-pipeline-dag-runtime-bottlenecks): that one covers **throughput and scheduling**; this one covers **model artifacts**, **memory contracts**, and **portability** across SoCs. It stays **runtime-agnostic**: plug in TensorRT, SNPE, QNN, OpenVINO, or whatever your board ships with.
+A 2GB server is enough if you build in CI, handle TLS in nginx, and remember that a GHCR 403 usually means an org or package permission problem, not just a missing token.13:T1834,
+This is a follow-up to [Edge video AI pipelines: queues, scheduling, and the real bottlenecks](/systems/edge-ai-pipeline-dag-runtime-bottlenecks). That post was about throughput and scheduling. This one is about the model files, memory, and making the same pipeline run on different chips. It works with any inference runtime: TensorRT, Qualcomm's QNN, OpenVINO, or whatever your board ships with.
 
-**Goal:** treat export, calibration, and buffer ownership with the same rigor as CI and deploy steps.
+The idea is simple: treat model export, calibration, and buffer ownership as carefully as you treat CI and deployment.
 
-## Table of contents
+## Contents
 
-1. [Three layers of responsibility](#1-three-layers-of-responsibility)
-2. [PTQ versus QAT in one practical table](#2-ptq-versus-qat-in-one-practical-table)
-3. [What native support means in an engine](#3-what-native-support-means-in-an-engine)
-4. [Zero-copy versus synchronization](#4-zero-copy-versus-synchronization)
-5. [Sample: explicit buffer ownership](#5-sample-explicit-buffer-ownership)
-6. [HAL sketch: capability flags](#6-hal-sketch-capability-flags)
+1. [Three layers, and the contracts between them](#1-three-layers-and-the-contracts-between-them)
+2. [Post-training quantization vs quantization-aware training](#2-post-training-quantization-vs-quantization-aware-training)
+3. [What "supports this model" should really mean](#3-what-supports-this-model-should-really-mean)
+4. [Zero-copy still needs synchronization](#4-zero-copy-still-needs-synchronization)
+5. [Making buffer ownership explicit](#5-making-buffer-ownership-explicit)
+6. [Describing hardware with capability flags](#6-describing-hardware-with-capability-flags)
 7. [Checklist](#7-checklist)
 
-## 1. Three layers of responsibility
+## 1. Three layers, and the contracts between them
 
 ![From training to device runtime](/images/systems/edge-ai-quantization-layers.svg)
 
-Think of the stack as three connected layers:
+I think of the stack as three layers:
 
-- **Training side**: model quality, regularization, and sometimes QAT graphs.
-- **Conversion**: export format, operator support, fusion, calibration tensors, and optional sparsity.
-- **Runtime + engine**: tensor layouts, batching, device placement, buffer lifetimes, and fallback when an op is missing.
+- **Training:** model quality, regularization, and sometimes a quantization-aware training setup.
+- **Conversion:** the export format, which operations are supported, layer fusion, calibration data, and optional sparsity.
+- **Runtime and engine:** tensor layouts, batching, which hardware runs what, how long buffers live, and what happens when an operation isn't supported.
 
-The important part is the **contracts** between these layers, not only the export file format.
+Most bugs show up where these layers meet, not in the export file itself. So what matters most is writing down what each layer expects from the next.
 
-## 2. PTQ versus QAT in one practical table
+## 2. Post-training quantization vs quantization-aware training
 
-| Topic | PTQ | QAT |
-|-------|-----|-----|
-| Engineering cost | Lower | Higher |
-| Accuracy under domain shift | More fragile | Usually better |
-| Good fit | Stable inputs, rapid iteration | Safety-critical or wide scene variance |
+| | Post-training quantization (PTQ) | Quantization-aware training (QAT) |
+|---|---|---|
+| Engineering effort | Lower | Higher |
+| Accuracy when real data looks different from training data | More fragile | Usually holds up better |
+| Good fit | Stable inputs and fast iteration | Safety-critical use or very varied scenes |
 
-Neither PTQ nor QAT replaces **measurement** on device. On the edge, **latency**, **memory**, and **worst-case** behavior decide whether a graph ships.
+Neither one replaces testing on the actual device. On the edge, whether a model ships depends on latency, memory use, and worst-case behavior, not just accuracy.
 
-## 3. What native support means in an engine
+## 3. What "supports this model" should really mean
 
-“Native support” should mean more than **loading a file**. A useful pipeline engine tracks:
+Saying an engine supports a model should mean more than "it can load the file." A useful engine also tracks:
 
-- **Expected tensor layouts** per backend (NCHW vs NHWC, packed formats).
-- **Quantization parameters** per tensor where applicable (scales, zero points).
-- **Batching policy** (fixed batch, dynamic shapes, padding rules).
-- **Degradation paths** when an op is unsupported (partition graph, CPU fallback, or refuse to run).
+- **The tensor layout each backend expects,** such as NCHW vs NHWC, or packed formats.
+- **Quantization parameters for each tensor,** meaning the scales and zero points.
+- **The batching rules:** fixed batch size, dynamic shapes, and padding.
+- **What to do when an operation isn't supported:** split the graph, fall back to the CPU, or refuse to run.
 
-That avoids a graph that looks fine on desktop but **cannot be scheduled** reliably on device.
+Without this, you get a model that runs fine on a desktop but can't run reliably on the device.
 
-## 4. Zero-copy versus synchronization
+## 4. Zero-copy still needs synchronization
 
 ![Zero-copy still needs synchronization](/images/systems/edge-ai-zero-copy-sync.svg)
 
-Zero-copy (shared pools, **DMA**-friendly buffers, importer APIs) cuts **memcpy** overhead. It does **not** remove:
+Zero-copy means stages share the same memory (shared buffer pools, DMA-friendly buffers, import APIs) instead of copying frames between them. That saves a lot of `memcpy` time. But it doesn't remove three things:
 
-- **Cache coherency** work when CPU and accelerator share memory maps.
-- **Fences / events** between producers and consumers.
-- **Lifetime rules**: who is allowed to overwrite a buffer while another stage still reads it.
+- **Cache maintenance.** When the CPU and an accelerator share memory, someone has to flush or invalidate caches so each side sees the latest data.
+- **Fences or events.** The consumer has to wait until the producer has actually finished writing.
+- **Lifetime rules.** You have to decide who may overwrite a buffer while another stage is still reading it.
 
-In a real frame path, DMA feeds decode, decode returns or recycles buffers into a pool, and the NPU consumes a tensor view from that pool. Even with shared buffers, you still need explicit synchronization points between producer and consumer stages.
+In a real frame path, the decoder writes into buffers from a shared pool, the NPU reads a tensor view of that same memory, and used buffers go back to the pool. No copies happen, but every handoff still needs an explicit sync point.
 
-## 5. Sample: explicit buffer ownership
+## 5. Making buffer ownership explicit
 
-Illustrative pseudo-C++:
+Simplified C++:
 
 ```cpp
+#include <atomic>
+
 enum class Owner { Decoder, Preprocess, NPU, CPU };
 
 struct FrameBuffer {
   void*  y;
   void*  uv;
   size_t stride_y;
-  Owner  owner;
+  std::atomic<Owner> owner;
 };
 
 bool handoff(FrameBuffer& fb, Owner from, Owner to) {
-  if (fb.owner != from) return false;
-  fb.owner = to;
-  // insert SoC-specific cache ops / fences here
-  return true;
+  // Finish the previous owner's work first: wait on its fence and
+  // flush or invalidate caches (chip-specific).
+  sync_for(fb, from, to);
+
+  // Then transfer ownership atomically, so two stages can't both claim it.
+  Owner expected = from;
+  return fb.owner.compare_exchange_strong(expected, to);
 }
 ```
 
-The point is not the enum itself. It is **making illegal ownership states hard to commit** in review and in runtime asserts.
+The enum isn't the point. The point is to make an illegal ownership state hard to write, so it gets caught in code review and in runtime checks. Two details matter here. The sync happens before ownership changes, so the next owner never sees half-written data. And the change itself is atomic, because stages run on different threads.
 
-## 6. HAL sketch: capability flags
+## 6. Describing hardware with capability flags
 
-Instead of `#ifdef` for every SoC inside business logic, expose **capabilities** the graph compiler or runtime can query:
+Instead of scattering `#ifdef`s for each chip through your business logic, expose a small set of capabilities that the runtime can check:
 
-| Flag | Meaning for the engine |
-|------|-------------------------|
-| `kResizeOnFastIP` | Prefer fixed-function or DSP resize to save CPU/GPU |
-| `kInt8PreferredPath` | Prefer INT8-capable accelerator for conv-heavy graphs |
-| `kDmabufImporter` | Import camera or decoder buffers without extra copies |
+| Flag | What it tells the engine |
+|------|--------------------------|
+| `kResizeOnFastIP` | Use the fixed-function or DSP resizer to save CPU and GPU time |
+| `kInt8PreferredPath` | Send convolution-heavy models to the INT8 accelerator |
+| `kDmabufImporter` | Camera or decoder buffers can be imported without copying |
 
 ```cpp
 struct DeviceCaps {
@@ -1097,81 +1036,78 @@ struct DeviceCaps {
 DeviceCaps probe(const char* platform_id);
 ```
 
-Graph lowering reads **caps** and chooses backends. Product code stays stable; new SoCs add **probe** data only at the boundary.
+When the engine plans a model, it reads these flags and picks the backends. Product code doesn't change, and supporting a new chip only means adding its capability data at the edge of the system.
 
 ## 7. Checklist
 
-1. Calibration and QAT artifacts are versioned with the **exact** export pipeline used in CI.
-2. Each buffer transition has a named **owner** and a **sync rule**.
-3. Fallback paths are **tested**, not only listed in documentation.
-4. HAL exposes **capabilities**, not raw vendor headers, at the boundary under your control.
+1. Calibration data and QAT artifacts are versioned together with the exact export pipeline used in CI.
+2. Every buffer handoff has a named owner and a sync rule.
+3. Fallback paths are tested, not just documented.
+4. The hardware layer exposes capabilities, not raw vendor headers, at a boundary you control.
 
 ---
 
-Illustrative architecture note. Backend names are examples; validate against your vendor SDKs and safety requirements.
-14:T180f,
-This note is a practical systems sketch for shipping **stable** video analytics on embedded SoCs. It stays **SDK-agnostic**: swap decoder, NPU runtime, and queue policies to fit your platform. Topics: DAG topology, buffer contracts, scheduling, and the limits (DRAM, thermal, fabric) that show up under real load, not only on slides.
+This is an architecture sketch. Backend names are examples, so check them against your vendor SDKs and safety requirements.
+14:T1ba1,
+Getting a video AI model to run on an embedded chip is the easy part. Keeping it stable for hours, under real load, on a device that's getting hot, is the hard part. These are the notes I use when designing that kind of pipeline. They aren't tied to any vendor SDK: swap in your own decoder, NPU runtime, and queue rules.
 
-**Goal:** reason about **p95/p99 latency**, drops, and jitter with the same discipline as OS scheduling and memory: name the bottleneck, then optimize the critical path.
+The goal is to treat latency, dropped frames, and jitter the way you'd treat OS scheduling or memory: find the actual bottleneck, then fix the path that matters.
 
-## Table of contents
+## Contents
 
-1. [Scenario](#1-scenario)
-2. [DAG plus queues, not DAG alone](#2-dag-plus-queues-not-dag-alone)
-3. [Map stages to executors](#3-map-stages-to-executors)
-4. [Sample shape: stages and a minimal scheduler loop](#4-sample-shape-stages-and-a-minimal-scheduler-loop)
-5. [Bottlenecks beyond FLOPs](#5-bottlenecks-beyond-flops)
+1. [The scenario](#1-the-scenario)
+2. [A pipeline is stages plus queues](#2-a-pipeline-is-stages-plus-queues)
+3. [Which hardware runs which stage](#3-which-hardware-runs-which-stage)
+4. [What a stage looks like in code](#4-what-a-stage-looks-like-in-code)
+5. [The bottlenecks that aren't compute](#5-the-bottlenecks-that-arent-compute)
 6. [Profiling the critical path](#6-profiling-the-critical-path)
 7. [Checklist](#7-checklist)
 
-## 1. Scenario
+## 1. The scenario
 
-Assume:
+Assume one incoming 1080p stream at 30 frames per second (you may add more streams later), and these steps:
 
-- One inbound stream: **1080p30** (could scale to N streams later).
-- Decode from compressed video (vendor decoder on **DSP/VDEC** or CPU fallback).
-- Preprocess: resize, mean/variance, layout conversion.
-- Detector: **INT8** network on **NPU** (or GPU where that is the only option).
-- Tracker and business logic: mostly **CPU**.
-- Output: overlay, encode, or metadata only.
+- **Decode** the compressed video, on the hardware video decoder or a DSP, with the CPU as a fallback.
+- **Preprocess** each frame: resize, normalize, and convert the layout the model expects.
+- **Detect** objects with an INT8 model on the NPU, or the GPU if there's no NPU.
+- **Track** objects and run business logic, mostly on the CPU.
+- **Output** an overlay, a re-encoded video, or just metadata.
 
-In production, the painful failure mode is usually not “model accuracy on a slide.” It is **p95/p99 latency**, **frame drops**, and **jitter** when the SoC gets hot or DRAM gets busy.
+In production, the problem is rarely model accuracy. It's slow frames at the 95th and 99th percentile, dropped frames, and uneven timing once the chip heats up or memory gets busy.
 
-## 2. DAG plus queues, not DAG alone
+## 2. A pipeline is stages plus queues
 
-A DAG drawn on a whiteboard is **topology**. A shipped engine needs **edges with semantics**:
+A diagram of boxes and arrows shows the order of the stages, but it doesn't tell you how the system behaves. For that, every arrow needs three decisions:
 
-- **Buffer ownership** (who allocates, who releases, who may alias).
-- **Backpressure** (what happens when the next stage is slower).
-- **Failure policy** (drop oldest, block, degrade resolution, skip inference every K frames).
+- **Who owns each buffer:** who allocates it, who frees it, and whether two stages can share it.
+- **What happens when the next stage is slower:** this is backpressure.
+- **What to give up under load:** drop the oldest frame, wait, lower the resolution, or run detection only every few frames.
 
-The mental picture to implement is **DAG nodes plus bounded queues** between them, not only "node A calls node B."
+So the thing to build is stages connected by bounded queues, not stages calling each other directly.
 
 ![Edge video AI pipeline with bounded queues](/images/systems/edge-ai-pipeline-dag.svg)
 
-A typical order is ingest (`camera/file` then `decoder`), vision (`preprocess`, `detector`, `tracker`), then output (`overlay/encode`). Put a bounded queue between each stage and define queue depth, drop policy, and metrics for every edge.
+A typical order is camera or file, then decoder, preprocess, detector, tracker, and finally overlay or encode. Each queue between stages gets a maximum depth, a drop rule, and metrics such as how long frames wait and how full the queue is. That's where you control the system when things get busy.
 
-Those stage queues are not decorative. They are where you implement **max depth**, **drop policy**, and **metrics** (wait time, utilization).
+## 3. Which hardware runs which stage
 
-## 3. Map stages to executors
+This is a common pattern, not a rule. Every vendor names its hardware differently.
 
-Below is a **pattern table**, not a universal law. Names change per vendor (DSP, VPU, NPU, GPU).
+| Stage | Usually runs on | Why | What goes wrong if it's in the wrong place |
+|-------|-----------------|-----|--------------------------------------------|
+| Decode | Hardware decoder or DSP | Decoding is heavy and constant | The CPU maxes out and every other stage falls behind |
+| Preprocess | GPU, NEON (Arm SIMD), or an image DSP | Lots of pixels per frame | Extra copies through main memory |
+| Detect | NPU or GPU | Mostly convolutions | Deep queues hide the delay until it suddenly blows up |
+| Track | CPU | Small data and lots of branching | Lock contention if it shares threads with unrelated work |
 
-| Stage | Typical executor | Why | Risk if misplaced |
-|-------|------------------|-----|---------------------|
-| Decode | Hardware decoder or DSP | Bitstream work should not starve the rest | CPU pegged, everything else drifts |
-| Preprocess | GPU shader, NEON, or vendor image DSP | High pixel volume | Extra copies through DRAM |
-| Detector | NPU or GPU | Convolution-heavy | Deep queues hide latency until they explode |
-| Tracker | CPU | Small tensors, branching logic | Lock contention if shared with unrelated work |
+So scheduling isn't just a thread pool. It's deciding which hardware runs each stage, plus the rules for priority, CPU pinning, and batching.
 
-Scheduling here is not only “a thread pool.” It is **mapping nodes to executors** plus **policies** (priority, affinity, batching rules).
+## 4. What a stage looks like in code
 
-## 4. Sample shape: stages and a minimal scheduler loop
-
-The following is **illustrative pseudo-C++** for handles, queues, stage functions, and policy hooks. It is not a drop-in library.
+This is simplified C++ to show the structure: buffer handles, queues, and where the policy decisions go. It's not a ready-to-use library.
 
 ```cpp
-// Opaque buffer id: pool index, dmabuf handle, or vendor token.
+// An opaque buffer id: a pool index, a dmabuf handle, or a vendor token.
 struct BufferHandle { uint32_t id; };
 
 template <typename T>
@@ -1184,397 +1120,389 @@ struct BoundedQueue {
 struct StageCtx {
   BoundedQueue<BufferHandle>* in_q;
   BoundedQueue<BufferHandle>* out_q;
+  int max_push_retries;
 };
 
+// Processes whatever is queued right now, then returns to the scheduler.
 void run_preprocess(StageCtx& ctx) {
   BufferHandle in, out;
   while (ctx.in_q->try_pop(in)) {
-    // map in, produce out, or recycle on failure
     if (!allocate_output(out)) {
-      release(in);
+      release(in);          // no free buffer: drop this frame
       continue;
     }
     preprocess(in, out);
+    release(in);            // input is no longer needed
+
+    int tries = 0;
     while (!ctx.out_q->try_push(out)) {
-      // policy: spin, sleep, or drop according to product rules
+      if (++tries > ctx.max_push_retries) {
+        release(out);       // next stage is too slow: drop, don't leak
+        break;
+      }
+      yield_or_sleep();     // policy: back off instead of spinning
     }
-    release(in);
   }
 }
 ```
 
-**Review focus for this shape**
+What to look for when reviewing code like this:
 
-- Clear **ownership** transitions (`release`, `allocate_output`).
-- A place to attach **metrics** (`depth()`, wait in `try_push`).
-- No hidden copies in the “happy path” comments (real code still needs explicit sync).
+- Every buffer has a clear owner at every point, and every path ends in `release`, including the drop paths.
+- There's an obvious place to record metrics, such as `depth()` and how often `try_push` fails.
+- Waiting on a full queue backs off or drops, so it can't spin forever and burn the CPU the other stages need.
+- Real code also needs explicit synchronization between the CPU and the accelerators, which this sketch leaves out.
 
-## 5. Bottlenecks beyond FLOPs
+## 5. The bottlenecks that aren't compute
 
 ![Shared SoC budget bottlenecks for edge AI](/images/systems/edge-ai-soc-bottlenecks.svg)
 
-At runtime, decoder and inference stages compete for shared SoC budgets: DRAM bandwidth, system fabric or I/O bandwidth, and thermal headroom. This shared pressure is often the real limit before raw compute is exhausted.
+The decoder, preprocessing, and the NPU all share the same chip. They compete for memory bandwidth, the internal bus, and thermal headroom, and one of those usually runs out before the NPU's raw compute does.
 
-**DRAM bandwidth:** Large feature maps, suboptimal strides, or extra color converts can saturate memory before the NPU runs out of ops.
+**Memory bandwidth.** Large feature maps, poorly aligned strides, or extra color conversions can saturate memory while the NPU still has capacity to spare.
 
-**Thermal:** Sustained load reduces clocks. Jitter rises. A pipeline that looked fine for five minutes fails after twenty.
+**Heat.** Under sustained load the chip lowers its clock speed to cool down, and timing gets uneven. A pipeline that looks fine for five minutes can fail after twenty, so always test for longer than feels necessary.
 
-**PCIe / fabric:** Matters when accelerators or cameras are off-chip. Even on-chip, **contention** on shared buses still appears in integrated designs under stress.
+**PCIe and the internal bus.** This matters most when the accelerator or camera is a separate chip, but even fully integrated chips show bus contention under heavy load.
 
 ## 6. Profiling the critical path
 
-Use vendor tools where available (GPU/NPU timelines), plus system-wide views (**perf**, **eBPF**, **Nsight Systems**, or equivalents). Then:
+Use the vendor's GPU or NPU timeline tools where they exist, plus a system-wide view such as `perf`, eBPF, or Nsight Systems on NVIDIA hardware. Then:
 
-1. Identify the **longest dependent chain** per frame (critical path).
-2. Decide whether the next optimization belongs there or in **queue policy** and **memory traffic**.
+1. Find the longest chain of dependent steps for a single frame. That's the critical path.
+2. Decide whether the next fix belongs on that path, or in queue rules and memory traffic instead.
 
-Optimizing a kernel that is not on the critical path is a common way to waste weeks.
+Speeding up code that isn't on the critical path is one of the easiest ways to lose weeks.
 
 ## 7. Checklist
 
-1. Every edge between stages has **max queue depth** and **policy** under pressure.
-2. You can name the **one** system bottleneck for your workload (DRAM, thermal, PCIe/fabric, or a specific stage).
-3. Latency numbers are reported with **percentiles**, not only averages.
-4. The team agrees what **degradation** means before it is needed in the field.
+1. Every queue between stages has a maximum depth and a rule for what happens when it's full.
+2. You can name the single biggest bottleneck for your workload: memory, heat, the bus, or one specific stage.
+3. You report latency as percentiles (p95, p99), not just averages.
+4. The team agrees on how the system should degrade before it has to happen in the field.
 
 ---
 
-Illustrative architecture note. Tune numbers and policies to your SoC, OS, and product SLA.
-15:Taf2,
-## 1. Docker vs virtual machine
+This is an architecture sketch. Tune the numbers and policies to your chip, OS, and product requirements.
+15:T120a,
+This is the short Docker guide I share with engineers joining a project. It covers why containers are fast, the commands you'll use every day, how containers talk to each other, and a few habits that save trouble later.
 
-To understand why containers start fast, focus on the kernel boundary:
+## 1. Containers vs virtual machines
 
-![Docker vs Virtual Machine architecture](/images/systems/docker-vm-architecture.svg)
+The key difference is the kernel.
 
-- A VM includes a full guest OS and usually runs through a hypervisor layer.
-- A container shares the host kernel and isolates user-space processes.
-- Because there is no extra guest kernel per workload, memory and startup overhead are usually lower.
+![Docker vs virtual machine architecture](/images/systems/docker-vm-architecture.svg)
 
-## 2. Core commands
+- A virtual machine runs a full guest operating system, with its own kernel, on top of a hypervisor.
+- A container shares the host's kernel and only isolates its own processes, files, and network.
+- With no extra kernel to boot for each workload, containers start in seconds and use less memory.
 
-### A. Image management
+One note: on macOS and Windows, Docker Desktop runs your containers inside a small Linux VM, because containers need a Linux kernel.
 
-**Build an image:**
+## 2. Everyday commands
+
+### Images
+
+Build an image:
 
 ```bash
 docker build -t <name>:<tag> .
 ```
 
-**Remove dangling images** (failed builds, free disk space):
+Remove dangling images (untagged leftovers from old builds) to free disk space:
 
 ```bash
 docker image prune
 ```
 
-**Inspect layers** (see what makes an image heavy):
+See which layers make an image big:
 
 ```bash
-docker history <image_id>
+docker history <image>
 ```
 
-### B. Container lifecycle
+### Containers
 
-**Run app and map port:**
+Run an app in the background and map a port:
 
 ```bash
 docker run -d -p 8080:3000 --name my-app <image>
 ```
 
-- `-d`: Run in the background (detached).
-- `-p 8080:3000`: Host port 8080 maps to container port 3000.
+`-d` runs it in the background, and `-p 8080:3000` sends traffic from port 8080 on your machine to port 3000 in the container.
 
-**Stream logs** (essential for debugging):
-
-```bash
-docker logs -f <container_name>
-```
-
-**Shell into a running container:**
+Follow the logs, which is usually the first thing to check when something breaks:
 
 ```bash
-docker exec -it <container_name> /bin/sh
+docker logs -f <container>
 ```
 
-### C. Cleanup
-
-**Full cleanup** (containers, images, networks, volumes not in use):
+Open a shell inside a running container:
 
 ```bash
-docker system prune -a --volumes
+docker exec -it <container> sh
 ```
 
-Use when disk is full. This removes everything unused.
+### Cleanup
+
+Remove stopped containers, unused networks, and images that no container is using:
+
+```bash
+docker system prune -a
+```
+
+Be careful with `--volumes`. Adding it also deletes any volume not attached to a running container, and that can include your database data if the database happens to be stopped. Only use it when you're sure nothing in those volumes matters.
 
 ## 3. Networking
 
-In a stack like NestJS + Kafka + PostgreSQL, containers need to talk to each other.
+In a stack like NestJS, Kafka, and PostgreSQL, the containers need to reach each other.
 
-**Create a custom network:**
+Create a network:
 
 ```bash
 docker network create my-system-net
 ```
 
-**Attach services:** When you run a container, add `--network my-system-net`.
-
-**Internal DNS:** Containers can reach each other by **name** (e.g. NestJS connects to Postgres at `postgres:5432` instead of an IP).
+Start each container with `--network my-system-net`. On a network you create yourself, Docker gives you built-in DNS, so containers find each other by name. For example, NestJS connects to Postgres at `postgres:5432` instead of an IP address. This doesn't work on the default bridge network, which is one reason to always create your own.
 
 ## 4. Docker Compose
 
-Use a single `docker-compose.yml` to define and run the whole stack instead of many manual commands.
+Instead of running each container by hand, describe the whole stack in one `docker-compose.yml` and start it with `docker compose up -d`.
 
 ```yaml
-version: '3.8'
 services:
   api-gateway:
     build: .
     ports:
       - "3000:3000"
     depends_on:
-      - redis
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
     networks:
       - backend-net
 
   db:
-    image: postgres:15-alpine
+    image: postgres:16-alpine
     volumes:
       - db-data:/var/lib/postgresql/data
     environment:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - backend-net
+
+  redis:
+    image: redis:7-alpine
     networks:
       - backend-net
 
 networks:
   backend-net:
-    driver: bridge
 
 volumes:
   db-data:
 ```
 
+A few notes on this file. The top-level `version` field is no longer needed, and current Compose ignores it. On its own, `depends_on` only waits for a container to start, not for it to be ready, so the health check is what makes the API wait until Postgres can accept connections.
+
 ## 5. Checklist
 
-**Persistence:** Always use **volumes** for databases. If the container is removed, data remains.
+**Keep data in volumes.** Always store database data in a volume, so it survives when the container is removed or recreated.
 
-**Security:**
+**Keep secrets out of images.**
 
-- Never put secrets in the Dockerfile. Use `.env` and `environment` in Compose.
-- Prefer Alpine-based images to reduce attack surface.
+- Never put secrets in a Dockerfile or bake them into an image. Anyone who can pull the image can read them.
+- For local work, pass them in at runtime from a `.env` file that's never committed. In production, use a secrets manager or Docker secrets.
 
-**Optimization:**
+**Keep images small.**
 
-- **Layer order in Dockerfile:** Put commands that change less often (e.g. `npm install`) higher so the build cache is reused.
-- Use **`.dockerignore`** to exclude `node_modules`, `.git`, etc. from the build context. Builds can be much faster.
-16:T2846,
-This playbook is a practical guide you can reuse for a web app, an API, or a multi-container stack. It stays framework-agnostic: swap service names, paths, and env vars to fit your project.
+- Use slim base images. Alpine is the smallest, but it uses musl instead of glibc, which can break native modules, so test it before switching. `-slim` Debian images are a safer default.
+- Fewer packages in the image means less to patch and less to attack.
 
-## Table of contents
+**Make builds fast.**
 
-1. [Executive summary](#1-executive-summary)
-2. [Deployment architecture patterns](#2-deployment-architecture-patterns)
-3. [Standard deployment flow](#3-standard-deployment-flow)
-4. [Environment & secrets model](#4-environment--secrets-model)
-5. [Build/runtime compatibility pitfalls](#5-buildruntime-compatibility-pitfalls)
-6. [Database lifecycle](#6-database-lifecycle)
-7. [Security baseline](#7-security-baseline)
-8. [Incident response checklist](#8-incident-response-checklist)
-9. [Docker/Compose handbook templates](#9-dockercompose-handbook-templates)
-10. [Quick command templates](#10-quick-command-templates)
+- Order your Dockerfile so the slow, rarely changing steps come first. Copy `package.json` and the lockfile, run `npm ci`, and only then copy the rest of the code. That way, editing code doesn't trigger a full reinstall.
+- Add a `.dockerignore` that excludes `node_modules`, `.git`, and build output. A smaller build context means faster builds.
+16:T2cd3,
+Every team I work with ships software a little differently. That's fine for the app code, but deployment is where small differences turn into outages. This is the playbook I use to keep it the same across projects, whether it's a single web app, an API, or a stack of containers. It isn't tied to any framework: swap in your own service names, paths, and environment variables.
 
-## 1. Executive summary
+## Contents
 
-Goals:
+1. [What a good deployment looks like](#1-what-a-good-deployment-looks-like)
+2. [Where to build](#2-where-to-build)
+3. [The release steps](#3-the-release-steps)
+4. [Config and secrets](#4-config-and-secrets)
+5. [Common build and runtime mismatches](#5-common-build-and-runtime-mismatches)
+6. [The database](#6-the-database)
+7. [Security basics](#7-security-basics)
+8. [When something looks wrong](#8-when-something-looks-wrong)
+9. [Docker and Compose templates](#9-docker-and-compose-templates)
+10. [Handy commands](#10-handy-commands)
 
-- **Repeatable builds**: same inputs produce the same artifact.
-- **Runtime parity**: what runs in prod matches what you tested.
-- **Controlled releases**: you know what version is live.
-- **Clear rollback**: you can go back without guessing.
-- **Security and supply chain**: handled early, not as an afterthought.
+## 1. What a good deployment looks like
 
-Standard flow:
+I aim for five things:
+
+- **Repeatable builds.** The same code and dependencies always produce the same image.
+- **Prod matches what you tested.** No surprises from a different OS, CPU, or library.
+- **You know what's live.** Every release has a version or commit you can point to.
+- **Rolling back is easy.** You can go back to the last good version without guessing.
+- **Security from the start.** Dependencies and secrets are handled up front, not after an incident.
+
+The flow:
 
 ![Standard deployment flow](/images/systems/ops-deployment-flow.svg)
 
-1. Lock source and dependencies.
+1. Lock the source code and dependencies.
 2. Build in a clean environment.
-3. Package the artifact.
-4. Transfer only required deploy assets.
-5. Deploy and run migrations.
-6. Verify health and smoke tests.
-7. Promote release or rollback.
+3. Package the result as an image.
+4. Copy only what the server needs.
+5. Deploy and run database migrations.
+6. Check health and run a few smoke tests.
+7. Keep the release, or roll back.
 
-## 2. Deployment architecture patterns
+## 2. Where to build
 
-### 2.1 Build on the host (fast dev loop)
+### 2.1 On your own machine
 
-- **Pros:** quick feedback, easy debugging.
-- **Cons:** your laptop OS/arch/libs may differ from the server, which creates "works on my machine" surprises.
+Fast and easy to debug. The catch is that your laptop's OS, CPU, and libraries often differ from the server's, which is where "works on my machine" comes from. Good for development, risky for production.
 
-### 2.2 Build inside Docker (recommended for parity)
+### 2.2 Inside Docker
 
-- Build in a Linux image that matches (or is very close to) production: same distro, libc (glibc vs musl), CPU arch.
-- Use `docker build --platform ...` when the server arch differs from your laptop.
+This is what I recommend. Build in a Linux image that matches production as closely as possible: same distro, same C library (glibc or musl), same CPU architecture. If your laptop is ARM and the server is x86, pass `--platform linux/amd64` to `docker build`.
 
-### 2.3 Build on CI, promote the artifact
+### 2.3 On CI, then promote the image
 
-- CI builds the image, tags it (semver or git SHA), pushes to a registry (GHCR, ECR, Harbor, etc.).
-- The server only pulls and runs, with no compiler toolchain on the VPS.
+CI builds the image, tags it with a version or git commit, and pushes it to a registry such as GitHub Container Registry, Amazon ECR, or Harbor. The server only pulls and runs it, so it never needs compilers or build tools.
 
-### 2.4 Artifact without a registry
+### 2.4 Without a registry
 
-- Use `docker save` to create a `.tar`, copy with `scp` or `rsync`, then run `docker load` on the server.
-- Good for air-gapped networks or minimal setups.
+Use `docker save` to export the image as a `.tar` file, copy it to the server with `scp` or `rsync`, then run `docker load` there. This works well for offline networks or very small setups.
 
-### 2.5 Minimal deploy surface
+### 2.5 Ship as little as possible
 
-- Sync only what you need: compose files, scripts, env templates, optional image tar.
-- Avoid syncing the whole repo if it is not required. You get a smaller attack surface and faster transfers.
+Copy only what the server needs: Compose files, scripts, an env template, and maybe an image file. Don't copy the whole repo. Less on the server means less to attack and faster transfers.
 
-## 3. Standard deployment flow
+## 3. The release steps
 
-### A. Prepare source and lock dependencies
+**Lock dependencies.** Commit your lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `go.sum`, and so on). Tag the release, or at least write down the exact commit you're deploying.
 
-- Commit lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `go.sum`, etc.).
-- Tag a release or at least record the exact commit you deploy.
+**Build.** Use a multi-stage Dockerfile and a `.dockerignore` so `node_modules`, `.git`, and cache files don't end up in the image. If you build on the host, keep build-time secrets out of the production config.
 
-### B. Build
+**Package.** Give every image a clear tag, like `app:1.2.3`. Avoid relying on `latest`, because it doesn't tell you what's actually running.
 
-- **Host build:** follow project README; keep build-time secrets out of production values.
-- **Docker build:** prefer multi-stage; use `.dockerignore` so you do not copy `node_modules`, `.git`, or build cache junk into the image.
+**Transfer.** Push to a registry, or copy the image file, the Compose file, and a sample env file.
 
-### C. Package
+**Release.** Start the database first and wait for its health check to pass before starting anything that depends on it. Then run migrations. If you need zero downtime, your migrations have to work with both the old and new versions of the app.
 
-- Tag images clearly (`app:1.2.3`). Optionally export tar if you skip a registry.
+**Verify.** Health checks pass, a few key user flows work, and the logs show no restart loops or repeating errors.
 
-### D. Transfer
+**Roll back if needed.** Keep the previous image tag ready. Before a risky migration, take a database backup, and make sure you've actually tested restoring it.
 
-- Registry: `docker push`.
-- No registry: ship tar + compose + sample env.
+## 4. Config and secrets
 
-### E. Release
+### 4.1 Three kinds of config
 
-- Start the database first with a **healthcheck**; wait until it is ready before starting app services that depend on it.
-- Run migrations with a strategy that matches your downtime goals (zero-downtime often needs backward-compatible migrations).
+- **Infrastructure:** database host, port, and TLS settings. Usually set on the server.
+- **App:** API URLs and feature flags.
+- **Runtime:** things like `NODE_ENV` and worker counts.
 
-### F. Verify
+### 4.2 Where config lives
 
-- Health/readiness checks pass.
-- Smoke tests pass (a couple of critical paths).
-- Logs show no boot loops or repeating errors.
+- `.env.example` lists every required key, with no real values.
+- Real secrets live in a secrets manager (AWS Secrets Manager, Google Secret Manager, Vault) or in a file on the server that's never in git.
+- Never commit a production `.env` file.
 
-### G. Rollback
+### 4.3 If a secret might have leaked
 
-- Keep the previous image tag handy.
-- If a migration is risky, have a DB backup and a tested restore path.
+Rotate the database password, session or JWT secrets, and API keys. Start with whatever is exposed to the internet.
 
-## 4. Environment & secrets model
+### 4.4 I changed `.env`. Do I need to rebuild?
 
-### 4.1 Config layers
+It depends on when the value is read.
 
-- **Platform:** DB host, port, TLS mode, often injected on the server.
-- **App:** API URLs, feature flags.
-- **Runtime:** `NODE_ENV`, worker concurrency, and similar values that change less often across environments.
+- **Read when the container starts:** no rebuild needed, but you do have to recreate the container. Docker doesn't reload env values into a running container, so a plain restart isn't enough.
+- **Baked in at build time** (for example `NEXT_PUBLIC_*` values in Next.js): you have to rebuild the app and the image.
 
-### 4.2 File conventions
-
-- `.env.example` lists required keys with **no real secrets**.
-- Real secrets live in a vault, a cloud secret manager, or a file on the server outside git.
-- Never commit production `.env` files.
-
-### 4.3 Rotate secrets
-
-If you suspect a leak, rotate DB password, JWT or session secrets, and API keys. Prioritize public-facing services first.
-
-### 4.4 Changing only `.env`: do you need to rebuild the image?
-
-- **Runtime env read at container start:** you **do not** need a new image. You **do** need to **recreate** the container so it picks up new env values (Docker does not hot-reload env for a running container).
-- **Build-time variables** baked into the bundle (e.g. some `NEXT_PUBLIC_*` values): you **must** rebuild the app and image.
-
-Minimal recreate:
+To recreate one service:
 
 ```bash
 docker compose -f deploy/docker-compose.yaml up -d --force-recreate web
 ```
 
-Check env inside the container:
+To check which values the container actually sees (careful, this prints secrets to your terminal):
 
 ```bash
 docker compose -f deploy/docker-compose.yaml exec web sh -c 'printenv | grep -E "DATABASE|API|NODE" | sort'
 ```
 
-## 5. Build/runtime compatibility pitfalls
+## 5. Common build and runtime mismatches
 
-### 5.1 CPU architecture mismatch
+**Wrong CPU architecture.** An image built for ARM running on x86 (or the other way around) either crashes or runs slowly under emulation. Build with the right `--platform`, or build on CI that matches the server.
 
-- Building `arm64` and running `amd64` (or the reverse) causes errors or slow emulation.
-- **Fix:** build with the correct `--platform`, or build on CI that targets the server arch.
+**glibc vs musl.** Alpine images use musl instead of glibc, and native modules (database drivers, ORMs, crypto libraries) can break or behave differently. Build and test on the same base image you run in production.
 
-### 5.2 glibc vs musl (Alpine)
+**Native binaries from your Mac.** A binary built on macOS won't run on Linux. Rebuild it inside the Linux image instead of copying it in.
 
-- Native binaries (ORM, crypto) may behave differently.
-- **Fix:** build and test with the same base image family you use in production.
+**`node_modules` copied from your machine.** Exclude it in `.dockerignore` and install dependencies inside the Dockerfile with `npm ci`.
 
-### 5.3 OpenSSL / TLS library mismatch
+## 6. The database
 
-- Do not run binaries built for macOS against Linux without rebuilding or using a compatible engine for the target.
+- Store data in a named volume or a bind mount so it survives container restarts.
+- Wait for the database to be ready before running imports or migrations.
+- Schedule regular backups, and take one right before any large migration.
 
-### 5.4 `node_modules` copied from the host into the image
+## 7. Security basics
 
-- Always exclude with `.dockerignore`.
-- Install dependencies **inside** the Dockerfile (`npm ci`).
+**Containers**
 
-## 6. Database lifecycle
+- Run as a non-root user.
+- Use a read-only root filesystem where the app allows it.
+- Set CPU and memory limits so one container can't starve the whole server.
 
-- Use explicit volumes for data (bind mount or named volume).
-- Wait for the DB to be ready before import/migrate jobs.
-- Schedule backups; take a snapshot before large migrations.
+**Reverse proxy**
 
-## 7. Security baseline
+- Handle TLS there, and set sensible timeouts and request size limits.
+- Rate limit sensitive routes like `/auth` and `/api/login`.
 
-### Container
+**App code**
 
-- Run as non-root when possible.
-- Read-only root filesystem for the app layer when it fits your app.
-- Set CPU/memory limits so one container cannot starve the node.
+- Never build shell commands from user input.
+- Check redirect URLs so the app can't be used as an open redirect.
+- Use long, random secrets for sessions and JWTs.
 
-### Edge
+**Dependencies**
 
-- Reverse proxy: TLS termination, sensible timeouts, body size limits.
-- Rate limit sensitive routes (`/auth`, `/api/login`).
+- Commit lockfiles and use `npm ci` (or the equivalent) in CI. Don't run ad-hoc installs on production servers.
+- Run vulnerability scans such as `npm audit` or OSV-Scanner on a schedule.
 
-### App
+## 8. When something looks wrong
 
-- Do not execute shell commands built from raw user input.
-- Validate redirect URLs (avoid open redirects).
-- Use high-entropy secrets for sessions/JWT.
+**Warning signs**
 
-### Supply chain
+- Log lines that look like remote code execution: `curl | sh`, `base64 -d | sh`, changes to `authorized_keys`, or processes you don't recognize.
+- CPU or memory spikes that don't match real traffic.
+- Brute-force login attempts or requests to random paths.
 
-- Lock dependencies with lockfiles.
-- Use `npm ci` (or equivalent) in CI, and avoid ad-hoc `install` on production paths.
-- Run vulnerability scans (`npm audit`, OSV) on a schedule.
+**What to do**
 
-## 8. Incident response checklist
+1. Limit public access with the firewall or security group if needed.
+2. Collect evidence before you change anything: logs, `docker inspect`, `docker diff`, and the process list.
+3. Compare the running image's digest with a clean build from CI.
+4. Rotate any secrets that might be exposed.
+5. Redeploy from a trusted source and watch closely for the next 24 to 48 hours.
 
-### Warning signs
-
-- Logs suggesting RCE: `curl | sh`, `base64 -d | sh`, changes to `authorized_keys`, odd processes.
-- CPU/memory spikes that do not match real traffic.
-- Brute-force traffic or random paths.
-
-### Act fast
-
-1. Reduce public exposure (firewall / security group) if needed.
-2. Collect logs and runtime forensics (`docker inspect`, `docker diff`, process list).
-3. Compare image digest/tag with a clean CI build.
-4. Rotate secrets that might be exposed.
-5. Redeploy from a trusted source and watch closely for 24-48 hours.
-
-## 9. Docker/Compose handbook templates
+## 9. Docker and Compose templates
 
 ### 9.1 `.dockerignore`
+
+This assumes the web app is built on CI or the host before the image is built, so `apps/web/dist` is allowed through.
 
 ```text
 .git
@@ -1586,43 +1514,45 @@ docker compose -f deploy/docker-compose.yaml exec web sh -c 'printenv | grep -E 
 node_modules
 **/node_modules
 **/dist
+!apps/web/dist
 **/.next/cache
 coverage
 *.log
 ```
 
-### 9.2 Dockerfile API (multi-stage)
+### 9.2 API Dockerfile (multi-stage)
+
+The build step needs dev dependencies (TypeScript, bundlers), so install everything first, build, then remove the dev dependencies before copying to the final image.
 
 ```dockerfile
 FROM node:20-bookworm-slim AS builder
 WORKDIR /app
-COPY services/api/package.json services/api/package-lock.json* ./
-RUN npm ci --omit=dev
+COPY services/api/package.json services/api/package-lock.json ./
+RUN npm ci
 COPY services/api .
-RUN npm run build
+RUN npm run build && npm prune --omit=dev
 
 FROM node:20-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=builder /app/package.json ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/dist ./dist
-RUN addgroup --system app && adduser --system --ingroup app app \
-  && chown -R app:app /app
+RUN addgroup --system app && adduser --system --ingroup app app
+COPY --from=builder --chown=app:app /app/package.json ./
+COPY --from=builder --chown=app:app /app/node_modules ./node_modules
+COPY --from=builder --chown=app:app /app/dist ./dist
 USER app
 EXPOSE 4000
 CMD ["node", "dist/server.js"]
 ```
 
-### 9.3 Dockerfile web static (Nginx)
+### 9.3 Static web Dockerfile (Nginx)
 
 ```dockerfile
 FROM nginx:1.27-alpine
-COPY apps/web/dist /usr/share/nginx/html:ro
+COPY apps/web/dist /usr/share/nginx/html
 EXPOSE 80
 ```
 
-### 9.4 Docker Compose template
+### 9.4 Docker Compose
 
 ```yaml
 name: acme-local
@@ -1648,7 +1578,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile.api
-    image: myorg/api:${APP_VERSION:-latest}
+    image: myorg/api:${APP_VERSION:?set APP_VERSION}
     env_file:
       - ../services/api/.env
     environment:
@@ -1665,7 +1595,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile.web
-    image: myorg/web:${APP_VERSION:-latest}
+    image: myorg/web:${APP_VERSION:?set APP_VERSION}
     ports:
       - "127.0.0.1:8080:80"
     depends_on:
@@ -1676,14 +1606,14 @@ volumes:
   pgdata:
 ```
 
-### 9.5 Runtime env sample
+### 9.5 Sample env file
 
 ```bash
-DB_PASSWORD=change-me-strong
+DB_PASSWORD=change-me-to-a-long-random-value
 APP_VERSION=1.0.0
 ```
 
-## 10. Quick command templates
+## 10. Handy commands
 
 ### Build and run
 
@@ -1694,16 +1624,17 @@ docker compose --env-file deploy/.env -f deploy/docker-compose.yaml up -d
 docker compose -f deploy/docker-compose.yaml ps -a
 ```
 
-### Logs and debug
+### Logs and debugging
 
 ```bash
 docker compose -f deploy/docker-compose.yaml logs -f --tail=200 api web
-docker compose -f deploy/docker-compose.yaml exec api sh -c 'printenv | sort'
 docker compose -f deploy/docker-compose.yaml config
 docker stats --no-stream
 ```
 
-### Tar-based deploy (no registry)
+### Deploy without a registry
+
+On your machine:
 
 ```bash
 docker save -o deploy/images/api.tar myorg/api:1.0.0
@@ -1711,12 +1642,20 @@ docker save -o deploy/images/web.tar myorg/web:1.0.0
 scp deploy/images/*.tar user@vps:/opt/acme/images/
 ```
 
+On the server:
+
+```bash
+docker load -i /opt/acme/images/api.tar
+docker load -i /opt/acme/images/web.tar
+docker compose --env-file deploy/.env -f deploy/docker-compose.yaml up -d
+```
+
 ---
 
 ## Related diagram
 
-![Docker vs Virtual Machine architecture](/images/systems/docker-vm-architecture.svg)
-5:["$","$7",null,{"fallback":null,"children":["$","$Le",null,{"posts":[{"slug":"tauri-rust-desktop-apps","title":"Shipping one desktop app on Mac and Windows: Tauri, Rust, and what I would not do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I would not do twice, and the CI path that ships Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false,"content":"$f"},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka is not just a queue. It is a durable event log that lets many systems react, recover, and replay. This post shows a small TypeScript setup and the production lessons from LinkedIn and Uber.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false,"content":"$10"},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When a service needs a fast answer, gRPC is a great fit. This post shows a small TypeScript setup, the failure modes that bite teams, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false,"content":"$11"},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Next.js on a 2GB VPS: what broke in real CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Dual Next.js apps on one Vultr VPS: GitHub Actions, nginx, GHCR 403, weird AAAA records, and the CSS routing bug we hit.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false,"content":"$12"},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy data planes: contracts that actually ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8/FP16 artifacts, backend contracts, buffer ownership, and why zero-copy still needs explicit sync points on edge SoCs.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true,"content":"$13"},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, DAG runtimes, and real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"A working model for edge inference: stages, bounded queues, executor mapping, and why DRAM and thermal limits often beat raw NPU FLOPs.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true,"content":"$14"},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker blueprint: architecture and the commands that matter","date":"2026-03-10T00:00:00.000Z","excerpt":"VM vs container, core Docker commands, networking, Compose, and a short architect checklist.","tags":["Docker","DevOps","Architecture"],"featured":false,"content":"$15"},{"slug":"ops-blueprint-universal-deployment-playbook","title":"Ops blueprint: a deployment playbook you can reuse","date":"2025-12-16T00:00:00.000Z","excerpt":"Repeatable builds, runtime parity, secrets, Compose templates, and an incident checklist that works across stacks.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false,"content":"$16"}],"basePath":"/systems","sectionTitle":"Systems","sidebarTitle":"All Articles","emptyLabel":"articles"}]}]
+![Docker vs virtual machine architecture](/images/systems/docker-vm-architecture.svg)
+5:["$","$7",null,{"fallback":null,"children":["$","$Le",null,{"posts":[{"slug":"tauri-rust-desktop-apps","title":"One desktop app on Mac and Windows: Tauri, Rust, and what I wouldn't do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I'd do differently, and the CI setup that ships to Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false,"content":"$f"},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka isn't just a queue. It's a durable event log that lets many systems react, recover, and replay. A small TypeScript example, and what LinkedIn and Uber learned running it.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false,"content":"$10"},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false,"content":"$11"},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Running Next.js on a 2GB VPS: what broke in our CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Two Next.js apps on one small Vultr server: GitHub Actions, nginx, a GHCR 403 we couldn't fix, a stray IPv6 record, and a CSS bug from sharing one domain.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false,"content":"$12"},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy buffers: the contracts that make edge AI ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true,"content":"$13"},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, scheduling, and the real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"How I structure video AI on embedded chips: pipeline stages, bounded queues, which hardware runs what, and why memory bandwidth and heat usually limit you before the NPU does.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true,"content":"$14"},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker basics: how it works and the commands I actually use","date":"2026-03-10T00:00:00.000Z","excerpt":"Containers vs virtual machines, the everyday Docker commands, networking, Compose, and a short checklist.","tags":["Docker","DevOps","Architecture"],"featured":false,"content":"$15"},{"slug":"ops-blueprint-universal-deployment-playbook","title":"A deployment playbook you can reuse across projects","date":"2025-12-16T00:00:00.000Z","excerpt":"How I ship web apps and APIs with Docker: repeatable builds, matching prod, handling secrets, rolling back, and what to do when something looks wrong.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false,"content":"$16"}],"basePath":"/systems","sectionTitle":"Systems","sidebarTitle":"All Articles","emptyLabel":"articles"}]}]
 a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
 c:[["$","title","0",{"children":"Systems | Hg's Portfolio"}],["$","meta","1",{"name":"description","content":"Systems notes and playbooks: edge AI, desktop engines, Kafka, gRPC, Docker — written to run, not to present."}],["$","link","2",{"rel":"canonical","href":"https://hgq287.github.io/systems"}],["$","meta","3",{"name":"google-site-verification","content":"OHqTl_CUC6UNI90uBoGk9FSiU9orGMSq7dWROOccWms"}],["$","meta","4",{"property":"og:title","content":"Systems | Hg's Portfolio"}],["$","meta","5",{"property":"og:description","content":"Edge AI, desktop (Tauri/Rust), Kafka, gRPC, and Docker notes."}],["$","meta","6",{"property":"og:url","content":"https://hgq287.github.io/systems"}],["$","meta","7",{"property":"og:image","content":"https://hgq287.github.io/og-default.png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Hung Q. Truong – Hg's Portfolio"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Systems | Hg's Portfolio"}],["$","meta","13",{"name":"twitter:description","content":"Edge AI, desktop (Tauri/Rust), Kafka, gRPC, and Docker notes."}],["$","meta","14",{"name":"twitter:image","content":"https://hgq287.github.io/og-default.png"}]]
 8:null

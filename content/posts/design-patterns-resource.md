@@ -1,41 +1,43 @@
 ---
 slug: "design-patterns-resource"
-title: "Design patterns resource I keep sending people"
-date: "2025-12-12"
-excerpt: "Refactoring.Guru in short: what design patterns are, how the site groups them, and when they are actually worth using."
+title: "The design patterns resource I keep sending people"
+date: "2025-03-12"
+excerpt: "A short guide to Refactoring.Guru: what design patterns are, how the site groups them, and when they're actually worth using."
 tags:
   - design-patterns
   - Docs
 ---
 
-For design patterns, I usually point people to [Refactoring.Guru: Design Patterns](https://refactoring.guru/design-patterns). Here is a quick guide to what you get there and when it helps.
+When someone asks me about design patterns, I usually send them to [Refactoring.Guru](https://refactoring.guru/design-patterns). Here's a quick guide to what you'll find there and when it helps.
 
 ## What are design patterns?
 
-Design patterns are **reusable solutions to common problems** in software design. They are not ready-made code you copy-paste; they are **templates or blueprints** you adapt to your context. Using them helps you write code that is easier to maintain, extend, and discuss with others.
+Design patterns are proven solutions to problems that come up again and again in software design. They aren't code you copy and paste. They're more like blueprints that you adapt to your own situation. Used well, they make code easier to maintain, extend, and talk about with other people.
 
-Patterns come from real-world use. The “Gang of Four” (GoF) book documented 23 classic patterns; many resources, including Refactoring.Guru, build on that and explain them in a clear, example-driven way.
+Patterns come from real projects. The 1994 book *Design Patterns* by the "Gang of Four" described 23 classic patterns, and most resources since then, including Refactoring.Guru, build on it.
 
-## What you’ll find on Refactoring.Guru
+## What's on Refactoring.Guru
 
-The site covers **22 classic design patterns**, grouped by intent:
+The site covers 22 of those 23 patterns, in three groups:
 
-1. **Creational patterns**: how objects are created and who creates them. Examples: Factory Method, Abstract Factory, Singleton, Builder, Prototype.
-2. **Structural patterns**: how classes and objects are combined into larger structures. Examples: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy.
-3. **Behavioral patterns**: how objects interact and how responsibilities are assigned. Examples: Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor.
+1. **Creational patterns** are about how objects get created: Factory Method, Abstract Factory, Builder, Prototype, and Singleton.
+2. **Structural patterns** are about how classes and objects fit together into larger structures: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, and Proxy.
+3. **Behavioral patterns** are about how objects work together and share responsibilities: Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, and Visitor.
 
-For each pattern you typically get: intent, structure (e.g. UML), example code, pros and cons, and when to use it. The explanations are in plain language and avoid unnecessary jargon.
+The one it leaves out is Interpreter, which most people rarely need.
+
+Each pattern page explains the problem it solves, shows its structure in a diagram, gives example code, and lists its pros and cons and when to use it. The writing is plain and easy to follow.
 
 ## When are patterns useful?
 
-- **Recurring problems:** When you keep solving the same kind of design problem (e.g. “I need to add new behavior without changing existing code”), a pattern might fit.
-- **Communication:** Patterns give you a **shared vocabulary** (e.g. “we’ll use a Strategy here”) so the team can reason about design quickly.
-- **Guidance:** They suggest a structure and trade-offs instead of inventing everything from scratch.
+- **When a problem keeps coming back.** If you keep solving the same kind of design problem, like adding new behavior without changing existing code, a pattern may fit.
+- **When you're talking with your team.** Patterns give everyone shared names. Saying "let's use a Strategy here" explains a whole design in a few words.
+- **When you want a starting point.** A pattern gives you a structure and its trade-offs, so you don't have to work everything out from scratch.
 
-Patterns are not mandatory. Use them when they clearly improve clarity or flexibility; avoid forcing them where a simple solution is enough.
+You don't have to use patterns. Use one when it clearly makes the code clearer or more flexible, and don't force one where a simple solution works.
 
-## Why Refactoring.Guru
+## Why I recommend Refactoring.Guru
 
-Refactoring.Guru uses a **consistent format** with diagrams, multi-language snippets, intent, and trade-offs for each pattern. It is good for learning the idea first, then applying it in your own stack (TypeScript, Swift, Kotlin, and more). The Refactoring and SOLID sections also pair well with patterns.
+Every pattern follows the same format, with diagrams, the problem it solves, its trade-offs, and code examples in many languages, including TypeScript, Swift, Kotlin, and others. That makes it easy to understand the idea first and then apply it in your own stack.
 
-**Link:** [Refactoring.Guru - Design Patterns](https://refactoring.guru/design-patterns)
+The site also has a free section on [refactoring](https://refactoring.guru/refactoring) that goes well with the patterns. If you want to go further, its paid ebook also covers the SOLID principles.
