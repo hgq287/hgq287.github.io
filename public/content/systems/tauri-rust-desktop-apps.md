@@ -1,8 +1,8 @@
 ---
 slug: "tauri-rust-desktop-apps"
-title: "Shipping one desktop app on Mac and Windows: Tauri, Rust, and what I would not do twice"
+title: "One desktop app on Mac and Windows: Tauri, Rust, and what I wouldn't do twice"
 date: "2026-08-21"
-excerpt: "One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I would not do twice, and the CI path that ships Mac and Windows."
+excerpt: "One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I'd do differently, and the CI setup that ships to Mac and Windows."
 tags:
   - Tauri
   - Rust
@@ -12,93 +12,91 @@ tags:
   - GitHub Actions
 ---
 
-A lot of desktop advice still assumes you pick a native UI kit per OS, then hope the two products stay in sync. We did not want that. We wanted one design, one engine, two installers.
+A lot of desktop advice still assumes you'll build a native UI for each OS and hope the two versions stay in sync. We didn't want that. We wanted one design, one engine, and two installers.
 
-This is the stack we would pick again for a local utility (scan, classify, talk to OS APIs, optional on-device model): **Tauri 2** for the window, **React** for the chrome, **Rust** for everything that can ruin a user's files.
+This is the stack I'd pick again for a local utility, the kind of app that scans files, sorts them by rules, calls OS APIs, and maybe runs a small on-device model: Tauri 2 for the window, React for the interface, and Rust for everything that could damage a user's files.
 
-Tauri 2 can also target **iOS and Android**. That is a real option, not vapor. It is also the junior sibling of desktop.
+Tauri 2 can also build for iOS and Android. That's a real option, but mobile is clearly less mature than desktop.
 
-Notes below are from building and shipping that kind of app, not from a framework landing page.
+These notes come from building and shipping that kind of app, not from a framework's marketing page. The goal was simple: keep the Mac app, the Windows app, a command-line tool, and a weekly scheduled job on one set of rules, and ship signed installers for both platforms without ending up with two products.
 
-**Goal:** keep Mac, Windows, the CLI, and a weekly job on **one rulebook**, then sign both desktop installers without inventing a second product.
-
-## Table of contents
+## Contents
 
 1. [What Tauri plus Rust actually is](#1-what-tauri-plus-rust-actually-is)
 2. [The trade-off we accepted](#2-the-trade-off-we-accepted)
-3. [Why Tauri, not SwiftUI or WinForms](#3-why-tauri-not-swiftui-or-winforms)
-4. [Why Rust, not Swift-only, KMP, C#, or C++](#4-why-rust-not-swift-only-kmp-c-or-c)
-5. [Can Tauri plus Rust do Slack or ClickUp?](#5-can-tauri-plus-rust-do-slack-or-clickup)
-6. [Mobile: yes you can, you probably should not ship the same app](#6-mobile-yes-you-can-you-probably-should-not-ship-the-same-app)
-7. [On-device AI, Mac vs Windows: a stack that does not fork](#7-on-device-ai-mac-vs-windows-a-stack-that-does-not-fork)
-8. [Performance: what to measure, not what to brag about](#8-performance-what-to-measure-not-what-to-brag-about)
-9. [Database strategy](#9-database-strategy)
-10. [System design (patterns that survive a second OS)](#10-system-design-patterns-that-survive-a-second-os)
-11. [CI/CD, signing, and a workflow that is not a demo](#11-cicd-signing-and-a-workflow-that-is-not-a-demo)
+3. [Why Tauri, not SwiftUI or a Windows UI kit](#3-why-tauri-not-swiftui-or-a-windows-ui-kit)
+4. [Why Rust, not Swift, Kotlin Multiplatform, C#, or C++](#4-why-rust-not-swift-kotlin-multiplatform-c-or-c)
+5. [Could you build Slack or ClickUp with it?](#5-could-you-build-slack-or-clickup-with-it)
+6. [Mobile: you can, but probably not the same app](#6-mobile-you-can-but-probably-not-the-same-app)
+7. [On-device AI that works the same on Mac and Windows](#7-on-device-ai-that-works-the-same-on-mac-and-windows)
+8. [Performance: what to measure](#8-performance-what-to-measure)
+9. [Local data](#9-local-data)
+10. [Design patterns that survive a second OS](#10-design-patterns-that-survive-a-second-os)
+11. [CI/CD and code signing](#11-cicd-and-code-signing)
 12. [Checklist](#12-checklist)
 
 ## 1. What Tauri plus Rust actually is
 
-Tauri is a **thin native shell**. On macOS you get a WKWebView. On Windows you get WebView2. On iOS, WKWebView again. On Android, the system WebView. Your UI is HTML/CSS/JS (we use React). The interesting work lives in a **Rust process** that the webview talks to over a small IPC layer.
+Tauri is a thin native shell around the web view the OS already has: WKWebView on macOS and iOS, WebView2 on Windows, and the system WebView on Android. Your interface is HTML, CSS, and JavaScript (we use React). The real work happens in Rust, and the web view talks to it through a small messaging layer.
 
-That is the opposite of Electron, where Chromium *is* the app. It is also the opposite of SwiftUI, where the UI *is* the Mac.
+That's the opposite of Electron, which bundles its own copy of Chromium with every app. It's also the opposite of SwiftUI, where the interface is tied to Apple's platforms.
 
 ![Tauri plus Rust: one window, one engine](/images/systems/tauri-shell-architecture.svg)
 
-A useful mental model:
+Here's who owns what:
 
-| Piece | Who owns it |
-|-------|-------------|
-| Window, title bar, menus (desktop) | Tauri (OS chrome) |
+| Piece | Owned by |
+|-------|----------|
+| Window, title bar, menus | Tauri (native OS) |
 | Screens, lists, settings | React |
-| Scan, rules, delete, license, schedule | Rust |
-| Trash / Recycle Bin, Finder, Explorer | Tiny Rust (or a few lines of FFI) per OS |
+| Scanning, rules, deleting, licensing, scheduling | Rust |
+| Trash / Recycle Bin, Finder, Explorer | A small amount of OS-specific Rust or native code |
 
-If you put risk logic in React, you will rewrite it in the CLI and again in the weekly job. We did not.
+If you put the risky logic in React, you'll end up rewriting it for the CLI and again for the scheduled job. We didn't.
 
 ## 2. The trade-off we accepted
 
-We traded **native widgets and a faster first Mac (or Windows) UI** for **one engine and one design**.
+We gave up native widgets and a faster first version on one platform. In return we got one engine and one design.
 
 What we gave up:
 
-- SwiftUI / AppKit density. Webview CSS will never look like System Settings.
-- Best-in-class mobile. Tauri on iOS/Android is reuse, not a phone-first product.
-- Hiring. Rust plus a bit of FFI is harder to staff than C# on Windows or Swift on Mac.
-- Day-one speed. A SwiftUI prototype of the list is shorter. The third delete path is more expensive.
+- **The native look.** A web view styled with CSS will never feel quite like macOS System Settings.
+- **A great mobile app.** Tauri on iOS and Android is a way to reuse code, not a way to build a phone-first product.
+- **Easy hiring.** Rust with some native interop is harder to hire for than C# on Windows or Swift on Mac.
+- **Speed on day one.** A SwiftUI prototype is quicker to write. It's the third copy of the delete logic that gets expensive.
 
-What we bought:
+What we got:
 
 - Mac and Windows are the same product, not two roadmaps.
-- GUI, CLI, and a weekly job cannot invent their own Trash rules.
-- A small installer and no bundled Chromium.
-- On-device copy that fails to static rules, not a second AI stack per OS.
+- The app, the CLI, and the scheduled job can't each make up their own rules for what goes to the Trash.
+- A small installer, with no bundled Chromium.
+- On-device AI text that falls back to fixed wording when the model isn't available, instead of a separate AI stack per OS.
 
-If the product is a website in a window, this trade is the wrong one. Stay on Electron. If the product is OS APIs plus a rulebook, this is the trade I would make again.
+If your product is basically a website in a window, this is the wrong trade, and Electron is the better choice. If your product is OS APIs plus a set of rules, this is the trade I'd make again.
 
-The rest of this post is that trade in detail, not a feature list.
+The rest of this post goes through that trade in detail.
 
-## 3. Why Tauri, not SwiftUI or WinForms
+## 3. Why Tauri, not SwiftUI or a Windows UI kit
 
-**SwiftUI** is the right call if the product is Mac-only and you want System Settings density, Widgets, and reviewers who live in Xcode. The cost is a **second product** the day you need Windows. You do not "just add WinUI later." You hire a Windows team or you stall.
+**SwiftUI** is the right choice if the product is Mac-only and you want the most native feel, widgets, and the full Apple toolchain. The cost shows up the day you need Windows: it's a second product. You don't "just add a Windows version later." You hire a Windows team, or the Windows version stalls.
 
-**WinForms / WPF / WinUI** is the same story in reverse. Fine for an internal Windows tool. Painful if the Mac build is supposed to be the same app, not a cousin.
+**WinForms, WPF, or WinUI** is the same story in reverse. They're fine for an internal Windows tool, and painful if the Mac build is supposed to be the same app.
 
-**Electron** would have given us one UI, but we would ship Chromium, eat RAM, and fight autoupdate size. For a disk utility that people leave in the menu bar, that is the wrong default.
+**Electron** would have given us one UI, but we'd be shipping Chromium, using more memory, and dealing with large update downloads. For a disk utility that people leave running in the menu bar, that's the wrong default.
 
-Tauri is the boring middle: one React UI, native webviews the OS already updates, Rust for the kernel.
+Tauri is the sensible middle ground: one React UI, a web view the OS keeps updated, and Rust for the core.
 
 ### SwiftUI vs Tauri, in code
 
-Same job: list leftovers, user confirms, then move to Trash. SwiftUI wants the list and the side effect in the same world.
+The same job in both: show a list of leftover files, let the user confirm, then move them to the Trash. In SwiftUI, the list and the action that deletes things naturally end up in the same place:
 
 ```swift
 struct ReviewView: View {
     @State var items: [Leftover] = []
 
     var body: some View {
-        List(items) { item in
-            Toggle(item.title, isOn: $items[item.id].selected)
+        List($items) { $item in
+            Toggle(item.title, isOn: $item.selected)
         }
         Button("Move to Trash") {
             Task { try await TrashService.move(items.filter(\.selected)) }
@@ -107,14 +105,14 @@ struct ReviewView: View {
 }
 ```
 
-That compiles. Six months later, `TrashService` has grown a CLI, a launchd job, and a "just this once" skip. You now have **three delete paths**.
+That works fine. Six months later, `TrashService` is also being called from a CLI, a scheduled `launchd` job, and a "just this once" special case. Now you have three ways to delete files.
 
-Tauri keeps the list dumb. Rust owns confirm:
+With Tauri, the list stays simple, and Rust owns the decision:
 
 ```rust
 #[tauri::command]
-fn purge_execute(state: State<App>, ids: Vec<String>) -> Result<Receipt, String> {
-    let plan = state.engine.plan_purge(&ids)?;
+fn purge_execute(state: tauri::State<'_, App>, ids: Vec<String>) -> Result<Receipt, String> {
+    let plan = state.engine.plan_purge(&ids).map_err(|e| e.to_string())?;
     state.engine.execute_purge(&plan).map_err(|e| e.to_string())
 }
 ```
@@ -126,195 +124,195 @@ async function confirmTrash(ids: string[]) {
 }
 ```
 
-The React side cannot invent a new delete. The CLI calls the same `execute_purge`. That is the whole point of the split.
+React can't invent a new way to delete things. The CLI calls the same `execute_purge`. That's the whole point of the split.
 
-SwiftUI snippet is shorter on day one. Tauri plus Rust is longer on day one and cheaper when Windows, CLI, and a weekly job show up. That is the same trade as section 2, in code.
+The SwiftUI version is shorter on day one. The Tauri and Rust version is longer on day one, and cheaper once Windows, the CLI, and the scheduled job show up. It's the same trade as section 2, in code.
 
-## 4. Why Rust, not Swift-only, KMP, C#, or C++
+## 4. Why Rust, not Swift, Kotlin Multiplatform, C#, or C++
 
-The UI kit is not the hard part. The hard part is **one set of rules** that must match on Mac, Windows, and a headless CLI.
+The UI toolkit isn't the hard part. The hard part is one set of rules that behaves the same on Mac, on Windows, and in a CLI with no UI at all.
 
 | Option | What you get | What you pay |
 |--------|--------------|--------------|
-| **Rust** | One engine crate. Memory safety. Easy to ship a CLI from the same code. `unsafe` stays at OS edges. | Steeper hiring. Slower UI iteration unless the webview owns chrome. |
-| **Swift + Foundation** | Best Mac APIs. SwiftUI for free. | Windows is a rewrite or a JNI-shaped mess. CLI on Windows is not this codebase. |
-| **Kotlin Multiplatform** | Shared domain on JVM/Native. Decent mobile story. | Desktop is still the weak sibling. ONNX/ORT and Trash APIs are not KMP's home. Two UI toolkits anyway. |
-| **C# (.NET MAUI / Avalonia)** | Fast to staff. Fine Windows story. | Mac is second-class or a different UI. Native Mac Trash and signing are the usual tax. |
-| **C++** | Fast, everywhere. | You *will* leak, and you will debug it on two OS. Not worth it unless you already have that team. |
+| **Rust** | One engine crate, memory safety, and a CLI from the same code. Unsafe code stays at the OS edges. | Harder hiring, and slower UI work unless the web view handles the interface. |
+| **Swift** | The best Mac APIs, and SwiftUI. | Swift does run on Windows, but the tooling and libraries there are much thinner. In practice, Windows becomes a second codebase. |
+| **Kotlin Multiplatform** | Shared logic, and a good mobile story. | Desktop is its weakest target, ONNX Runtime and OS trash APIs aren't well covered, and you still need separate UIs. |
+| **C# (.NET MAUI, Avalonia)** | Easy to hire for, and strong on Windows. | Mac support is weaker, and native Mac features like the Trash and signing take extra work. |
+| **C++** | Fast, and runs everywhere. | Memory bugs are easy to introduce and hard to track down on two OSes. Only worth it if you already have a strong C++ team. |
 
-### Pros of Rust for this class of app
+### Why Rust works well for this kind of app
 
-- One `Engine` for GUI, CLI, and Task Scheduler / launchd.
-- Ports and adapters stay honest: core has no `~/Library` literals.
-- FFI to CoreML/DirectML via a crate is ugly but **one** ugly, not two languages.
-- No GC pauses in a long file walk.
+- One `Engine` serves the GUI, the CLI, and the scheduled job (Task Scheduler on Windows, `launchd` on Mac).
+- The core stays clean: no hard-coded paths like `~/Library` inside the business logic.
+- Calling CoreML or DirectML through a crate isn't pretty, but it's one piece of glue code in one language, not two.
+- There are no garbage-collection pauses during a long file scan.
 
-### Cons
+### The downsides
 
-- Webview CSS is not AppKit. You will fight density and fonts.
-- Async Rust plus a UI thread takes discipline (one engine mutex, don't block the webview).
-- Debug symbols and link times are worse than Swift in Xcode.
-- You still write a little Objective-C or `windows` crate code. Rust does not erase the OS.
+- A web view styled with CSS isn't native. You'll fight spacing and fonts.
+- Async Rust alongside a UI needs discipline: one lock around the engine, and never block the web view.
+- Build times and debugging are slower than Swift in Xcode.
+- You'll still write some Objective-C or Windows API code. Rust doesn't make the OS go away.
 
-KMP is what I would use if the *same* domain had to run in iOS and Android *as first-class clients* next year. For two desktop OSes and a CLI, Rust is the shorter path. If mobile later needs a native look, you can still keep the Rust kernel and put SwiftUI or Compose on top (UniFFI). That is a different product surface, not a Tauri checkbox.
+I'd choose Kotlin Multiplatform if the same logic had to run in strong native iOS and Android apps next year. For two desktop platforms and a CLI, Rust is the shorter path. And if mobile later needs a fully native feel, you can keep the Rust core and put SwiftUI or Jetpack Compose on top of it with UniFFI. That's a separate product decision, not a Tauri setting.
 
-## 5. Can Tauri plus Rust do Slack or ClickUp?
+## 5. Could you build Slack or ClickUp with it?
 
-**A desktop client that looks like Slack?** Yes, with caveats.
+A desktop client that looks like Slack? Yes, with some caveats.
 
-**Slack or ClickUp as a company?** That is not a UI framework question. That is sync, search, presence, billing, and a fleet of services.
+Slack or ClickUp as a whole company? That isn't a UI framework question. It's sync, search, presence, billing, and a lot of backend services.
 
-What Tauri is good at:
+Where Tauri does well:
 
-- Multi-window (Tauri 2).
-- Deep OS integration: notifications, tray, file dialogs, protocol handlers.
-- A big React tree for settings, lists, and editors.
+- Multiple windows (since Tauri 2).
+- Deep OS integration: notifications, the system tray, file dialogs, and custom URL links.
+- A large React interface for settings, lists, and editors.
 
-Where you will hurt:
+Where it gets hard:
 
-- **Huge virtualized lists** in the webview (100k DOM nodes). You virtualize, like you would on the web. Native `NSTableView` still wins for pathological lists.
-- **Realtime** is your protocol (WebSocket, etc.), not Tauri. Rust can own the socket; React renders.
-- **Collaboration CRDTs** belong in a library, not in IPC glue.
-- **App Store / sandbox** is a policy problem. Tauri can ship outside the store, like most pro tools.
+- **Very long lists.** A list with 100,000 items in the web view needs virtualization, just like on the web. A native table view still handles extreme cases better.
+- **Realtime features** depend on your protocol, such as WebSockets, not on Tauri. Rust can own the connection while React renders the results.
+- **Collaborative editing** belongs in a dedicated library, not in the messaging code between the web view and Rust.
+- **App Store sandboxing** is a policy question. Tauri apps can be distributed outside the store, as most pro tools are.
 
-ClickUp and Slack stayed on Electron because they already had a web app and a web org. If your product *is* a website with a desktop wrapper, Electron is still the honest default. If the product is **local state plus OS APIs**, Tauri is the better shell.
+Slack and ClickUp both already had web apps and web teams, so Electron was the natural fit for them. If your product is a website with a desktop wrapper, Electron is still the honest default. If your product is local data plus OS APIs, Tauri is the better shell.
 
-I would not start Slack from zero in Tauri. I would start a **local-first** or **OS-heavy** desktop app in Tauri without blinking.
+I wouldn't start building Slack from scratch in Tauri. I would start a local-first or OS-heavy desktop app in Tauri without hesitating.
 
-## 6. Mobile: yes you can, you probably should not ship the same app
+## 6. Mobile: you can, but probably not the same app
 
-Tauri 2 builds **iOS and Android**. Same React UI, same Rust crate, different webview. Plugins exist (share, some filesystem, camera). That is enough to put a **companion** on a phone: license status, a summary, a settings screen.
+Tauri 2 builds for iOS and Android with the same React UI and the same Rust code, running in a different web view. There are plugins for things like sharing, some file access, and the camera. That's enough for a companion app: license status, a summary, and a settings screen.
 
-It is not enough to pretend the phone is a tiny Mac.
+It's not enough to treat a phone like a small Mac.
 
 | | Desktop Tauri | Mobile Tauri |
 |---|---------------|--------------|
-| Maturity | Fine for a production utility | Newer. Plugin gaps. Store review will surprise you. |
-| Background / schedule | launchd / Task Scheduler | iOS will fight a weekly job. You need native work or you drop the feature. |
-| Files | App Support plus known tool paths | Sandbox, scoped storage. You do not walk another app's folder the way you do on a Mac. |
-| Look | Acceptable if you design for webview | Feels like a website unless you spend real UI time. |
-| Store | Notarize / Authenticode | Privacy forms, encryption export, background limits, IAP rules. |
+| Maturity | Ready for a production utility | Newer, with gaps in plugins. App store review can surprise you. |
+| Background jobs | `launchd` and Task Scheduler | iOS heavily restricts a weekly job. You need native code or you drop the feature. |
+| Files | App support folders and known tool paths | Sandboxed. You can't browse another app's files the way you can on a Mac. |
+| Look and feel | Fine if you design for a web view | Feels like a website unless you put real time into the UI |
+| Distribution | Notarization and Authenticode signing | Privacy forms, encryption declarations, background limits, and in-app purchase rules |
 
-**Same product as an OS-heavy desktop utility:** keep mobile a **smaller surface**, or skip it until desktop is signed and boring. Do not tell the team "one binary, three stores."
+So it depends on what you're building:
 
-**CRUD / chat / dashboard that is already a web app:** mobile Tauri is in the same bucket as Capacitor. Viable. Not automatically better than React Native if mobile *is* the product.
+- **An OS-heavy desktop utility:** keep the mobile app small, or skip it until desktop is signed and stable. Don't tell the team "one binary, three stores."
+- **A CRUD app, chat, or dashboard that's already a web app:** Tauri on mobile is in the same category as Capacitor. It's workable, but not automatically better than React Native if mobile is the main product.
+- **A mobile app that has to feel native:** share the Rust core through UniFFI and build the UI in SwiftUI and Jetpack Compose. You keep the core and drop the idea of one web view everywhere.
 
-**If mobile must feel native:** share **Rust via UniFFI**, UI in SwiftUI and Compose. You keep the kernel. You drop the fantasy of one webview everywhere.
+## 7. On-device AI that works the same on Mac and Windows
 
-That is the mobile half of the same trade: reuse the sidecar, do not clone the desktop contract.
+The goal here is modest: optionally write nicer explanation text, on the user's own machine. Deciding what a file is and whether to delete it stays rule-based. If the model is missing or the GPU session won't start, the app shows the standard wording from the rule catalog and carries on. Scans never call the cloud.
 
-## 7. On-device AI, Mac vs Windows: a stack that does not fork
-
-Goal: optional better **sentences** on this machine. Classification and delete stay deterministic. If the model is missing or the GPU session will not start, show the rulebook copy and move on. No cloud round trip on scan.
-
-**One model file, two execution providers.**
+We use one model file with two execution providers:
 
 | OS | Runtime | If it fails |
 |----|---------|-------------|
-| macOS | ONNX Runtime, **CoreML** only | Catalog copy. Do not silently switch to CPU. |
-| Windows | ONNX Runtime, **DirectML** only | Same. |
+| macOS | ONNX Runtime with CoreML | Show the catalog text. Don't silently fall back to the CPU. |
+| Windows | ONNX Runtime with DirectML | Same. |
 
-Do not ship Apple Foundation Models on Mac and a different story on Windows. You will debug two prompts, two failures, and a support matrix that looks like two products.
+Don't use Apple's Foundation Models on Mac and something different on Windows. You'll end up debugging two prompts and two sets of failures, with a support matrix that looks like two products.
 
-**Do not put ONNX Runtime `.dylib` / `.dll` in a download pack.** Link `ort` into the signed app. The download is **weights plus a manifest** (checksum, byte size, template list). Put it on object storage (R2 or S3). User taps Install, you show size, then stream, verify hash, unzip into Application Support. Scan never hits the network.
+Link ONNX Runtime into the signed app (through the `ort` crate) instead of putting its `.dylib` or `.dll` in a separate download. The download should only be the model weights plus a manifest with a checksum, the file size, and the list of templates. Host it on object storage such as Cloudflare R2 or S3. When the user taps Install, show the size, download it, verify the checksum, and unpack it into the app's support folder. Scans never touch the network.
 
-Keep the model small. A few MB of a **ranker over fixed templates** is enough to fill `{size}` and `{when}`. A 100MB+ instruction model is a second product: tokenizer, KV cache, hallucination, and CoreML vs DirectML drift. Save that for a later pack with a new `arch` field, still display-only.
+Keep the model small. A few megabytes of a model that picks between fixed templates is enough to fill in placeholders like `{size}` and `{when}`. A 100 MB+ instruction-following model is a different product, with a tokenizer, memory cost, hallucinations, and differences between CoreML and DirectML. Save that for a later version, and keep it display-only.
 
-Shape that stays honest:
+The shape that stays honest:
 
 ```plaintext
 features [1, F]  ->  logits [1, N]
-Rust argmax, then fill a template from templates.json
-If N != templates.len() or checksum fails -> catalog
+Rust picks the highest score, then fills that template from templates.json
+If N != number of templates, or the checksum fails -> use catalog text
 ```
 
-Never let the model pick Trash. If you add a `junk_score`, it is a label on screen, not an input to the delete planner.
+Never let the model decide what goes to the Trash. If you add a `junk_score`, it's a label on screen, not an input to the delete planner.
 
-On a phone, the same pack is usually the wrong idea: thermals, store size, and you still must not classify from a model. Desktop first.
+On a phone, the same model pack is usually the wrong idea because of heat, app size limits, and the same rule that the model never classifies files. Desktop comes first.
 
-Trade here: **weaker, smaller, same-on-both-OS copy** vs a flashy OS LLM that only exists on one laptop.
+The trade here is simpler, smaller text that's the same on both platforms, instead of a flashy built-in AI that only exists on one OS.
 
-## 8. Performance: what to measure, not what to brag about
+## 8. Performance: what to measure
 
-Public "Tauri vs Electron" posts usually agree on **installer size** and **idle RAM**. Treat them as order-of-magnitude, not lab numbers.
+Public "Tauri vs Electron" comparisons mostly agree on installer size and idle memory use. Treat these as rough ranges, not lab results:
 
-| | Typical Electron utility | Tauri + system webview |
+| | Typical Electron utility | Tauri with the system web view |
 |---|--------------------------|------------------------|
-| Installer | 80 to 200MB+ | tens of MB if you skip Chromium and skip a fat model |
-| Idle RAM | often 150MB+ | often well under 100MB for a simple shell |
-| File walk | depends on JS vs native | Rust walk is in the same league as C++/Swift |
+| Installer size | 80 to 200 MB+ | Tens of MB, without Chromium or a large model |
+| Idle memory | Often 150 MB+ | Often well under 100 MB for a simple app |
+| Scanning files | Depends on JavaScript vs native code | Rust is in the same range as C++ or Swift |
 
 What actually mattered for us:
 
-- **Do not walk the whole home directory.** Walk known tool paths. The UI is not a Finder clone.
-- One worker / one engine lock. Progress events to the webview. Cancel is a flag, not a second walker.
-- Unload the ONNX session after idle (minutes, not seconds) so a weekly job does not keep a GPU context forever.
-- Profile the webview for list jank before you rewrite Rust.
+- **Don't scan the whole home folder.** Scan the known paths where tools leave files. The app isn't a Finder replacement.
+- **One worker and one engine lock.** Send progress events to the web view. Cancelling sets a flag; it doesn't start a second scanner.
+- **Unload the ONNX session after some idle time** (minutes, not seconds), so the weekly job doesn't hold on to a GPU context forever.
+- **Profile the web view** for list stutter before you start rewriting Rust code.
 
-If your bottleneck is "SwiftUI would be 8ms faster on this table," you picked the wrong war. If the bottleneck is "Windows and Mac disagree on what is safe to delete," you picked the wrong architecture.
+If your bottleneck is "SwiftUI would render this table 8 ms faster," you're fighting the wrong battle. If your bottleneck is "Windows and Mac disagree about what's safe to delete," you have the wrong architecture.
 
-## 9. Database strategy
+## 9. Local data
 
-Desktop local state is still **SQLite**. One file, WAL, busy timeout so the GUI, CLI, and scheduled job can coexist.
+For local data on desktop, use SQLite: one file, with WAL mode and a busy timeout so the app, the CLI, and the scheduled job can all use it at the same time.
 
-Put it in the OS app-support directory, not next to the `.app` (that gets wiped on update).
+Put it in the OS's app data folder, not inside the app bundle, which gets replaced on every update:
 
 ```plaintext
 macOS:    ~/Library/Application Support/<App>/state.sqlite
-Windows:  %APPDATA%\<App>\state.sqlite
+Windows:  %LOCALAPPDATA%\<App>\state.sqlite
 ```
+
+(`%LOCALAPPDATA%` is usually the better fit than `%APPDATA%` for machine-specific state, since `%APPDATA%` can roam between computers on managed networks.)
 
 What belongs in SQLite:
 
-- prefs (theme, toggles)
-- last scan snapshot (cache, not source of truth)
-- receipts for undo (item ids, trash tokens, not display titles as keys)
-- a license blob if you verify offline
+- Preferences such as theme and toggles.
+- The last scan result, as a cache, not as the source of truth.
+- Receipts for undo, keyed by item IDs and trash references, not display names.
+- A license file, if you verify licenses offline.
 
-What does not:
+What doesn't:
 
-- the rule catalog (ship YAML or similar **in the binary**, versioned with the release; do not download rules at scan time)
-- the ONNX weights (files on disk, checksum in `pack.json`)
+- **The rule catalog.** Ship it inside the app as YAML or similar, versioned with each release. Don't download rules during a scan.
+- **The model weights.** Keep them as files on disk, with the checksum in `pack.json`.
 
-Skip Core Data, skip Realm, skip a local Postgres. You do not have a sync server in v1. If you add sync later, SQLite is still the local cache, not the opposite.
+Skip Core Data, Realm, and a local Postgres. Version 1 has no sync server. If you add sync later, SQLite stays as the local cache.
 
-WAL plus a short busy timeout beats "we will use a mutex around the whole engine and hope." You still want that mutex for domain invariants; SQLite is for durability.
+WAL mode with a short busy timeout is better than putting one big lock around the whole engine and hoping. You still want the engine lock to keep the business rules consistent; SQLite's job is just to store data safely.
 
-Mobile can use the same schema in the app sandbox. Do not pretend iCloud or Play backup is your sync story unless you designed it.
+Mobile can use the same schema inside the app sandbox. Just don't treat iCloud or Google backup as your sync system unless you designed it that way.
 
-## 10. System design (patterns that survive a second OS)
+## 10. Design patterns that survive a second OS
 
 ![One engine, many entry points](/images/systems/tauri-hexagon-engine.svg)
 
-### Hexagon
+### Ports and adapters
 
-Core crate: domain, use cases, port traits. No `objc`, no `windows` crate, no `ort`. Platform crate: OS adapters, SQLite, model. Apps (desktop, CLI, later a mobile shell) only construct adapters and call `Engine`.
+The core crate holds the domain logic and the interfaces it needs, with no `objc`, no `windows` crate, and no `ort`. A platform crate holds the OS adapters, SQLite, and the model code. Each app (desktop, CLI, and later maybe mobile) just creates the adapters and calls `Engine`.
 
-### One delete path
+### One way to delete
 
-Plan, then execute. Partial failure writes a partial receipt. Restore uses OS Trash/Recycle tokens, not `mv` from a hidden folder you invented.
+Plan first, then execute. If something fails partway, write a receipt for what did happen. Restoring uses the OS Trash or Recycle Bin, not files you moved into a hidden folder of your own.
 
-### Catalog over ML for class
+### Rules, not machine learning, for classification
 
-New tool = a YAML file and process names, not a new crate.
+Supporting a new tool means adding a YAML file with its paths and process names, not a new crate.
 
-### Fail closed
+### Fail safe
 
-Model down, permission denied, process still running: skip or catalog, never "best effort delete."
+If the model is down, permission is denied, or the target app is still running, skip the item or fall back to the catalog. Never "try to delete it anyway."
 
-This is ordinary staff stuff. The mistake is treating Windows as a flavor flag in the scanner, or treating iOS as "the same binary with a smaller window."
+None of this is exotic. The usual mistake is treating Windows as a flag inside the scanner, or treating iOS as "the same app in a smaller window."
 
-## 11. CI/CD, signing, and a workflow that is not a demo
+## 11. CI/CD and code signing
 
-Build **on GitHub Actions**, not on a laptop, if you care about Windows. Use `macos-latest` and `windows-latest`. First ONNX/ORT compile on a runner will download native libs; budget 20 to 40 minutes the first time, not 5.
+If you care about Windows, build on GitHub Actions, not on a laptop. Use the `macos-latest` and `windows-latest` runners. Expect the first build to take a lot longer than later ones, because Rust dependencies and native libraries like ONNX Runtime have to be downloaded and compiled before caching helps.
 
-Unsigned is fine for internal testers. Public Mac needs **Developer ID + notarize**. Public Windows needs **Authenticode** (EV if you want SmartScreen to calm down). Those are calendar items, not Tauri features.
+Unsigned builds are fine for internal testers. A public Mac release needs a Developer ID certificate and Apple notarization. A public Windows release needs Authenticode signing. Note that since 2024, even an EV certificate no longer skips Microsoft SmartScreen's warning straight away, so new apps build up reputation over time either way. Plan for this early, because none of it is a Tauri feature.
 
-Mobile, if you ever add it, is **Xcode + Play** on top of this, not a third job you copy-paste from `tauri build`. Treat it as a later pipeline.
+If you add mobile later, it means Xcode and Google Play pipelines on top of this, not a third job copied from `tauri build`. Treat it as a separate pipeline.
 
 ![Desktop release on GitHub Actions](/images/systems/tauri-desktop-release.svg)
 
-Sketch of a real desktop workflow (names are examples):
+Here's an outline of a real desktop release workflow (the names are examples):
 
 ```yaml
 name: release
@@ -336,9 +334,14 @@ jobs:
       - run: npm run tauri build
         working-directory: apps/desktop
         env:
+          # Signing
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          # Notarization
           APPLE_ID: ${{ secrets.APPLE_ID }}
-          # apple-action / tauri-action: wire notarize here
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
 
   windows:
     runs-on: windows-latest
@@ -352,21 +355,22 @@ jobs:
         working-directory: apps/desktop
       - run: npm run tauri build
         working-directory: apps/desktop
-        # Authenticode: signtool after NSIS, or tauri-action signing
+        # Authenticode: configure signing in tauri.conf.json,
+        # or sign the installer with signtool after the build.
 ```
 
-`tauri.conf.json` is where bundle id, NSIS vs MSI, and macOS minimum version live. Keep **createUpdaterArtifacts** off until you have a signed update server. Unsigned auto-update is how you teach users to ignore Gatekeeper.
+`tauri.conf.json` is where the bundle ID, the Windows installer type (NSIS or MSI), and the minimum macOS version live. Leave `createUpdaterArtifacts` off until you've set up the updater properly. Tauri's updater requires its own signing key, separate from your code-signing certificates, plus somewhere reliable to host the updates.
 
-### Config vs secrets
+### What goes in git vs CI secrets
 
 | In git | In CI secrets |
 |--------|---------------|
-| bundle id, window size, NSIS current-user | Apple cert, Apple ID, notarize password |
-| public verifying key for licenses | signing certs, R2 keys for packing models |
+| Bundle ID, window size, NSIS per-user install | Apple certificate and password, Apple ID, notarization password |
+| Public key for verifying licenses | Windows signing certificate, updater signing key, R2 keys for uploading models |
 
-Do not bake a model URL that requires a secret. Public HTTPS plus sha256 in the app is enough for a first pack.
+Don't build in a model download URL that needs a secret. A public HTTPS URL plus a SHA-256 checksum in the app is enough for the first version.
 
-### Local loop
+### The local dev loop
 
 ```bash
 cd apps/desktop
@@ -374,19 +378,19 @@ npm install
 npm run tauri dev
 ```
 
-Rust rebuilds on change; the webview reloads. That is the loop that makes Tauri cheaper than two Xcode/Visual Studio solutions.
+Rust rebuilds when you change it, and the web view reloads. That fast loop is a big part of why Tauri is cheaper than maintaining separate Xcode and Visual Studio projects.
 
 ## 12. Checklist
 
-Before you take this stack to a design review:
+Before you take this stack to a design review, check that:
 
-1. The product is **OS APIs plus a rulebook**, not a website in a window. If it is a website, stay on Electron.
-2. Risk logic lives in one Rust `Engine`. GUI, CLI, and launchd / Task Scheduler cannot invent a second delete path.
-3. Core crate has **no** `objc`, `windows`, or `ort`. Platform adapters are constructed at the edge.
-4. Delete is **plan, then execute**. Partial failure writes a partial receipt. Restore uses OS Trash / Recycle tokens.
-5. On-device AI is an optional pack on the same ONNX Runtime: CoreML on Mac, DirectML on Windows, checksum, fail to catalog copy. The model never picks Trash.
-6. SQLite lives in app support, WAL on, receipts for undo. Rules ship in the binary.
-7. CI builds both desktop OS. Public Mac is Developer ID + notarize. Public Windows is Authenticode. Updater stays off until the update server is signed.
-8. Mobile is optional reuse of the sidecar, not the Mac file walker in a pocket.
+1. The product is OS APIs plus a set of rules, not a website in a window. If it's a website, use Electron.
+2. All risky logic lives in one Rust `Engine`. The app, the CLI, and the scheduled job can't each have their own way to delete files.
+3. The core crate has no `objc`, `windows`, or `ort` dependencies. Platform adapters are created at the edges.
+4. Deleting means planning first, then executing. Partial failures write a partial receipt. Restoring uses the OS Trash or Recycle Bin.
+5. On-device AI is an optional download on the same ONNX Runtime (CoreML on Mac, DirectML on Windows), with a checksum and a fallback to catalog text. The model never decides what goes to the Trash.
+6. SQLite lives in the app data folder with WAL on and receipts for undo. Rules ship inside the app.
+7. CI builds for both platforms. Public Mac releases are signed with a Developer ID and notarized. Public Windows releases are Authenticode-signed. The updater stays off until it's set up properly.
+8. Mobile, if you do it, reuses the core. It isn't the Mac file scanner squeezed onto a phone.
 
-If your app is a website in a window, stay on Electron (and maybe Capacitor on phones). If your app is OS APIs plus a rulebook, Tauri and Rust is the desktop stack I would take to a design review without apologizing. Mobile waits until that story is true.
+If your app is a website in a window, stay with Electron (and maybe Capacitor on phones). If your app is OS APIs plus a set of rules, Tauri and Rust is the desktop stack I'd defend in any design review. Mobile can wait until that's true.

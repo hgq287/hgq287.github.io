@@ -2,8 +2,12 @@
 title: My Portfolio
 ---
 
-Systems Architect with 15+ years. I design shared core engines and the platforms around them: native Apple (Swift, Objective-C, C++), Rust on desktop, and Kotlin Multiplatform when iOS and Android are first-class clients.
+I'm a systems architect who sets technical direction across teams. Today I work with the web, backend, app (iOS and desktop), and core teams, aligning them on shared architecture, settling conflicting requirements, and guiding everyone toward one approach so the product holds together.
 
-Recent work is Principal-level AI on the edge: quantized models, zero-copy data planes, and on-device inference that fails closed to deterministic rules. Same discipline on the backend - gRPC, Kafka, Cloud Run / GCP - and on delivery: GitHub Actions, signing, Terraform.
+My foundation is native Apple systems. For over 15 years I've built in Swift, Objective-C, and C++, with a focus on architecture and performance: how software is structured, how it uses memory, and how it stays fast as it grows. I start from OS internals, memory, and data structures, and use that to design shared core engines that every team builds on, from Mac and iOS apps to desktop apps in Rust, command-line tools, and background jobs.
 
-I lead through architecture reviews, roadmaps, and mentoring. I start from OS internals, memory, and data structures so Mac, Windows, a CLI, and a weekly job stay one product.
+I bring AI into the platform the same way. That covers RAG pipelines with embeddings and vector search, agent workflows with LangChain, LangGraph, and CrewAI in Python and Rust, and on-device models that fall back to simple, predictable rules when the AI isn't sure. I also shape how the teams use AI coding agents and sub-agents in their daily work.
+
+Across the stack I work with AWS, Google Cloud, gRPC, Kafka, PostgreSQL, MongoDB, and Redis, plus web development and Kotlin Multiplatform for iOS and Android. I set up delivery with GitHub Actions, app signing, and Terraform.
+
+I lead through architecture reviews, technical roadmaps, and mentoring engineers across teams. I work with startups, product teams, and enterprises that need someone to own the technical direction of a multi-platform product.

@@ -1,8 +1,8 @@
 ---
 slug: "ops-blueprint-universal-deployment-playbook"
-title: "Ops blueprint: a deployment playbook you can reuse"
+title: "A deployment playbook you can reuse across projects"
 date: "2025-12-16"
-excerpt: "Repeatable builds, runtime parity, secrets, Compose templates, and an incident checklist that works across stacks."
+excerpt: "How I ship web apps and APIs with Docker: repeatable builds, matching prod, handling secrets, rolling back, and what to do when something looks wrong."
 tags:
   - DevOps
   - Deployment
@@ -11,213 +11,179 @@ tags:
   - IncidentResponse
 ---
 
-This playbook is a practical guide you can reuse for a web app, an API, or a multi-container stack. It stays framework-agnostic: swap service names, paths, and env vars to fit your project.
+Every team I work with ships software a little differently. That's fine for the app code, but deployment is where small differences turn into outages. This is the playbook I use to keep it the same across projects, whether it's a single web app, an API, or a stack of containers. It isn't tied to any framework: swap in your own service names, paths, and environment variables.
 
-## Table of contents
+## Contents
 
-1. [Executive summary](#1-executive-summary)
-2. [Deployment architecture patterns](#2-deployment-architecture-patterns)
-3. [Standard deployment flow](#3-standard-deployment-flow)
-4. [Environment & secrets model](#4-environment--secrets-model)
-5. [Build/runtime compatibility pitfalls](#5-buildruntime-compatibility-pitfalls)
-6. [Database lifecycle](#6-database-lifecycle)
-7. [Security baseline](#7-security-baseline)
-8. [Incident response checklist](#8-incident-response-checklist)
-9. [Docker/Compose handbook templates](#9-dockercompose-handbook-templates)
-10. [Quick command templates](#10-quick-command-templates)
+1. [What a good deployment looks like](#1-what-a-good-deployment-looks-like)
+2. [Where to build](#2-where-to-build)
+3. [The release steps](#3-the-release-steps)
+4. [Config and secrets](#4-config-and-secrets)
+5. [Common build and runtime mismatches](#5-common-build-and-runtime-mismatches)
+6. [The database](#6-the-database)
+7. [Security basics](#7-security-basics)
+8. [When something looks wrong](#8-when-something-looks-wrong)
+9. [Docker and Compose templates](#9-docker-and-compose-templates)
+10. [Handy commands](#10-handy-commands)
 
-## 1. Executive summary
+## 1. What a good deployment looks like
 
-Goals:
+I aim for five things:
 
-- **Repeatable builds**: same inputs produce the same artifact.
-- **Runtime parity**: what runs in prod matches what you tested.
-- **Controlled releases**: you know what version is live.
-- **Clear rollback**: you can go back without guessing.
-- **Security and supply chain**: handled early, not as an afterthought.
+- **Repeatable builds.** The same code and dependencies always produce the same image.
+- **Prod matches what you tested.** No surprises from a different OS, CPU, or library.
+- **You know what's live.** Every release has a version or commit you can point to.
+- **Rolling back is easy.** You can go back to the last good version without guessing.
+- **Security from the start.** Dependencies and secrets are handled up front, not after an incident.
 
-Standard flow:
+The flow:
 
 ![Standard deployment flow](/images/systems/ops-deployment-flow.svg)
 
-1. Lock source and dependencies.
+1. Lock the source code and dependencies.
 2. Build in a clean environment.
-3. Package the artifact.
-4. Transfer only required deploy assets.
-5. Deploy and run migrations.
-6. Verify health and smoke tests.
-7. Promote release or rollback.
+3. Package the result as an image.
+4. Copy only what the server needs.
+5. Deploy and run database migrations.
+6. Check health and run a few smoke tests.
+7. Keep the release, or roll back.
 
-## 2. Deployment architecture patterns
+## 2. Where to build
 
-### 2.1 Build on the host (fast dev loop)
+### 2.1 On your own machine
 
-- **Pros:** quick feedback, easy debugging.
-- **Cons:** your laptop OS/arch/libs may differ from the server, which creates "works on my machine" surprises.
+Fast and easy to debug. The catch is that your laptop's OS, CPU, and libraries often differ from the server's, which is where "works on my machine" comes from. Good for development, risky for production.
 
-### 2.2 Build inside Docker (recommended for parity)
+### 2.2 Inside Docker
 
-- Build in a Linux image that matches (or is very close to) production: same distro, libc (glibc vs musl), CPU arch.
-- Use `docker build --platform ...` when the server arch differs from your laptop.
+This is what I recommend. Build in a Linux image that matches production as closely as possible: same distro, same C library (glibc or musl), same CPU architecture. If your laptop is ARM and the server is x86, pass `--platform linux/amd64` to `docker build`.
 
-### 2.3 Build on CI, promote the artifact
+### 2.3 On CI, then promote the image
 
-- CI builds the image, tags it (semver or git SHA), pushes to a registry (GHCR, ECR, Harbor, etc.).
-- The server only pulls and runs, with no compiler toolchain on the VPS.
+CI builds the image, tags it with a version or git commit, and pushes it to a registry such as GitHub Container Registry, Amazon ECR, or Harbor. The server only pulls and runs it, so it never needs compilers or build tools.
 
-### 2.4 Artifact without a registry
+### 2.4 Without a registry
 
-- Use `docker save` to create a `.tar`, copy with `scp` or `rsync`, then run `docker load` on the server.
-- Good for air-gapped networks or minimal setups.
+Use `docker save` to export the image as a `.tar` file, copy it to the server with `scp` or `rsync`, then run `docker load` there. This works well for offline networks or very small setups.
 
-### 2.5 Minimal deploy surface
+### 2.5 Ship as little as possible
 
-- Sync only what you need: compose files, scripts, env templates, optional image tar.
-- Avoid syncing the whole repo if it is not required. You get a smaller attack surface and faster transfers.
+Copy only what the server needs: Compose files, scripts, an env template, and maybe an image file. Don't copy the whole repo. Less on the server means less to attack and faster transfers.
 
-## 3. Standard deployment flow
+## 3. The release steps
 
-### A. Prepare source and lock dependencies
+**Lock dependencies.** Commit your lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `go.sum`, and so on). Tag the release, or at least write down the exact commit you're deploying.
 
-- Commit lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `go.sum`, etc.).
-- Tag a release or at least record the exact commit you deploy.
+**Build.** Use a multi-stage Dockerfile and a `.dockerignore` so `node_modules`, `.git`, and cache files don't end up in the image. If you build on the host, keep build-time secrets out of the production config.
 
-### B. Build
+**Package.** Give every image a clear tag, like `app:1.2.3`. Avoid relying on `latest`, because it doesn't tell you what's actually running.
 
-- **Host build:** follow project README; keep build-time secrets out of production values.
-- **Docker build:** prefer multi-stage; use `.dockerignore` so you do not copy `node_modules`, `.git`, or build cache junk into the image.
+**Transfer.** Push to a registry, or copy the image file, the Compose file, and a sample env file.
 
-### C. Package
+**Release.** Start the database first and wait for its health check to pass before starting anything that depends on it. Then run migrations. If you need zero downtime, your migrations have to work with both the old and new versions of the app.
 
-- Tag images clearly (`app:1.2.3`). Optionally export tar if you skip a registry.
+**Verify.** Health checks pass, a few key user flows work, and the logs show no restart loops or repeating errors.
 
-### D. Transfer
+**Roll back if needed.** Keep the previous image tag ready. Before a risky migration, take a database backup, and make sure you've actually tested restoring it.
 
-- Registry: `docker push`.
-- No registry: ship tar + compose + sample env.
+## 4. Config and secrets
 
-### E. Release
+### 4.1 Three kinds of config
 
-- Start the database first with a **healthcheck**; wait until it is ready before starting app services that depend on it.
-- Run migrations with a strategy that matches your downtime goals (zero-downtime often needs backward-compatible migrations).
+- **Infrastructure:** database host, port, and TLS settings. Usually set on the server.
+- **App:** API URLs and feature flags.
+- **Runtime:** things like `NODE_ENV` and worker counts.
 
-### F. Verify
+### 4.2 Where config lives
 
-- Health/readiness checks pass.
-- Smoke tests pass (a couple of critical paths).
-- Logs show no boot loops or repeating errors.
+- `.env.example` lists every required key, with no real values.
+- Real secrets live in a secrets manager (AWS Secrets Manager, Google Secret Manager, Vault) or in a file on the server that's never in git.
+- Never commit a production `.env` file.
 
-### G. Rollback
+### 4.3 If a secret might have leaked
 
-- Keep the previous image tag handy.
-- If a migration is risky, have a DB backup and a tested restore path.
+Rotate the database password, session or JWT secrets, and API keys. Start with whatever is exposed to the internet.
 
-## 4. Environment & secrets model
+### 4.4 I changed `.env`. Do I need to rebuild?
 
-### 4.1 Config layers
+It depends on when the value is read.
 
-- **Platform:** DB host, port, TLS mode, often injected on the server.
-- **App:** API URLs, feature flags.
-- **Runtime:** `NODE_ENV`, worker concurrency, and similar values that change less often across environments.
+- **Read when the container starts:** no rebuild needed, but you do have to recreate the container. Docker doesn't reload env values into a running container, so a plain restart isn't enough.
+- **Baked in at build time** (for example `NEXT_PUBLIC_*` values in Next.js): you have to rebuild the app and the image.
 
-### 4.2 File conventions
-
-- `.env.example` lists required keys with **no real secrets**.
-- Real secrets live in a vault, a cloud secret manager, or a file on the server outside git.
-- Never commit production `.env` files.
-
-### 4.3 Rotate secrets
-
-If you suspect a leak, rotate DB password, JWT or session secrets, and API keys. Prioritize public-facing services first.
-
-### 4.4 Changing only `.env`: do you need to rebuild the image?
-
-- **Runtime env read at container start:** you **do not** need a new image. You **do** need to **recreate** the container so it picks up new env values (Docker does not hot-reload env for a running container).
-- **Build-time variables** baked into the bundle (e.g. some `NEXT_PUBLIC_*` values): you **must** rebuild the app and image.
-
-Minimal recreate:
+To recreate one service:
 
 ```bash
 docker compose -f deploy/docker-compose.yaml up -d --force-recreate web
 ```
 
-Check env inside the container:
+To check which values the container actually sees (careful, this prints secrets to your terminal):
 
 ```bash
 docker compose -f deploy/docker-compose.yaml exec web sh -c 'printenv | grep -E "DATABASE|API|NODE" | sort'
 ```
 
-## 5. Build/runtime compatibility pitfalls
+## 5. Common build and runtime mismatches
 
-### 5.1 CPU architecture mismatch
+**Wrong CPU architecture.** An image built for ARM running on x86 (or the other way around) either crashes or runs slowly under emulation. Build with the right `--platform`, or build on CI that matches the server.
 
-- Building `arm64` and running `amd64` (or the reverse) causes errors or slow emulation.
-- **Fix:** build with the correct `--platform`, or build on CI that targets the server arch.
+**glibc vs musl.** Alpine images use musl instead of glibc, and native modules (database drivers, ORMs, crypto libraries) can break or behave differently. Build and test on the same base image you run in production.
 
-### 5.2 glibc vs musl (Alpine)
+**Native binaries from your Mac.** A binary built on macOS won't run on Linux. Rebuild it inside the Linux image instead of copying it in.
 
-- Native binaries (ORM, crypto) may behave differently.
-- **Fix:** build and test with the same base image family you use in production.
+**`node_modules` copied from your machine.** Exclude it in `.dockerignore` and install dependencies inside the Dockerfile with `npm ci`.
 
-### 5.3 OpenSSL / TLS library mismatch
+## 6. The database
 
-- Do not run binaries built for macOS against Linux without rebuilding or using a compatible engine for the target.
+- Store data in a named volume or a bind mount so it survives container restarts.
+- Wait for the database to be ready before running imports or migrations.
+- Schedule regular backups, and take one right before any large migration.
 
-### 5.4 `node_modules` copied from the host into the image
+## 7. Security basics
 
-- Always exclude with `.dockerignore`.
-- Install dependencies **inside** the Dockerfile (`npm ci`).
+**Containers**
 
-## 6. Database lifecycle
+- Run as a non-root user.
+- Use a read-only root filesystem where the app allows it.
+- Set CPU and memory limits so one container can't starve the whole server.
 
-- Use explicit volumes for data (bind mount or named volume).
-- Wait for the DB to be ready before import/migrate jobs.
-- Schedule backups; take a snapshot before large migrations.
+**Reverse proxy**
 
-## 7. Security baseline
+- Handle TLS there, and set sensible timeouts and request size limits.
+- Rate limit sensitive routes like `/auth` and `/api/login`.
 
-### Container
+**App code**
 
-- Run as non-root when possible.
-- Read-only root filesystem for the app layer when it fits your app.
-- Set CPU/memory limits so one container cannot starve the node.
+- Never build shell commands from user input.
+- Check redirect URLs so the app can't be used as an open redirect.
+- Use long, random secrets for sessions and JWTs.
 
-### Edge
+**Dependencies**
 
-- Reverse proxy: TLS termination, sensible timeouts, body size limits.
-- Rate limit sensitive routes (`/auth`, `/api/login`).
+- Commit lockfiles and use `npm ci` (or the equivalent) in CI. Don't run ad-hoc installs on production servers.
+- Run vulnerability scans such as `npm audit` or OSV-Scanner on a schedule.
 
-### App
+## 8. When something looks wrong
 
-- Do not execute shell commands built from raw user input.
-- Validate redirect URLs (avoid open redirects).
-- Use high-entropy secrets for sessions/JWT.
+**Warning signs**
 
-### Supply chain
+- Log lines that look like remote code execution: `curl | sh`, `base64 -d | sh`, changes to `authorized_keys`, or processes you don't recognize.
+- CPU or memory spikes that don't match real traffic.
+- Brute-force login attempts or requests to random paths.
 
-- Lock dependencies with lockfiles.
-- Use `npm ci` (or equivalent) in CI, and avoid ad-hoc `install` on production paths.
-- Run vulnerability scans (`npm audit`, OSV) on a schedule.
+**What to do**
 
-## 8. Incident response checklist
+1. Limit public access with the firewall or security group if needed.
+2. Collect evidence before you change anything: logs, `docker inspect`, `docker diff`, and the process list.
+3. Compare the running image's digest with a clean build from CI.
+4. Rotate any secrets that might be exposed.
+5. Redeploy from a trusted source and watch closely for the next 24 to 48 hours.
 
-### Warning signs
-
-- Logs suggesting RCE: `curl | sh`, `base64 -d | sh`, changes to `authorized_keys`, odd processes.
-- CPU/memory spikes that do not match real traffic.
-- Brute-force traffic or random paths.
-
-### Act fast
-
-1. Reduce public exposure (firewall / security group) if needed.
-2. Collect logs and runtime forensics (`docker inspect`, `docker diff`, process list).
-3. Compare image digest/tag with a clean CI build.
-4. Rotate secrets that might be exposed.
-5. Redeploy from a trusted source and watch closely for 24-48 hours.
-
-## 9. Docker/Compose handbook templates
+## 9. Docker and Compose templates
 
 ### 9.1 `.dockerignore`
+
+This assumes the web app is built on CI or the host before the image is built, so `apps/web/dist` is allowed through.
 
 ```text
 .git
@@ -229,43 +195,45 @@ docker compose -f deploy/docker-compose.yaml exec web sh -c 'printenv | grep -E 
 node_modules
 **/node_modules
 **/dist
+!apps/web/dist
 **/.next/cache
 coverage
 *.log
 ```
 
-### 9.2 Dockerfile API (multi-stage)
+### 9.2 API Dockerfile (multi-stage)
+
+The build step needs dev dependencies (TypeScript, bundlers), so install everything first, build, then remove the dev dependencies before copying to the final image.
 
 ```dockerfile
 FROM node:20-bookworm-slim AS builder
 WORKDIR /app
-COPY services/api/package.json services/api/package-lock.json* ./
-RUN npm ci --omit=dev
+COPY services/api/package.json services/api/package-lock.json ./
+RUN npm ci
 COPY services/api .
-RUN npm run build
+RUN npm run build && npm prune --omit=dev
 
 FROM node:20-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production
-COPY --from=builder /app/package.json ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/dist ./dist
-RUN addgroup --system app && adduser --system --ingroup app app \
-  && chown -R app:app /app
+RUN addgroup --system app && adduser --system --ingroup app app
+COPY --from=builder --chown=app:app /app/package.json ./
+COPY --from=builder --chown=app:app /app/node_modules ./node_modules
+COPY --from=builder --chown=app:app /app/dist ./dist
 USER app
 EXPOSE 4000
 CMD ["node", "dist/server.js"]
 ```
 
-### 9.3 Dockerfile web static (Nginx)
+### 9.3 Static web Dockerfile (Nginx)
 
 ```dockerfile
 FROM nginx:1.27-alpine
-COPY apps/web/dist /usr/share/nginx/html:ro
+COPY apps/web/dist /usr/share/nginx/html
 EXPOSE 80
 ```
 
-### 9.4 Docker Compose template
+### 9.4 Docker Compose
 
 ```yaml
 name: acme-local
@@ -291,7 +259,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile.api
-    image: myorg/api:${APP_VERSION:-latest}
+    image: myorg/api:${APP_VERSION:?set APP_VERSION}
     env_file:
       - ../services/api/.env
     environment:
@@ -308,7 +276,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/Dockerfile.web
-    image: myorg/web:${APP_VERSION:-latest}
+    image: myorg/web:${APP_VERSION:?set APP_VERSION}
     ports:
       - "127.0.0.1:8080:80"
     depends_on:
@@ -319,14 +287,14 @@ volumes:
   pgdata:
 ```
 
-### 9.5 Runtime env sample
+### 9.5 Sample env file
 
 ```bash
-DB_PASSWORD=change-me-strong
+DB_PASSWORD=change-me-to-a-long-random-value
 APP_VERSION=1.0.0
 ```
 
-## 10. Quick command templates
+## 10. Handy commands
 
 ### Build and run
 
@@ -337,16 +305,17 @@ docker compose --env-file deploy/.env -f deploy/docker-compose.yaml up -d
 docker compose -f deploy/docker-compose.yaml ps -a
 ```
 
-### Logs and debug
+### Logs and debugging
 
 ```bash
 docker compose -f deploy/docker-compose.yaml logs -f --tail=200 api web
-docker compose -f deploy/docker-compose.yaml exec api sh -c 'printenv | sort'
 docker compose -f deploy/docker-compose.yaml config
 docker stats --no-stream
 ```
 
-### Tar-based deploy (no registry)
+### Deploy without a registry
+
+On your machine:
 
 ```bash
 docker save -o deploy/images/api.tar myorg/api:1.0.0
@@ -354,8 +323,16 @@ docker save -o deploy/images/web.tar myorg/web:1.0.0
 scp deploy/images/*.tar user@vps:/opt/acme/images/
 ```
 
+On the server:
+
+```bash
+docker load -i /opt/acme/images/api.tar
+docker load -i /opt/acme/images/web.tar
+docker compose --env-file deploy/.env -f deploy/docker-compose.yaml up -d
+```
+
 ---
 
 ## Related diagram
 
-![Docker vs Virtual Machine architecture](/images/systems/docker-vm-architecture.svg)
+![Docker vs virtual machine architecture](/images/systems/docker-vm-architecture.svg)

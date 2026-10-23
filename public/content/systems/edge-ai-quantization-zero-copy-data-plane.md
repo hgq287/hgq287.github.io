@@ -1,9 +1,9 @@
 ---
 slug: "edge-ai-quantization-zero-copy-data-plane"
-title: "Quantized models and zero-copy data planes: contracts that actually ship"
+title: "Quantized models and zero-copy buffers: the contracts that make edge AI ship"
 date: "2026-04-18"
 featured: true
-excerpt: "INT8/FP16 artifacts, backend contracts, buffer ownership, and why zero-copy still needs explicit sync points on edge SoCs."
+excerpt: "INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips."
 tags:
   - EdgeAI
   - Quantization
@@ -12,98 +12,103 @@ tags:
   - SystemsArchitecture
 ---
 
-Companion to [Edge video AI pipelines: queues, DAG runtimes, and real bottlenecks](/systems/edge-ai-pipeline-dag-runtime-bottlenecks): that one covers **throughput and scheduling**; this one covers **model artifacts**, **memory contracts**, and **portability** across SoCs. It stays **runtime-agnostic**: plug in TensorRT, SNPE, QNN, OpenVINO, or whatever your board ships with.
+This is a follow-up to [Edge video AI pipelines: queues, scheduling, and the real bottlenecks](/systems/edge-ai-pipeline-dag-runtime-bottlenecks). That post was about throughput and scheduling. This one is about the model files, memory, and making the same pipeline run on different chips. It works with any inference runtime: TensorRT, Qualcomm's QNN, OpenVINO, or whatever your board ships with.
 
-**Goal:** treat export, calibration, and buffer ownership with the same rigor as CI and deploy steps.
+The idea is simple: treat model export, calibration, and buffer ownership as carefully as you treat CI and deployment.
 
-## Table of contents
+## Contents
 
-1. [Three layers of responsibility](#1-three-layers-of-responsibility)
-2. [PTQ versus QAT in one practical table](#2-ptq-versus-qat-in-one-practical-table)
-3. [What native support means in an engine](#3-what-native-support-means-in-an-engine)
-4. [Zero-copy versus synchronization](#4-zero-copy-versus-synchronization)
-5. [Sample: explicit buffer ownership](#5-sample-explicit-buffer-ownership)
-6. [HAL sketch: capability flags](#6-hal-sketch-capability-flags)
+1. [Three layers, and the contracts between them](#1-three-layers-and-the-contracts-between-them)
+2. [Post-training quantization vs quantization-aware training](#2-post-training-quantization-vs-quantization-aware-training)
+3. [What "supports this model" should really mean](#3-what-supports-this-model-should-really-mean)
+4. [Zero-copy still needs synchronization](#4-zero-copy-still-needs-synchronization)
+5. [Making buffer ownership explicit](#5-making-buffer-ownership-explicit)
+6. [Describing hardware with capability flags](#6-describing-hardware-with-capability-flags)
 7. [Checklist](#7-checklist)
 
-## 1. Three layers of responsibility
+## 1. Three layers, and the contracts between them
 
 ![From training to device runtime](/images/systems/edge-ai-quantization-layers.svg)
 
-Think of the stack as three connected layers:
+I think of the stack as three layers:
 
-- **Training side**: model quality, regularization, and sometimes QAT graphs.
-- **Conversion**: export format, operator support, fusion, calibration tensors, and optional sparsity.
-- **Runtime + engine**: tensor layouts, batching, device placement, buffer lifetimes, and fallback when an op is missing.
+- **Training:** model quality, regularization, and sometimes a quantization-aware training setup.
+- **Conversion:** the export format, which operations are supported, layer fusion, calibration data, and optional sparsity.
+- **Runtime and engine:** tensor layouts, batching, which hardware runs what, how long buffers live, and what happens when an operation isn't supported.
 
-The important part is the **contracts** between these layers, not only the export file format.
+Most bugs show up where these layers meet, not in the export file itself. So what matters most is writing down what each layer expects from the next.
 
-## 2. PTQ versus QAT in one practical table
+## 2. Post-training quantization vs quantization-aware training
 
-| Topic | PTQ | QAT |
-|-------|-----|-----|
-| Engineering cost | Lower | Higher |
-| Accuracy under domain shift | More fragile | Usually better |
-| Good fit | Stable inputs, rapid iteration | Safety-critical or wide scene variance |
+| | Post-training quantization (PTQ) | Quantization-aware training (QAT) |
+|---|---|---|
+| Engineering effort | Lower | Higher |
+| Accuracy when real data looks different from training data | More fragile | Usually holds up better |
+| Good fit | Stable inputs and fast iteration | Safety-critical use or very varied scenes |
 
-Neither PTQ nor QAT replaces **measurement** on device. On the edge, **latency**, **memory**, and **worst-case** behavior decide whether a graph ships.
+Neither one replaces testing on the actual device. On the edge, whether a model ships depends on latency, memory use, and worst-case behavior, not just accuracy.
 
-## 3. What native support means in an engine
+## 3. What "supports this model" should really mean
 
-“Native support” should mean more than **loading a file**. A useful pipeline engine tracks:
+Saying an engine supports a model should mean more than "it can load the file." A useful engine also tracks:
 
-- **Expected tensor layouts** per backend (NCHW vs NHWC, packed formats).
-- **Quantization parameters** per tensor where applicable (scales, zero points).
-- **Batching policy** (fixed batch, dynamic shapes, padding rules).
-- **Degradation paths** when an op is unsupported (partition graph, CPU fallback, or refuse to run).
+- **The tensor layout each backend expects,** such as NCHW vs NHWC, or packed formats.
+- **Quantization parameters for each tensor,** meaning the scales and zero points.
+- **The batching rules:** fixed batch size, dynamic shapes, and padding.
+- **What to do when an operation isn't supported:** split the graph, fall back to the CPU, or refuse to run.
 
-That avoids a graph that looks fine on desktop but **cannot be scheduled** reliably on device.
+Without this, you get a model that runs fine on a desktop but can't run reliably on the device.
 
-## 4. Zero-copy versus synchronization
+## 4. Zero-copy still needs synchronization
 
 ![Zero-copy still needs synchronization](/images/systems/edge-ai-zero-copy-sync.svg)
 
-Zero-copy (shared pools, **DMA**-friendly buffers, importer APIs) cuts **memcpy** overhead. It does **not** remove:
+Zero-copy means stages share the same memory (shared buffer pools, DMA-friendly buffers, import APIs) instead of copying frames between them. That saves a lot of `memcpy` time. But it doesn't remove three things:
 
-- **Cache coherency** work when CPU and accelerator share memory maps.
-- **Fences / events** between producers and consumers.
-- **Lifetime rules**: who is allowed to overwrite a buffer while another stage still reads it.
+- **Cache maintenance.** When the CPU and an accelerator share memory, someone has to flush or invalidate caches so each side sees the latest data.
+- **Fences or events.** The consumer has to wait until the producer has actually finished writing.
+- **Lifetime rules.** You have to decide who may overwrite a buffer while another stage is still reading it.
 
-In a real frame path, DMA feeds decode, decode returns or recycles buffers into a pool, and the NPU consumes a tensor view from that pool. Even with shared buffers, you still need explicit synchronization points between producer and consumer stages.
+In a real frame path, the decoder writes into buffers from a shared pool, the NPU reads a tensor view of that same memory, and used buffers go back to the pool. No copies happen, but every handoff still needs an explicit sync point.
 
-## 5. Sample: explicit buffer ownership
+## 5. Making buffer ownership explicit
 
-Illustrative pseudo-C++:
+Simplified C++:
 
 ```cpp
+#include <atomic>
+
 enum class Owner { Decoder, Preprocess, NPU, CPU };
 
 struct FrameBuffer {
   void*  y;
   void*  uv;
   size_t stride_y;
-  Owner  owner;
+  std::atomic<Owner> owner;
 };
 
 bool handoff(FrameBuffer& fb, Owner from, Owner to) {
-  if (fb.owner != from) return false;
-  fb.owner = to;
-  // insert SoC-specific cache ops / fences here
-  return true;
+  // Finish the previous owner's work first: wait on its fence and
+  // flush or invalidate caches (chip-specific).
+  sync_for(fb, from, to);
+
+  // Then transfer ownership atomically, so two stages can't both claim it.
+  Owner expected = from;
+  return fb.owner.compare_exchange_strong(expected, to);
 }
 ```
 
-The point is not the enum itself. It is **making illegal ownership states hard to commit** in review and in runtime asserts.
+The enum isn't the point. The point is to make an illegal ownership state hard to write, so it gets caught in code review and in runtime checks. Two details matter here. The sync happens before ownership changes, so the next owner never sees half-written data. And the change itself is atomic, because stages run on different threads.
 
-## 6. HAL sketch: capability flags
+## 6. Describing hardware with capability flags
 
-Instead of `#ifdef` for every SoC inside business logic, expose **capabilities** the graph compiler or runtime can query:
+Instead of scattering `#ifdef`s for each chip through your business logic, expose a small set of capabilities that the runtime can check:
 
-| Flag | Meaning for the engine |
-|------|-------------------------|
-| `kResizeOnFastIP` | Prefer fixed-function or DSP resize to save CPU/GPU |
-| `kInt8PreferredPath` | Prefer INT8-capable accelerator for conv-heavy graphs |
-| `kDmabufImporter` | Import camera or decoder buffers without extra copies |
+| Flag | What it tells the engine |
+|------|--------------------------|
+| `kResizeOnFastIP` | Use the fixed-function or DSP resizer to save CPU and GPU time |
+| `kInt8PreferredPath` | Send convolution-heavy models to the INT8 accelerator |
+| `kDmabufImporter` | Camera or decoder buffers can be imported without copying |
 
 ```cpp
 struct DeviceCaps {
@@ -115,15 +120,15 @@ struct DeviceCaps {
 DeviceCaps probe(const char* platform_id);
 ```
 
-Graph lowering reads **caps** and chooses backends. Product code stays stable; new SoCs add **probe** data only at the boundary.
+When the engine plans a model, it reads these flags and picks the backends. Product code doesn't change, and supporting a new chip only means adding its capability data at the edge of the system.
 
 ## 7. Checklist
 
-1. Calibration and QAT artifacts are versioned with the **exact** export pipeline used in CI.
-2. Each buffer transition has a named **owner** and a **sync rule**.
-3. Fallback paths are **tested**, not only listed in documentation.
-4. HAL exposes **capabilities**, not raw vendor headers, at the boundary under your control.
+1. Calibration data and QAT artifacts are versioned together with the exact export pipeline used in CI.
+2. Every buffer handoff has a named owner and a sync rule.
+3. Fallback paths are tested, not just documented.
+4. The hardware layer exposes capabilities, not raw vendor headers, at a boundary you control.
 
 ---
 
-Illustrative architecture note. Backend names are examples; validate against your vendor SDKs and safety requirements.
+This is an architecture sketch. Backend names are examples, so check them against your vendor SDKs and safety requirements.

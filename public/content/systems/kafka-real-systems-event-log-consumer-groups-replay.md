@@ -2,7 +2,7 @@
 slug: "kafka-real-systems-event-log-consumer-groups-replay"
 title: "Kafka in real systems: the event log, consumer groups, and replay"
 date: "2026-07-02"
-excerpt: "Kafka is not just a queue. It is a durable event log that lets many systems react, recover, and replay. This post shows a small TypeScript setup and the production lessons from LinkedIn and Uber."
+excerpt: "Kafka isn't just a queue. It's a durable event log that lets many systems react, recover, and replay. A small TypeScript example, and what LinkedIn and Uber learned running it."
 tags:
   - Kafka
   - EventStreaming
@@ -11,84 +11,66 @@ tags:
   - Backend
 ---
 
-Kafka shines when you want to do work **after** a request, without making the user wait.
+Kafka is at its best when work can happen after a request, without making the user wait.
 
-If you only remember one sentence:
+If you remember one sentence from this post, make it this one: Kafka is a durable event log that many consumers can read, each at its own pace.
 
-**Kafka is a durable event log that many consumers can read at their own pace.**
+## Contents
 
-## Table of contents
-
-1. [Scenario](#1-scenario)
+1. [The scenario](#1-the-scenario)
 2. [Queue vs log, in plain language](#2-queue-vs-log-in-plain-language)
-3. [Core model: topic, partition, offset, consumer group](#3-core-model-topic-partition-offset-consumer-group)
-4. [A tiny TypeScript lab (produce, consume, replay)](#4-a-tiny-typescript-lab-produce-consume-replay)
-5. [Delivery semantics: duplicates are normal](#5-delivery-semantics-duplicates-are-normal)
-6. [Case studies: LinkedIn and Uber](#6-case-studies-linkedin-and-uber)
-7. [The real failure modes](#7-the-real-failure-modes)
+3. [The four ideas you need](#3-the-four-ideas-you-need)
+4. [A small TypeScript example: produce, consume, replay](#4-a-small-typescript-example-produce-consume-replay)
+5. [Expect duplicates](#5-expect-duplicates)
+6. [What LinkedIn and Uber learned](#6-what-linkedin-and-uber-learned)
+7. [Where teams get hurt](#7-where-teams-get-hurt)
 8. [Checklist](#8-checklist)
 
-## 1. Scenario
+## 1. The scenario
 
-Checkout succeeds. Now several things must happen:
+A customer checks out successfully. Now several things need to happen: send a receipt email, run fraud checks, update analytics, and notify the warehouse.
 
-- Send an email receipt
-- Run fraud checks
-- Update analytics
-- Notify warehouse
+If Checkout calls each of those services directly and waits:
 
-If Checkout calls all of those services synchronously:
+- The response time becomes the sum of all of them.
+- Any one slow service makes the customer wait.
+- A short outage in one service breaks checkout completely.
 
-- latency becomes the sum of many dependencies
-- any slow system blocks the user
-- a temporary outage turns into a full outage
-
-Instead, Checkout publishes one event: `order.paid`.
-Downstream systems consume it and do their work asynchronously.
+Instead, Checkout publishes a single event, `order.paid`, and each downstream service picks it up and does its work in the background.
 
 ![Kafka event log fanout](/images/systems/kafka-event-log-fanout.svg)
 
-## 2. Queue vs log in plain language
+## 2. Queue vs log, in plain language
 
-It is easy to think Kafka is "just a queue".
-That framing causes bad designs.
+It's tempting to think of Kafka as "just a queue", and that leads to poor designs.
 
-### Queue mental model
+**A queue** hands each message to one worker, and the message disappears once it's handled.
 
-- One message is handled by one worker
-- Once done, it disappears
+**A log**, which is what Kafka is, works differently:
 
-### Log mental model (Kafka)
+- Events are appended to the end of the log and kept for a set retention period.
+- Each consumer keeps track of its own position, called the offset.
+- Several consumer groups can read the same events independently.
+- Replaying old events is a normal operation, not an emergency measure.
 
-- Events are appended to a log
-- Consumers track their own position (offset)
-- Multiple consumer groups can read the same events independently
-- Replay is a normal operation, not a panic move
+That's why Kafka fits so well when many systems need to react to the same event.
 
-That is why Kafka fits "many systems react to the same event" so well.
+## 3. The four ideas you need
 
-## 3. Core model: topic, partition, offset, consumer group
+You don't need to know Kafka's internals to use it well. You need four ideas:
 
-You do not need to memorize internals to use Kafka well.
-You need these four ideas:
+- **Topic:** a named stream of events, such as `order.paid`.
+- **Partition:** a slice of a topic. Events are in order within a partition.
+- **Offset:** a consumer group's position in a partition.
+- **Consumer group:** a set of service instances that share the work of reading a topic.
 
-- **Topic**: a named stream of events, like `order.paid`
-- **Partition**: a shard of that stream, ordered within the partition
-- **Offset**: the position of a consumer in a partition
-- **Consumer group**: a group of instances that share work for one topic
+That has two important consequences. Ordering is only guaranteed within a partition, not across the whole topic, so events that must stay in order (for example, everything about one order) need the same key. And a consumer group can't have more active consumers than there are partitions, so the partition count sets your ceiling for scaling.
 
-Two important consequences:
+## 4. A small TypeScript example: produce, consume, replay
 
-1. Ordering is per partition, not global.
-2. Scaling consumers means you scale by partitions.
+This uses `kafkajs`, which is easy to read for examples. Note that it's no longer actively maintained, so for new production work also look at Confluent's official JavaScript client, `@confluentinc/kafka-javascript`.
 
-## 4. A tiny TypeScript lab (produce, consume, replay)
-
-Library to look at:
-
-- `kafkajs`
-
-Producer sketch:
+The producer, in the Checkout service:
 
 ```ts
 import { Kafka } from 'kafkajs';
@@ -100,12 +82,15 @@ await producer.connect();
 await producer.send({
   topic: 'order.paid',
   messages: [
-    { key: 'order-123', value: JSON.stringify({ orderId: 'order-123', amount: 1999 }) },
+    {
+      key: 'order-123', // same key, same partition, so events for one order stay in order
+      value: JSON.stringify({ eventId: 'evt-9f2c', orderId: 'order-123', amount: 1999 }),
+    },
   ],
 });
 ```
 
-Consumer sketch (email service):
+The consumer, in the email service:
 
 ```ts
 import { Kafka } from 'kafkajs';
@@ -120,99 +105,75 @@ await consumer.run({
   eachMessage: async ({ message }) => {
     const payload = message.value ? JSON.parse(message.value.toString()) : null;
     if (!payload) return;
-    // send email, then commit offset (handled by the client based on config)
+    // Send the email. By default the offset is committed after this
+    // function finishes, so if it throws, the message will be retried.
   },
 });
 ```
 
-Replay idea:
+### Replaying events
 
-- Use a new group id to reprocess everything safely, or
-- Reset offsets for an existing group if you know what you are doing
+There are two ways to reprocess events:
 
-In production, replay is how you recover from downstream bugs without asking upstream to resend.
+- **Start a new consumer group with `fromBeginning: true`.** It reads the topic from the oldest event still kept. A new group with `fromBeginning: false` starts at the newest event, so it won't replay anything.
+- **Reset the offsets of an existing group,** for example with the `kafka-consumer-groups` tool. Stop the group first, and be sure of the position you're resetting to.
 
-## 5. Delivery semantics: duplicates are normal
+Either way, you can only replay what's still within the topic's retention period. And a replay sends events through your handlers again, so it's only safe if they handle duplicates (see the next section). You don't want to resend a year of receipt emails.
 
-In many Kafka setups, you should assume "at least once" delivery.
-That means duplicates can happen.
+Done right, replay is how you recover from a bug in a downstream service without asking the upstream team to send everything again.
 
-Fresh engineers often learn this the hard way:
+## 5. Expect duplicates
 
-- customer gets two emails
-- you charge twice
-- you double-count analytics
+With the usual Kafka setup, delivery is "at least once", which means the same event can arrive more than once.
 
-The fix is not to wish for perfect delivery.
-The fix is to make consumers idempotent.
+Teams new to Kafka often learn this the hard way: a customer gets two receipt emails, an action runs twice, or analytics count the same order twice.
 
-Common patterns:
+The answer isn't to hope for perfect delivery. It's to make every consumer safe to run twice on the same event. The common ways to do that are:
 
-- Use an idempotency key (event id) and store processed ids
-- Make writes upsert-based (insert on conflict do nothing)
-- Design handlers so repeating is safe
+- Give each event a unique ID, and store the IDs you've already processed.
+- Write with upserts, for example `INSERT ... ON CONFLICT DO NOTHING`.
+- Design handlers so that running them again has no extra effect.
 
-## 6. Case studies: LinkedIn and Uber
+Kafka does offer exactly-once processing, but only for reading and writing within Kafka itself. Once your handler sends an email or calls another API, you're back to handling duplicates yourself.
 
-### LinkedIn: Kafka as the company data pipeline
+## 6. What LinkedIn and Uber learned
 
-Kafka started at LinkedIn as a central data pipeline.
-At scale, the key idea is that a durable log lets many teams build consumers without coupling to one producer.
+### LinkedIn: one central data pipeline
 
-Reference: LinkedIn engineering posts about Kafka ecosystem.
+Kafka was created at LinkedIn as a central pipeline for the company's data, and LinkedIn still runs it at very large scale (see [Running Kafka at scale](https://engineering.linkedin.com/kafka/running-kafka-scale)). The key lesson is that a durable log lets many teams build their own consumers without depending on, or coordinating with, the team that produces the data.
 
-### Uber: Kafka for async queueing between microservices
+### Uber: Kafka between microservices
 
-Uber uses Kafka heavily for pub-sub between services.
-They also built a Consumer Proxy to reduce common consumer mistakes and operational headaches.
+Uber uses Kafka heavily for messaging between its services. They also built a Consumer Proxy that sits between Kafka and their services, to take common consumer mistakes and operational work off each team (see [Uber's post on Kafka async queuing with Consumer Proxy](https://www.uber.com/blog/kafka-async-queuing-with-consumer-proxy/)).
 
-Reference: Uber engineering post on Kafka async queuing with Consumer Proxy.
+## 7. Where teams get hurt
 
-## 7. The real failure modes
+### 7.1 Using Kafka when you need an answer now
 
-### 7.1 Treating Kafka like a request path
-
-Kafka is not a good place for "please answer now".
-If you need a bounded response, that is usually gRPC or HTTP.
+Kafka isn't built for "please reply right away." If the caller needs a response within a set time, use gRPC or HTTP.
 
 ### 7.2 Too few partitions
 
-If you have one partition, you have one lane.
-Your consumer group cannot scale beyond that.
+One partition means one lane, and your consumer group can't scale past it. Choose a partition count with growth in mind, but don't go overboard. You can add partitions later, but doing so changes which partition each key maps to, which can break ordering for existing keys.
 
-Pick partition count with growth in mind, but do not overdo it.
+### 7.3 No rules for the data format
 
-### 7.3 No schema discipline
+Free-form JSON gets messy fast. As more teams join, you'll want schemas (Avro, Protobuf, or JSON Schema), a schema registry, and clear rules for changing them.
 
-JSON without rules becomes a mess fast.
-If you scale teams, you eventually want schemas (Avro, protobuf, or JSON schema) plus versioning rules.
+### 7.4 Ignoring consumers falling behind
 
-### 7.4 Ignoring backpressure
+Consumers fall behind sometimes. That's normal. What matters is that you notice and have a plan.
 
-Consumers fall behind.
-That is normal.
-
-You should monitor:
-
-- consumer lag
-- error rates
-- retries
-
-And you should decide what happens when you are behind:
-
-- scale consumers
-- shed non-critical work
-- slow producers in the source system if needed
+Monitor consumer lag (how far behind each group is), error rates, and retries. And decide in advance what you'll do when a group falls behind: add consumers (up to the partition count), skip non-critical work, or slow down producers at the source.
 
 ## 8. Checklist
 
-Before you pick Kafka for a workflow:
+Before choosing Kafka for a workflow, check that:
 
-1. The work can be asynchronous.
-2. You are happy with eventual consistency.
-3. You will handle duplicates safely.
-4. You have a story for replay and backfill.
-5. You can operate it (lag, retries, partitions, retention).
+1. The work can happen in the background.
+2. You're fine with other systems catching up a little later (eventual consistency).
+3. Every consumer handles duplicates safely.
+4. You have a plan for replays and backfills, and retention is long enough for them.
+5. You can operate it: lag, retries, partitions, and retention.
 
-If you need a sync answer with a strict latency budget, use gRPC instead.
-
+If you need an immediate answer with a strict time limit, use gRPC instead.
