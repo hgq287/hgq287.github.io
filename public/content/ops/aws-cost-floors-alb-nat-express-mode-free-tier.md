@@ -1,8 +1,8 @@
 ---
 slug: "aws-cost-floors-alb-nat-express-mode-free-tier"
-title: "AWS cost floors: ALB, NAT, Express Mode, and free-tier traps"
+title: "AWS cost floors: ALB, NAT, ECS Express Mode, and free-tier traps"
 date: "2026-09-04"
-excerpt: "The bill is ALB + NAT, not the t3.small. What actually changes if you strip them, where ECS Express Mode lands, and why a $0 marketplace demo is a usage envelope."
+excerpt: "On a small AWS app, most of the bill is the load balancer and the NAT Gateway, not the t3.small. What changes when you remove them, where ECS Express Mode fits, and why a $0 demo only stays $0 within limits."
 tags:
   - AWS
   - ALB
@@ -15,84 +15,86 @@ tags:
 featured: true
 ---
 
-The cheap AWS trap is a false choice: a Kubernetes cluster you do not need, or a single VM you cannot sleep on.
+When people try to run something cheaply on AWS, they often think there are only two options: a Kubernetes cluster they don't need, or one server that keeps them up at night.
 
-The useful question is **total cost of ownership**: cloud bill, operational overhead, security boundary, and what breaks when the one box dies.
+A better question is what the setup really costs in total. That includes the cloud bill, the time spent running it, how well it's secured, and what breaks when the single server goes down.
 
-This note walks four layers of that question: a small EC2 bill, hardening a public origin, ECS Express Mode vs a pet host, and a serverless demo that stays near zero. Numbers are **On-Demand, Linux, 730-hour months**. The EC2 table uses **Asia Pacific (Singapore)** because that is where a `t3.small` actually lands near **$19**. Fargate unit prices below are **US East (N. Virginia)** from the public pricing page - treat them as a floor; Singapore is higher.
+This post covers four parts of that question: a small EC2 bill, protecting a server that's open to the internet, ECS Express Mode compared with a single server, and a serverless demo that costs close to nothing.
 
-## Why the bill is $77, not $19
+All prices are On-Demand Linux prices for a 730-hour month. The EC2 numbers use Asia Pacific (Singapore), because that's where a `t3.small` costs about $19. The Fargate prices use US East (N. Virginia), the cheapest region, so treat them as the lowest you'll pay. Singapore costs more. Prices change, so check the AWS pricing pages before you rely on these numbers.
 
-Five small containers or Next.js apps behind an **Application Load Balancer** and a **NAT Gateway** often look like this:
+## Why the bill is about $90, not $19
 
-| Resource | What you are paying for | Monthly floor |
+A common small setup is five containers or Next.js apps on one server, behind an Application Load Balancer (ALB) and a NAT Gateway. In Singapore, the fixed costs look like this:
+
+| Resource | What you pay for | Monthly minimum |
 | :--- | :--- | :--- |
-| EC2 `t3.small` | 2 vCPU burst, 2 GiB, On-Demand in `ap-southeast-1` (`$0.0264/hr`) | **~$19.27** |
-| NAT Gateway | `$0.045/hr` plus `$0.045/GB` processed (both directions) plus internet egress | **~$32.85** before data |
-| ALB | Hourly charge plus LCUs | **~$16-20** idle |
-| Public IPv4 | `$0.005/hr` **per address**, including ALB and NAT IPs | **~$3.65 each** |
+| EC2 `t3.small` | 2 vCPU (burstable), 2 GiB memory, `$0.0264/hr` | ~$19.27 |
+| NAT Gateway | `$0.059/hr`, plus a charge for every GB it processes, plus internet data transfer | ~$43 before data |
+| ALB | An hourly charge plus LCUs (load balancer capacity units) | ~$18-20 when idle |
+| Public IPv4 addresses | `$0.005/hr` per address, including the ones the ALB and NAT use | ~$3.65 each |
 
-The **$77** headline undercounts. An internet-facing ALB in two AZs typically has **two** public IPv4s (~$7.30). The NAT Gateway has another (~$3.65). Before transfer, the real floor is closer to **$85-110**.
+The IP addresses are easy to miss. An internet-facing ALB in two Availability Zones usually has two public IPv4 addresses (about $7.30), and the NAT Gateway has one more (about $3.65). Add it all up and you pay around $90 a month before any data transfer. The server itself is only about a fifth of that.
 
-Two decisions are independent. Do not bundle them:
+You can make two separate decisions here:
 
-1. **Delete the NAT Gateway.** Put the instance in a public subnet, or keep it private and use **VPC endpoints** for S3, ECR, and SSM. That is the $33 line.
-2. **Delete the ALB.** Routing, TLS, health checks, and drain move onto the host.
+1. **Remove the NAT Gateway.** Put the server in a public subnet. Or keep it in a private subnet and use VPC endpoints for S3, ECR, and SSM. This saves the biggest line on the bill.
+2. **Remove the ALB.** Routing, TLS, health checks, and connection draining then move onto the server.
 
-You can do (1) without (2). Doing (2) without (1) is usually a worse deal: NAT costs more than the ALB.
+You can do the first without the second. Doing the second without the first usually isn't worth it, because the NAT Gateway costs more than the ALB.
 
-## What changes if you strip the ALB
+## What changes if you remove the ALB too
 
-Public subnet, no NAT, no ALB, one Elastic IP on the instance:
+With a public subnet, no NAT Gateway, no ALB, and one Elastic IP on the server:
 
 | Resource | Monthly |
 | :--- | :--- |
 | EC2 `t3.small` | ~$19.27 |
-| 30 GB `gp3` | ~$2.40-$2.70 |
-| Public IPv4 | ~$3.65 |
-| ALB / NAT | $0 |
-| **Floor** | **~$25-26** |
+| 30 GB `gp3` disk | ~$2.40-2.70 |
+| Public IPv4 address | ~$3.65 |
+| ALB and NAT | $0 |
+| **Total** | **~$25-26** |
 
-Architecturally:
+Here's what that means for the design:
 
-- **Routing moves to the host.** Nginx (or Caddy) on the instance listens and fans out to the five containers.
-- **One failure domain.** There is no target group to drain. Replacing the only container is how you get a brief **502**, not `nginx -s reload` itself - reload is graceful.
-- **The origin is on the public internet.** Clients can hit the raw IP unless you lock the security group.
+- **Routing moves onto the server.** Nginx or Caddy runs on the server and sends each request to the right container.
+- **One server can take everything down.** There's no target group, so you can't drain traffic away from a container before you replace it. That's what causes a brief 502 error during deploys. `nginx -s reload` doesn't cause it, because reloading is graceful.
+- **The server is on the public internet.** Anyone can reach its IP address directly unless you lock down the security group.
 
-That $52 “saving” is real on the invoice. It is not free in ops: patching, disk, log rotation, and the 2 a.m. kernel panic are now yours. Two hours of that work in a month erases the cloud delta.
+The savings show up on the invoice, but you pay for them with your time. Patching, disk space, log rotation, and a kernel panic at 2 a.m. are now your problem. A couple of hours of that work in a month can cost more than you saved.
 
-## Hardening a public EC2 origin
+## Protecting a public EC2 server
 
-If the instance has a public IPv4, anyone who finds `1.2.3.4` can bypass the CDN. Defense in depth still works. It is **not** $0 if you turn on WAF.
+If the server has a public IPv4 address, anyone who finds it can skip the CDN and go straight to it. You can still protect it in layers, but it isn't free once you add WAF.
 
 ```text
 Internet -> CloudFront (+ optional WAF) -> security group (CloudFront prefix list) -> Nginx
 ```
 
-### Edge: Shield Standard vs WAF
+### At the edge: Shield Standard and WAF
 
-**AWS Shield Standard** is on by default and absorbs a lot of volumetric **L3/L4** noise at the edge. It does not replace application-layer filtering.
+AWS Shield Standard is on by default. It absorbs a lot of network-level flood traffic, but it doesn't filter application requests.
 
-**AWS WAF** is extra: typically **$5 / web ACL + $1 / rule + ~$0.60 / million requests**, unless you are on a CloudFront flat-rate plan that bundles WAF. Put WAF on the distribution if you need path and rate rules. Do not list it as a free control.
+AWS WAF costs extra, typically $5 per web ACL per month, $1 per rule, and about $0.60 per million requests. Some CloudFront flat-rate plans include WAF. Put WAF on the CloudFront distribution if you need rules for paths or request rates, but don't count it as a free protection.
 
-### Network: CloudFront origin-facing prefix list
+### On the network: the CloudFront prefix list
 
-In the instance security group, allow the origin port **only** from the AWS-managed prefix list `com.amazonaws.global.cloudfront.origin-facing` (IPv6: `com.amazonaws.global.ipv6.cloudfront.origin-facing`). AWS keeps the ranges current.
+In the server's security group, allow traffic on the web port only from the AWS-managed prefix list `com.amazonaws.global.cloudfront.origin-facing`. For IPv6, use `com.amazonaws.global.ipv6.cloudfront.origin-facing`. AWS keeps the IP ranges up to date for you.
 
-**Quota trap:** that list has **weight 55**. A security group’s default quota is **60 rules**, so one prefix-list rule leaves **five** slots. Opening **80 and 443** from the list is **110** and needs a quota increase. Prefer **one** origin port, **443**.
+Watch the quota. That prefix list counts as 55 rules. A security group allows 60 inbound rules by default, so one rule that uses the list leaves you only five more. Opening both port 80 and port 443 from the list counts as 110 rules and needs a quota increase. Use one port, ideally 443.
 
-This does not “drop pings.” Security groups deny ICMP unless you allow it. The prefix list only filters the TCP port you attach it to.
+This rule only filters the TCP port you attach it to. It doesn't block pings or anything else. Security groups already block ICMP unless you allow it.
 
-Set CloudFront’s origin HTTP/HTTPS port to match. **8080 works** if the distribution origin is configured for it. Default mental model is still 443.
+Make sure CloudFront's origin port matches the one you open. Port 8080 works fine if you set the distribution to use it, but 443 is the usual choice.
 
-### App: origin custom header
+### In the app: a secret header from CloudFront
 
-Add an origin custom header on the distribution (a shared secret). Require it on Nginx. Prefer `map`, not `if` in `server` / `location` - Nginx `if` is a known footgun.
+Configure the CloudFront distribution to add a custom header with a secret value to every request it sends to your server. Then have Nginx reject requests that don't have it. Doing the check with `map` keeps the logic out of `if` blocks. The one `if` left only contains `return`, which is one of the few safe ways to use `if` in Nginx.
 
 ```nginx
 map $http_x_origin_secret $origin_ok {
     default 0;
-    "your-secure-token-here" 1;
+    "your-secret-value" 1;
 }
 
 server {
@@ -102,88 +104,85 @@ server {
         if ($origin_ok = 0) {
             return 403;
         }
-        # proxy_pass to local containers…
+        # proxy_pass to the local containers
     }
 }
 ```
 
-This is a handshake, not cryptography. Rotate it, do not log it, do not echo it on error pages. Pair it with the prefix list so the secret is not the only gate.
+This is a simple shared secret, not real cryptography. Rotate it, keep it out of logs, and never show it on error pages. Use it together with the prefix list so the secret isn't the only thing protecting the server.
 
-**Stronger 2025+ pattern:** [CloudFront VPC origins](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html). The EC2 (or ALB) origin stays private. There is no public IPv4 to discover. Use prefix lists + a header when the origin must remain public.
+There's a stronger option: [CloudFront VPC origins](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html), which AWS released in late 2024. The EC2 server (or ALB) stays in a private subnet, so there's no public IP address to find. Use the prefix list and header only when the server has to stay public.
 
-### Host: rate limits, Fail2ban, SSM
+### On the server: rate limits, Fail2ban, and SSM
 
-- Rate-limit sensitive paths in Nginx (`limit_req_zone`) **or**, better, at CloudFront / WAF using the **client** IP.
-- **Fail2ban behind CloudFront is easy to get wrong.** The origin sees **CloudFront IPs**, not browsers. A naive jail bans edge nodes and black-holes your own site. If you jail on the host, use Nginx `real_ip` with CloudFront as trusted proxies and never ban those addresses. Prefer WAF rate rules on the first `X-Forwarded-For`.
-- Close inbound **22**. Use **SSM Session Manager**: agent on the instance, IAM instance profile, outbound HTTPS to SSM (or VPC endpoints).
+- Rate-limit sensitive paths in Nginx with `limit_req_zone`. It's better to do this in CloudFront or WAF, where you can see the real client IP.
+- Fail2ban behind CloudFront is easy to get wrong. The server sees CloudFront's IP addresses, not your visitors'. A basic Fail2ban setup ends up banning CloudFront itself and takes your own site offline. If you use Fail2ban on the server, configure Nginx's `real_ip` module to trust CloudFront's addresses, and never ban those addresses. A WAF rate rule on the client IP is usually the better choice.
+- Close port 22. Use SSM Session Manager instead. It needs the SSM agent on the server, an IAM instance profile, and outbound HTTPS to SSM (or VPC endpoints).
 
-## ECS Express Mode vs a cheap EC2
+## ECS Express Mode vs a cheap EC2 server
 
-**Amazon ECS Express Mode** (GA November 2025) is a real product. You give it a container image plus two IAM roles. It provisions **Fargate**, an **internet-facing ALB with HTTPS**, autoscaling, canary deploys, and a `*.ecs.<region>.on.aws` URL. There is **no Express Mode surcharge**. You pay Fargate + ALB + logs + transfer.
+[Amazon ECS Express Mode](https://aws.amazon.com/about-aws/whats-new/2025/11/announcing-amazon-ecs-express-mode/) was released in November 2025. You give it a container image and two IAM roles, and it sets up Fargate, an internet-facing ALB with HTTPS, autoscaling, safe deployments, and a `*.ecs.<region>.on.aws` URL. Express Mode itself is free. You pay for Fargate, the ALB, logs, and data transfer.
 
-It can share **one ALB across up to 25** Express services in the same VPC via host-header rules. That is the cost win versus one ALB per service. It does **not** delete the ALB.
+Express Mode can share one ALB across up to 25 services by routing on the hostname. That's where the savings come from compared with one ALB per service. You still pay for the ALB.
 
-Default task size is **1 vCPU / 2 GB**. Always-on Linux/x86 in us-east-1 is about **$36/mo** compute (`$0.000011244` per vCPU-second + `$0.000001235` per GB-second). Add ALB (~$16-20) and two ALB public IPv4s (~$7). **One default Express service is ~$55-65/mo**, not $27-35.
+The default task size is 1 vCPU and 2 GB of memory. In US East, Fargate charges `$0.000011244` per vCPU-second and `$0.000001235` per GB-second, so one default task running all month costs about $36. Add the ALB (about $18-20) and its two public IPv4 addresses (about $7). One default Express service comes to roughly $55-65 a month.
 
-The $30-shaped bill only appears with a **tiny** task (0.25 vCPU / 0.5 GB ≈ $9) plus one ALB, and often by ignoring IPv4. That is **one** service, not five containers packed onto a `t3.small`.
+You only get a bill of around $30 with a very small task (0.25 vCPU and 0.5 GB, about $9 a month) plus the ALB. That's one service, not five containers sharing a `t3.small`.
 
-| Setup | Honest monthly floor | What you run |
+| Setup | Realistic monthly minimum | What you run |
 | :--- | :--- | :--- |
-| 5 containers on one public `t3.small` + Nginx | **~$25** | Shared kernel, one AZ, you patch |
-| 1 Express service, 0.25 vCPU | **~$30-40** including ALB | One web/API |
-| 1 Express service, default 1 vCPU / 2 GB | **~$55-65** | One web/API |
-| 5 Express services, tiny tasks, shared ALB | **~$60-80** | Five isolated tasks |
-| 5 Express services, default size, shared ALB | **~$200+** | Five default tasks |
+| 5 containers on one public `t3.small` with Nginx | ~$25 | One shared server, one AZ, and you do the patching |
+| 1 Express service, 0.25 vCPU | ~$30-40 including the ALB | One web app or API |
+| 1 Express service, default 1 vCPU / 2 GB | ~$55-65 | One web app or API |
+| 5 Express services, small tasks, one shared ALB | ~$60-80 | Five separate tasks |
+| 5 Express services, default size, one shared ALB | ~$200+ | Five default-size tasks |
 
-Fargate isolation (Firecracker microVM per task) is the real product difference versus Docker on one EC2 kernel. The deploy API is `CreateExpressGatewayService` / `UpdateExpressGatewayService`, not “just `update-service`.” Express Mode is a **HTTPS web/API** shortcut. It is not every ECS workload.
+The real difference from Docker on one EC2 server is isolation. Each Fargate task runs in its own isolated environment and doesn't share a kernel with your other services. Deployments go through the `CreateExpressGatewayService` and `UpdateExpressGatewayService` APIs, not a plain `update-service`. Express Mode is a shortcut for HTTPS web apps and APIs, not for every kind of ECS workload.
 
-**Verdict:** strip **NAT** first. Keep the **ALB** unless you accept a single-host origin and put CloudFront (ideally a VPC origin) in front. Use Express Mode when you want managed containers and can pay **ALB + per-task Fargate** as the floor.
+My recommendation: remove the NAT Gateway first. Keep the ALB unless you're fine with a single server as your origin and you put CloudFront in front of it, ideally with a VPC origin. Use Express Mode when you want managed containers and can accept the ALB plus Fargate for each task as your minimum cost.
 
 ## Marketplace scale is a different problem
 
-A $25 box does not become Shopee by adding service names.
+A $25 server doesn't turn into a large marketplace just by adding more AWS services.
 
-For a **large AWS marketplace**, the usual split is still right: CloudFront + WAF at the edge, containers on ECS or EKS, **OpenSearch** for faceted search, **ElastiCache** for sessions and hot counters, **Aurora** for money, **DynamoDB** for key-value, queues (**SQS / EventBridge / Kinesis**) so checkout is not a synchronous fan-out.
+For a large marketplace on AWS, the usual design still holds up. That means CloudFront and WAF at the edge, containers on ECS or EKS, OpenSearch for search with filters, ElastiCache for sessions and fast-changing counters, Aurora for payments and orders, and DynamoDB for simple key-value data. Queues (SQS, EventBridge, or Kinesis) keep checkout from waiting on many services at once.
 
-Treat that as a **template**, not a company diagram.
+Treat that as a starting template, not as how any particular company does it. Real companies make different choices. Some publish AWS case studies using Aurora, DynamoDB, and Fargate. Others publish write-ups on stacks with no AWS reference architecture at all, built on Go services, Redis, Kafka, and TiDB.
 
-- **Klook** has a public AWS story: Aurora for orders/users, DynamoDB for personalization, ECS/Fargate for containers.
-- **Shopee** flash-sale write-ups are a different stack: Go services, Redis Lua inventory paths, Kafka, TiDB. Do not paste an AWS reference architecture on that name.
+Flash sales usually fail because of hot keys, race conditions on inventory, checkout calling too many services, and running out of database connections. Global Accelerator is optional and won't fix any of those.
 
-Flash sales fail on **hot keys, inventory races, checkout fan-out, and connection pools**. Global Accelerator is optional. It is not the thing that saves you.
+## A near-zero cost portfolio demo
 
-## A near-zero portfolio case study
-
-For a demo that should **idle cheap**, skip always-on compute.
+For a demo that should cost almost nothing when nobody's using it, skip anything that runs all the time.
 
 ```text
 CloudFront + S3 -> API Gateway HTTP API -> Lambda -> DynamoDB
                          ↑ Cognito
-                         SQS (async work)
+                         SQS (background work)
 ```
 
-**$0.00 / month is a usage envelope**, not a promise. Put a billing alarm on day one.
+A bill of $0 a month only holds while you stay inside the free limits, so set up a billing alarm on the first day.
 
-| Piece | What is actually free |
+| Service | What's actually free |
 | :--- | :--- |
-| CloudFront | Pay-as-you-go Always Free is generous: **1 TB** data out + **10M** requests / month. Flat-rate Free plans are a different product (smaller allowance, some WAF/DNS bundled). |
-| S3 | Not magically free forever. Stay inside Always Free / credits / plan storage credits. Use **Origin Access Control**, not a public website bucket. |
-| Cognito | **10,000 MAU** on Lite/Essentials. **50,000 MAU is grandfathered** for older user pools (pre-22 Nov 2024). Plus tier has no free MAUs. SMS/email still bill via SNS/SES. |
-| API Gateway | **Not Always Free.** Legacy 12-month 1M calls for older accounts. Newer accounts get **credits**, then pay. HTTP APIs are ~$1/million; REST ~$3.50/million. |
-| Lambda | **Always Free:** 1M requests + 400,000 GB-seconds / month. |
-| DynamoDB | **Always Free on provisioned Standard:** 25 GB + **25 RCU + 25 WCU**. The “~200M requests” line is marketing math from that capacity. **On-demand has no request free tier.** |
-| SQS | **Always Free:** 1M requests / month. |
-| EventBridge | **Management** events are free. **Custom** events are not “1M free.” Scheduler is a different product with its own free invocations. |
+| CloudFront | The pay-as-you-go plan's always-free tier is generous: 1 TB of data out and 10 million requests a month. The flat-rate free plan is a separate product with smaller limits, and it bundles some WAF and DNS features. |
+| S3 | Not free forever. Stay within the free tier, your credits, or your plan's storage allowance. Use Origin Access Control instead of a public website bucket. |
+| Cognito | 10,000 monthly active users free on the Lite and Essentials tiers. User pools created before November 22, 2024 keep the older 50,000 limit. The Plus tier has no free users. SMS and email still cost money through SNS and SES. |
+| API Gateway | Not always free. Older accounts got 1 million free calls a month for 12 months. Newer accounts get credits and then pay. HTTP APIs cost about $1 per million requests, and REST APIs about $3.50 per million. |
+| Lambda | Always free: 1 million requests and 400,000 GB-seconds a month. |
+| DynamoDB | Always free in provisioned mode on the Standard table class: 25 GB of storage plus 25 read and 25 write capacity units. The "about 200 million requests" figure you'll see is calculated from that capacity. On-demand mode has no free requests. |
+| SQS | Always free: 1 million requests a month. |
+| EventBridge | Events from AWS services are free, but custom events are not. EventBridge Scheduler is a separate product with its own free tier. |
 
-Hidden bills: Route 53 hosted zone, CloudWatch logs, WAF, a NAT if Lambda needs a VPC, and transfer once you leave Always Free.
+Watch for hidden costs too: a Route 53 hosted zone, CloudWatch logs, WAF, a NAT Gateway if Lambda has to run inside a VPC, and data transfer once you go past the free limits.
 
-This shape **scales to zero**. It is not a high-concurrency marketplace. Lambda + DynamoDB will still fall over on hot partitions, burst concurrency, and API/Cognito quotas. Say that in the write-up.
+This design costs nothing when idle, but it isn't built for a busy marketplace. Lambda and DynamoDB still run into trouble with hot partitions, sudden traffic spikes, and API Gateway and Cognito limits. Say so plainly if you write it up as a case study.
 
-## Recap
+## Summary
 
-- **NAT Gateway** is the first line to delete on a small AWS app. The ALB is not automatically next.
-- A public EC2 origin needs CloudFront lock-down. Prefix list **weight 55**, one origin port, origin header, **no naive Fail2ban**. VPC origins if you can.
-- **ECS Express Mode** is the right managed-container default for a small HTTPS API. Budget **ALB + Fargate per task**, not “$30 for five services.”
-- Serverless is the right **portfolio** default. Treat **$0** as quotas plus an alarm, not as Shopee-scale.
+- On a small AWS app, the NAT Gateway is usually the first thing to remove. That doesn't mean the ALB has to go next.
+- A public EC2 server needs to be locked down behind CloudFront. Use the prefix list (it counts as 55 rules), one origin port, and a secret header, and don't use a basic Fail2ban setup. Use VPC origins if you can.
+- ECS Express Mode is a good default for managed containers running a small HTTPS API. Budget for the ALB plus Fargate for each task, not "$30 for five services."
+- Serverless is a good default for a portfolio demo. Treat $0 as a set of limits with a billing alarm, not as something that will handle marketplace traffic.
 
-GCP sibling of the same “cut noise and fixed cost before the origin” idea: [Cloud Run cost defense: Armor, CDN, and locked ingress](/ops/cloud-run-cost-defense-armor-cdn).
+For the Google Cloud version of the same idea, blocking junk traffic and cutting fixed costs before requests reach your app, see [Stopping bot traffic from running up your Cloud Run bill](/ops/cloud-run-cost-defense-armor-cdn).
