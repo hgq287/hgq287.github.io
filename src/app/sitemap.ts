@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: new URL('/blog', base).href, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: new URL('/systems', base).href, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: new URL('/ops', base).href, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: new URL('/archive', base).href, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
   ];
 
   const blogUrls: MetadataRoute.Sitemap = blog.map((p) => ({

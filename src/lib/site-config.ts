@@ -6,13 +6,16 @@ export const SITE_NAME = "Hg's Portfolio";
 
 /** Default `<title>` and OG title (aligned with intro: Systems + Principal AI). */
 export const SITE_TITLE_DEFAULT =
-  'Hung Q. Truong – Systems Architect & Principal AI Engineer';
+  'Hung Q. Truong | Systems Architect & Principal AI Engineer';
 
 /** ~155 chars: portfolio + positioning for snippets. */
 export const SITE_DESCRIPTION =
   'Systems Architect, 15+ years. Shared engines in Rust, Swift, and C++. Edge AI, on-device inference, and delivery on GCP and GitHub Actions.';
 
 export const AUTHOR_NAME = 'Hung Q. Truong';
+
+/** Role line shown under the name on the home page (same wording as SITE_TITLE_DEFAULT). */
+export const AUTHOR_ROLE = 'Systems Architect & Principal AI Engineer';
 
 export const AUTHOR_SAME_AS = [
   'https://www.linkedin.com/in/hgq287',
@@ -29,7 +32,7 @@ const ogImageEntry = {
   url: OG_IMAGE_PATH,
   width: 1200,
   height: 630,
-  alt: `${AUTHOR_NAME} – ${SITE_NAME}`,
+  alt: `${AUTHOR_NAME} | ${SITE_NAME}`,
 };
 
 /** Google Search Console HTML-tag ownership. Env overrides; default is the public verification token. */
@@ -144,6 +147,27 @@ export const opsIndexMetadata = {
     card: 'summary_large_image' as const,
     title: `Ops | ${SITE_NAME}`,
     description: 'AWS, GCP, Cloud Run, ECS, and cloud delivery notes.',
+    images: [OG_IMAGE_PATH],
+  },
+} satisfies Metadata;
+
+export const archivePageMetadata = {
+  title: 'All writing',
+  description:
+    'Every post on this site, from Systems, Ops, and Blog, listed by year.',
+  alternates: {
+    canonical: '/archive',
+  },
+  openGraph: {
+    title: `All writing | ${SITE_NAME}`,
+    description: 'Every post on this site, from Systems, Ops, and Blog, listed by year.',
+    url: '/archive',
+    images: [ogImageEntry],
+  },
+  twitter: {
+    card: 'summary_large_image' as const,
+    title: `All writing | ${SITE_NAME}`,
+    description: 'Every post on this site, from Systems, Ops, and Blog, listed by year.',
     images: [OG_IMAGE_PATH],
   },
 } satisfies Metadata;

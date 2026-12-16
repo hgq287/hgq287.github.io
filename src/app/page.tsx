@@ -1,24 +1,95 @@
 import MainHeader from './components/MainHeader';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getHomeFeed } from '../data/home-feed';
+import { getAllWriting } from '../data/writing';
+import { postKey, type WritingItem, type WritingSource } from '../lib/writing-item';
+import {
+  buildRecentEntries,
+  countBySource,
+  formatShortDate,
+  postsInRecentEntries,
+  selectFeatured,
+  selectTopicPosts,
+  truncateText,
+  type RecentEntry,
+} from '../lib/writing-selection';
 import { IntroRepository } from '../data/intro.repository';
-import { homePageMetadata } from '../lib/site-config';
+import { AUTHOR_NAME, AUTHOR_ROLE, homePageMetadata } from '../lib/site-config';
 import SiteFooter from './components/SiteFooter';
 
 export const metadata: Metadata = homePageMetadata;
 
-const EXCERPT_MAX = 200;
+const RECENT_SLOTS = 5;
+const EXCERPT_MAX = 140;
+const TOPIC_POSTS_PER_CARD = 3;
 
-function truncateExcerpt(text: string, max: number): string {
-  const t = text.trim();
-  if (t.length <= max) return t;
-  return `${t.slice(0, max).trim()}…`;
+const TOPIC_CARDS: { source: WritingSource; label: string; description: string; href: string }[] = [
+  { source: 'systems', label: 'Systems', description: 'System design notes', href: '/systems' },
+  { source: 'ops', label: 'Ops', description: 'Running and paying for infra', href: '/ops' },
+  { source: 'blog', label: 'Blog', description: 'Other notes', href: '/blog' },
+];
+
+function SourceLabel({ post }: { post: WritingItem }) {
+  return (
+    <span className={`home-post-source home-post-source--${post.source}`}>
+      {post.sourceLabel}
+    </span>
+  );
+}
+
+function RecentEntryItem({ entry }: { entry: RecentEntry }) {
+  if (entry.kind === 'series') {
+    const section = entry.parts[0];
+    const sameSection = entry.parts.every((p) => p.source === section.source);
+    return (
+      <li className="home-post-item home-series-item">
+        <div className="home-post-meta">
+          <span className="home-post-date">{formatShortDate(entry.date)}</span>
+          {sameSection ? <SourceLabel post={section} /> : null}
+          <span className="home-series-badge">
+            Series, {entry.parts.length} {entry.parts.length === 1 ? 'part' : 'parts'}
+          </span>
+        </div>
+        <p className="home-series-title">{entry.title}</p>
+        <ol className="home-series-parts">
+          {entry.parts.map((part) => (
+            <li key={postKey(part)}>
+              <Link href={part.href}>{part.title}</Link>
+            </li>
+          ))}
+        </ol>
+      </li>
+    );
+  }
+
+  const { post } = entry;
+  return (
+    <li className="home-post-item">
+      <div className="home-post-meta">
+        <span className="home-post-date">{formatShortDate(post.date)}</span>
+        <SourceLabel post={post} />
+      </div>
+      <Link href={post.href} className="home-post-link">
+        {post.title}
+      </Link>
+      {post.excerpt ? (
+        <p className="home-post-excerpt">{truncateText(post.excerpt, EXCERPT_MAX)}</p>
+      ) : null}
+    </li>
+  );
 }
 
 export default async function Home() {
   const intro = IntroRepository.getIntro();
-  const feed = await getHomeFeed(5);
+  const all = await getAllWriting();
+
+  const featured = selectFeatured(all);
+  const recent = buildRecentEntries(all, RECENT_SLOTS);
+
+  const shown = new Set<string>([
+    ...featured.map(postKey),
+    ...postsInRecentEntries(recent).map(postKey),
+  ]);
 
   return (
     <>
@@ -27,9 +98,10 @@ export default async function Home() {
         <div className="home-layout">
           <main className="home-page-main">
             <article>
-              <h1 className="home-title">
-                {intro?.title ?? 'My Portfolio'}
-              </h1>
+              <header className="home-heading">
+                <h1 className="home-title">{AUTHOR_NAME}</h1>
+                <p className="home-role">{AUTHOR_ROLE}</p>
+              </header>
               {intro?.intro && (
                 <div className="home-intro">
                   {intro.intro
@@ -41,46 +113,74 @@ export default async function Home() {
                 </div>
               )}
 
-              <div className="home-writing">
-                <h2 className="home-writing-title">Recent writing</h2>
-                <p className="home-writing-lede">
-                  Systems, ops, and blog notes (newest first).{' '}
-                  <Link href="/systems">All Systems</Link>
-                  {' · '}
-                  <Link href="/ops">All Ops</Link>
-                  {' · '}
-                  <Link href="/blog">All Blog</Link>
-                </p>
-
-                <ul className="home-posts">
-                  {feed.length === 0 ? (
-                    <li className="text-sm">No posts yet.</li>
-                  ) : (
-                    feed.map((post) => (
-                      <li key={`${post.source}-${post.slug}`} className="home-post-item">
-                        <div className="home-post-meta">
-                          <span className="home-post-date">
-                            {new Date(post.date).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'long',
-                              day: 'numeric',
-                            })}
-                          </span>
-                          <span className={`home-post-source home-post-source--${post.source}`}>
-                            {post.sourceLabel}
-                          </span>
-                        </div>
-                        <Link href={post.href} className="home-post-link">
+              {featured.length > 0 && (
+                <section className="home-section home-start" aria-labelledby="home-start-title">
+                  <h2 id="home-start-title" className="home-section-title">Start here</h2>
+                  <ol className="home-start-list">
+                    {featured.map((post) => (
+                      <li key={postKey(post)} className="home-start-item">
+                        <Link href={post.href} className="home-start-link">
                           {post.title}
                         </Link>
-                        {post.excerpt ? (
-                          <p className="home-post-excerpt">{truncateExcerpt(post.excerpt, EXCERPT_MAX)}</p>
-                        ) : null}
+                        <SourceLabel post={post} />
                       </li>
-                    ))
-                  )}
-                </ul>
-              </div>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              <section className="home-section home-writing" aria-labelledby="home-writing-title">
+                <div className="home-section-head">
+                  <h2 id="home-writing-title" className="home-writing-title">Recent writing</h2>
+                  <Link href="/archive" className="home-section-more">All writing</Link>
+                </div>
+
+                {recent.length === 0 ? (
+                  <p className="text-sm">No posts yet.</p>
+                ) : (
+                  <ul className="home-posts">
+                    {recent.map((entry) => (
+                      <RecentEntryItem
+                        key={entry.kind === 'series' ? `series-${entry.seriesId}` : postKey(entry.post)}
+                        entry={entry}
+                      />
+                    ))}
+                  </ul>
+                )}
+              </section>
+
+              <section className="home-section home-topics" aria-labelledby="home-topics-title">
+                <h2 id="home-topics-title" className="home-section-title">Browse by topic</h2>
+                <div className="home-topic-grid">
+                  {TOPIC_CARDS.map((card) => {
+                    const count = countBySource(all, card.source);
+                    const picks = selectTopicPosts(all, card.source, shown, TOPIC_POSTS_PER_CARD);
+                    return (
+                      <div key={card.source} className="home-topic-card">
+                        <div className="home-topic-head">
+                          <h3 className="home-topic-name">
+                            <Link href={card.href}>{card.label}</Link>
+                          </h3>
+                          <span className="home-topic-count">{count}</span>
+                        </div>
+                        <p className="home-topic-desc">{card.description}</p>
+                        {picks.length > 0 && (
+                          <ul className="home-topic-list">
+                            {picks.map((post) => (
+                              <li key={postKey(post)}>
+                                <Link href={post.href}>{post.title}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <Link href={card.href} className="home-topic-all">
+                          All {count}
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
             </article>
           </main>
         </div>

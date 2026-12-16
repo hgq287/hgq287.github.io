@@ -4,15 +4,15 @@ export default function SiteFooter() {
       <div className="site-footer-inner">
         <div className="home-links">
           <a href="https://stackoverflow.com/users/12345813/hgq287" target="_blank" rel="noopener noreferrer">
-            ↗ stackoverflow
+            stackoverflow
           </a>
           <span className="home-links-sep">/</span>
           <a href="https://github.com/hgq287" target="_blank" rel="noopener noreferrer">
-            ↗ github
+            github
           </a>
           <span className="home-links-sep">/</span>
           <a href="https://github.com/hgq287/hgq287.github.io" target="_blank" rel="noopener noreferrer">
-            ↗ view source
+            view source
           </a>
         </div>
         <div className="home-footer-second-row">

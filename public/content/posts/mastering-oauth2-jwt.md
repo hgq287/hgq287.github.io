@@ -9,6 +9,7 @@ tags:
   - JWT
   - Backend
   - Architecture
+featured: true
 ---
 
 This setup uses OAuth 2.0 with two kinds of tokens. Short-lived JWT access tokens, signed with RS256, are checked without touching the database. Opaque refresh tokens live in the database, so we can revoke them. API checks stay fast, and we can still end a session when we need to.

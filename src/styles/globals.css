@@ -233,6 +233,21 @@ body:has(.home-page) header.header-home:not(.header-no-hamburger) .header-home-m
   margin-bottom: 2rem;
 }
 
+.home-page .home-heading {
+  margin-bottom: 1.75rem;
+}
+
+.home-page .home-heading .home-title {
+  margin-bottom: 0.25rem;
+}
+
+.home-page .home-role {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #333;
+}
+
 .home-page .home-intro {
   font-size: 1rem;
   line-height: 1.7;
@@ -254,7 +269,7 @@ body:has(.home-page) header.header-home:not(.header-no-hamburger) .header-home-m
 }
 
 .home-page .home-writing-title {
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   margin: 0 0 0.5rem 0;
   color: #000;
@@ -312,17 +327,19 @@ body:has(.home-page) header.header-home:not(.header-no-hamburger) .header-home-m
 }
 
 .home-page .home-post-date {
-  color: #333;
+  color: #444;
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .home-page .home-post-source {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  padding: 0.125rem 0.5rem;
+  line-height: 1.4;
+  padding: 0.0625rem 0.5rem;
   border-radius: 4px;
-  background-color: #f0f0f0;
-  color: #333;
+  background-color: #eeeeee;
+  color: #222;
 }
 
 .home-page .home-post-source--ops {
@@ -331,7 +348,8 @@ body:has(.home-page) header.header-home:not(.header-no-hamburger) .header-home-m
 
 .home-page .home-post-link {
   display: block;
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 650;
   color: #000;
   text-decoration: none;
   line-height: 1.35;
@@ -348,6 +366,237 @@ body:has(.home-page) header.header-home:not(.header-no-hamburger) .header-home-m
   color: #333;
   margin: 0.4rem 0 0 0;
   line-height: 1.7;
+}
+
+/* Home sections: Start here, Recent writing, Browse by topic */
+.home-page .home-section {
+  margin-top: 3rem;
+}
+
+.home-page .home-section-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: #000;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.home-page .home-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.home-page .home-section-head .home-writing-title {
+  margin: 0;
+}
+
+.home-page .home-section-more,
+.home-page .home-topic-all {
+  font-size: 0.875rem;
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Start here */
+.home-page .home-start-list {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.home-page .home-start-item {
+  display: list-item;
+  line-height: 1.5;
+  padding-left: 0.25rem;
+}
+
+.home-page .home-start-item::marker {
+  color: #444;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-page .home-start-link {
+  font-weight: 600;
+  color: #000;
+}
+
+.home-page .home-start-item .home-post-source {
+  display: inline-block;
+  margin-left: 0.5rem;
+  vertical-align: baseline;
+}
+
+/* Series entry in Recent writing */
+.home-page .home-series-badge {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #444;
+}
+
+.home-page .home-series-title {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: #000;
+  line-height: 1.35;
+  margin: 0 0 0.4rem 0;
+}
+
+.home-page .home-series-parts {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #333;
+}
+
+.home-page .home-series-parts a {
+  color: #000;
+}
+
+/* Browse by topic */
+.home-page .home-topic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .home-page .home-topic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.home-page .home-topic-card {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #d0d0d0;
+  padding-top: 0.75rem;
+  min-width: 0;
+}
+
+.home-page .home-topic-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.home-page .home-topic-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #000;
+}
+
+.home-page .home-topic-count {
+  font-size: 0.875rem;
+  color: #333;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-page .home-topic-desc {
+  font-size: 0.875rem;
+  color: #333;
+  margin: 0.15rem 0 0.75rem 0;
+  line-height: 1.5;
+}
+
+.home-page .home-topic-list {
+  list-style: none;
+  margin: 0 0 0.9rem 0;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.home-page .home-topic-list a {
+  color: #000;
+}
+
+.home-page .home-topic-all {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Archive */
+.home-page .home-archive-lede {
+  font-size: 1rem;
+  color: #333;
+  margin: -1rem 0 2rem 0;
+  line-height: 1.7;
+}
+
+.home-page .home-archive-lede a {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.home-page .home-archive-year {
+  margin-bottom: 2rem;
+}
+
+.home-page .home-archive-year-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #000;
+  margin: 0 0 0.5rem 0;
+}
+
+.home-page .home-archive-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.home-page .home-archive-item {
+  display: grid;
+  grid-template-columns: 6.5rem 4.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #e8e8e8;
+  line-height: 1.45;
+}
+
+.home-page .home-archive-item:last-child {
+  border-bottom: none;
+}
+
+.home-page .home-archive-date {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.home-page .home-archive-item .home-post-source {
+  justify-self: start;
+}
+
+.home-page .home-archive-link {
+  color: #000;
+}
+
+@media (max-width: 560px) {
+  .home-page .home-archive-item {
+    grid-template-columns: auto auto;
+  }
+
+  .home-page .home-archive-link {
+    grid-column: 1 / -1;
+  }
 }
 
 .home-page footer,
@@ -891,4 +1140,67 @@ body:has(.blog-page) .blog-header-bar:not(.header-no-hamburger) .header-home-men
 .blog-page .blog-prose .code-block-copy:hover {
   background: #e9ecef;
   color: #212529;
+}
+
+/* Series box on article pages */
+.blog-page .series-nav {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: -0.5rem 0 2rem 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #333;
+}
+
+.blog-page .series-nav-kicker {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #444;
+}
+
+.blog-page .series-nav-title {
+  margin: 0.15rem 0 0.6rem 0;
+  font-weight: 600;
+  color: #000;
+}
+
+.blog-page .series-nav-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.blog-page .series-nav-list a {
+  color: #000;
+}
+
+.blog-page .series-nav-item [aria-current='page'] {
+  font-weight: 600;
+  color: #000;
+}
+
+.blog-page .series-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #e8e8e8;
+  font-size: 0.85rem;
+}
+
+.blog-page .series-nav-links a {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.blog-page .series-nav-next {
+  margin-left: auto;
+  text-align: right;
 }

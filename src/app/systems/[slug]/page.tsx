@@ -11,6 +11,8 @@ import BlogSidebar from '../../components/BlogSidebar';
 import PostMeta from '../../components/PostMeta';
 import SiteFooter from '../../components/SiteFooter';
 import { JsonLd } from '../../components/JsonLd';
+import SeriesNav from '../../components/SeriesNav';
+import { loadSeriesNavigation } from '../../../data/series-navigation';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -131,6 +133,8 @@ export default async function SystemsPostPage({ params }: PageProps) {
 
   const allMetadata = await SystemsRepository.getAllPostsMetadata();
 
+  const seriesNavigation = await loadSeriesNavigation('systems', currentPost.slug);
+
   const articleUrl = `${SITE_ORIGIN}/systems/${currentPost.slug}`;
   const articleJsonLd = buildArticleJsonLd({
     headline: currentPost.title,
@@ -166,6 +170,7 @@ export default async function SystemsPostPage({ params }: PageProps) {
             <div className="blog-article-meta">
               <PostMeta date={currentPost.date} tags={currentPost.tags} tagBasePath="/systems" />
             </div>
+            {seriesNavigation ? <SeriesNav navigation={seriesNavigation} /> : null}
             <div className="blog-prose">
               <ArticleMarkdown content={currentPost.content} />
             </div>

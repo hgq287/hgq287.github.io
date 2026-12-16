@@ -11,6 +11,8 @@ import BlogSidebar from './BlogSidebar';
 import PostMeta from './PostMeta';
 import SiteFooter from './SiteFooter';
 import TagFilterChip from './TagFilterChip';
+import SeriesNav from './SeriesNav';
+import { seriesNavigationWithinSection } from '../../lib/series-navigation';
 
 export default function TaggedSectionView({
   posts,
@@ -76,6 +78,12 @@ export default function TaggedSectionView({
     return null;
   }
 
+  const seriesNavigation = seriesNavigationWithinSection(
+    posts,
+    basePath.slice(1) as 'blog' | 'systems' | 'ops',
+    displayPost.slug
+  );
+
   const listTitle = sidebarTitle;
 
   return (
@@ -105,6 +113,7 @@ export default function TaggedSectionView({
             <div className="blog-article-meta">
               <PostMeta date={displayPost.date} tags={displayPost.tags} tagBasePath={basePath} />
             </div>
+            {seriesNavigation ? <SeriesNav navigation={seriesNavigation} /> : null}
             <div className="blog-prose">
               <ArticleMarkdown content={displayPost.content} />
             </div>

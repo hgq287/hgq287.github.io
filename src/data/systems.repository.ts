@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { Post, PostMetadata } from '../types/post.types';
+import { readOptionalPostFields } from '../lib/post-front-matter';
 
 const SYSTEMS_DIR = path.join(process.cwd(), 'public/content/systems');
 
@@ -23,6 +24,7 @@ export const SystemsRepository = {
             excerpt: data.excerpt || '',
             tags: data.tags || [],
             featured: data.featured === true,
+            ...readOptionalPostFields(data),
           } as PostMetadata;
         });
       list.sort((a, b) => (new Date(a.date) < new Date(b.date) ? 1 : -1));
@@ -45,6 +47,7 @@ export const SystemsRepository = {
       excerpt: data.excerpt || '',
       tags: data.tags || [],
       featured: data.featured === true,
+      ...readOptionalPostFields(data),
       content,
     } as Post;
   },

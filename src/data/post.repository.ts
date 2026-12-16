@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { Post, PostMetadata } from '../types/post.types';
+import { readOptionalPostFields } from '../lib/post-front-matter';
 
 const POSTS_DIR = path.join(process.cwd(), 'public/content/posts');
 
@@ -24,6 +25,7 @@ export const PostRepository = {
                 excerpt: data.excerpt || "",
                 tags: data.tags || [],
                 featured: data.featured === true,
+                ...readOptionalPostFields(data),
             } as PostMetadata;
         });
       
@@ -54,6 +56,7 @@ export const PostRepository = {
       excerpt: data.excerpt || "",
       tags: data.tags || [],
       featured: data.featured === true,
+      ...readOptionalPostFields(data),
       content: content,
     } as Post;
   },
