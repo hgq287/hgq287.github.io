@@ -11,6 +11,8 @@ tags:
   - Debugging
 ---
 
+[SnifLeaf](https://github.com/hgq287/SnifLeaf) is a free and open-source macOS app that captures HTTP and HTTPS traffic with mitmproxy and shows it in a native SwiftUI window.
+
 In the [previous post](/systems/snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui) I walked through how SnifLeaf moves captured traffic from mitmproxy to SwiftUI as JSON lines. The next question was simple: does that path work with real traffic, and does the output match what the Swift decoder expects?
 
 This post is about how I checked that, what worked, and what I learned by comparing the real output with the code.
