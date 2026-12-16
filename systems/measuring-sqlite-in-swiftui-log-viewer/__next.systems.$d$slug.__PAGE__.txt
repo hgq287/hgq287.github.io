@@ -1,0 +1,379 @@
+1:"$Sreact.fragment"
+3:I[66576,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
+4:I[8100,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
+b:I[87667,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
+d:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"OutletBoundary"]
+e:"$Sreact.suspense"
+10:I[13192,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"default"]
+59:I[60956,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/3c82362000d007a2.js"],"CodeBlockWithCopy"]
+2:T57e,{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SQLite in a SwiftUI log viewer: indexes, paging, and the queries behind SnifLeaf","description":"A log viewer is mostly a database problem. Looking at SnifLeaf's SQLite schema and query plans shows why the default sort is cheap, why sorting by host can't use its index, and where OFFSET paging and SELECT * do more work as the log grows.","datePublished":"2026-12-12T00:00:00.000Z","author":{"@type":"Person","@id":"https://hgq287.github.io/#person","name":"Hung Q. Truong"},"url":"https://hgq287.github.io/systems/measuring-sqlite-in-swiftui-log-viewer","mainEntityOfPage":{"@type":"WebPage","@id":"https://hgq287.github.io/systems/measuring-sqlite-in-swiftui-log-viewer"},"isPartOf":{"@type":"WebSite","@id":"https://hgq287.github.io/#website","name":"Hg's Portfolio","url":"https://hgq287.github.io"},"publisher":{"@type":"Organization","name":"Hg's Portfolio","url":"https://hgq287.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hgq287.github.io/"},{"@type":"ListItem","position":2,"name":"Systems","item":"https://hgq287.github.io/systems"},{"@type":"ListItem","position":3,"name":"SQLite in a SwiftUI log viewer: indexes, paging, and the queries behind SnifLeaf","item":"https://hgq287.github.io/systems/measuring-sqlite-in-swiftui-log-viewer"}]}]}0:{"buildId":"Whf6mdmj1S1cX2nNM_tO0","rsc":["$","$1","c",{"children":[["$","div",null,{"className":"blog-page","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"title":"SQLite in a SwiftUI log viewer: indexes, paging, and the queries behind SnifLeaf","headline":"A log viewer is mostly a database problem. Looking at SnifLeaf's SQLite schema and query plans shows why the default sort is cheap, why sorting by host can't use its index, and where OFFSET paging and SELECT * do more work as the log grows."}],["$","div",null,{"className":"blog-layout","children":[["$","$L4",null,{"allPostsMetadata":[{"slug":"snifleaf-verifying-real-capture-lessons","title":"Verifying real capture in SnifLeaf: what three HTTP requests showed","date":"2026-12-12T00:00:00.000Z","excerpt":"I ran mitmdump with SnifLeaf's addon by hand and sent three plain HTTP requests through it with curl. The JSON lines decoded cleanly, and reading the code next to the output turned up a few quiet ways a log can lose or change data.","tags":["SnifLeaf","macOS","mitmproxy","Testing","Debugging"],"featured":false},{"slug":"measuring-sqlite-in-swiftui-log-viewer","title":"SQLite in a SwiftUI log viewer: indexes, paging, and the queries behind SnifLeaf","date":"2026-12-12T00:00:00.000Z","excerpt":"A log viewer is mostly a database problem. Looking at SnifLeaf's SQLite schema and query plans shows why the default sort is cheap, why sorting by host can't use its index, and where OFFSET paging and SELECT * do more work as the log grows.","tags":["SnifLeaf","SQLite","GRDB","SwiftUI","Performance"],"featured":false},{"slug":"snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui","title":"Inside SnifLeaf's capture pipeline: from mitmproxy to SwiftUI over JSON lines","date":"2026-12-06T00:00:00.000Z","excerpt":"SnifLeaf doesn't write its own proxy. It runs mitmdump with a small Python addon, reads one JSON line per flow from stdout, and turns each line into a LogEntry. Here's how that path works, field by field.","tags":["SnifLeaf","macOS","SwiftUI","mitmproxy","Architecture"],"featured":false},{"slug":"snifleaf-architecture-design-decisions","title":"Inside SnifLeaf: the architecture and design decisions of a native macOS traffic inspector","date":"2026-12-06T00:00:00.000Z","excerpt":"How SnifLeaf is put together: four frameworks around a small domain, mitmproxy as a child process, GRDB for storage, and SQL that never contains text from the UI. The choices, the alternatives, and the trade-offs.","tags":["SnifLeaf","macOS","SwiftUI","Architecture","mitmproxy","SQLite"],"featured":false},{"slug":"tauri-rust-desktop-apps","title":"One desktop app on Mac and Windows: Tauri, Rust, and what I wouldn't do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I'd do differently, and the CI setup that ships to Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka isn't just a queue. It's a durable event log that lets many systems react, recover, and replay. A small TypeScript example, and what LinkedIn and Uber learned running it.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Running Next.js on a 2GB VPS: what broke in our CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Two Next.js apps on one small Vultr server: GitHub Actions, nginx, a GHCR 403 we couldn't fix, a stray IPv6 record, and a CSS bug from sharing one domain.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy buffers: the contracts that make edge AI ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, scheduling, and the real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"How I structure video AI on embedded chips: pipeline stages, bounded queues, which hardware runs what, and why memory bandwidth and heat usually limit you before the NPU does.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker basics: how it works and the commands I actually use","date":"2026-03-10T00:00:00.000Z","excerpt":"Containers vs virtual machines, the everyday Docker commands, networking, Compose, and a short checklist.","tags":["Docker","DevOps","Architecture"],"featured":false},{"slug":"ops-blueprint-universal-deployment-playbook","title":"A deployment playbook you can reuse across projects","date":"2025-12-16T00:00:00.000Z","excerpt":"How I ship web apps and APIs with Docker: repeatable builds, matching prod, handling secrets, rolling back, and what to do when something looks wrong.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false}],"activeSlug":"measuring-sqlite-in-swiftui-log-viewer","basePath":"/systems","sidebarTitle":"All Articles","variant":"desktop"}],"$L5","$L6"]}],"$L7"]}],["$L8"],"$L9"]}],"loading":null,"isPartial":false}
+5:["$","main",null,{"className":"blog-main","children":[["$","$L4",null,{"allPostsMetadata":[{"slug":"snifleaf-verifying-real-capture-lessons","title":"Verifying real capture in SnifLeaf: what three HTTP requests showed","date":"2026-12-12T00:00:00.000Z","excerpt":"I ran mitmdump with SnifLeaf's addon by hand and sent three plain HTTP requests through it with curl. The JSON lines decoded cleanly, and reading the code next to the output turned up a few quiet ways a log can lose or change data.","tags":["SnifLeaf","macOS","mitmproxy","Testing","Debugging"],"featured":false},{"slug":"measuring-sqlite-in-swiftui-log-viewer","title":"SQLite in a SwiftUI log viewer: indexes, paging, and the queries behind SnifLeaf","date":"2026-12-12T00:00:00.000Z","excerpt":"A log viewer is mostly a database problem. Looking at SnifLeaf's SQLite schema and query plans shows why the default sort is cheap, why sorting by host can't use its index, and where OFFSET paging and SELECT * do more work as the log grows.","tags":["SnifLeaf","SQLite","GRDB","SwiftUI","Performance"],"featured":false},{"slug":"snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui","title":"Inside SnifLeaf's capture pipeline: from mitmproxy to SwiftUI over JSON lines","date":"2026-12-06T00:00:00.000Z","excerpt":"SnifLeaf doesn't write its own proxy. It runs mitmdump with a small Python addon, reads one JSON line per flow from stdout, and turns each line into a LogEntry. Here's how that path works, field by field.","tags":["SnifLeaf","macOS","SwiftUI","mitmproxy","Architecture"],"featured":false},{"slug":"snifleaf-architecture-design-decisions","title":"Inside SnifLeaf: the architecture and design decisions of a native macOS traffic inspector","date":"2026-12-06T00:00:00.000Z","excerpt":"How SnifLeaf is put together: four frameworks around a small domain, mitmproxy as a child process, GRDB for storage, and SQL that never contains text from the UI. The choices, the alternatives, and the trade-offs.","tags":["SnifLeaf","macOS","SwiftUI","Architecture","mitmproxy","SQLite"],"featured":false},{"slug":"tauri-rust-desktop-apps","title":"One desktop app on Mac and Windows: Tauri, Rust, and what I wouldn't do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I'd do differently, and the CI setup that ships to Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka isn't just a queue. It's a durable event log that lets many systems react, recover, and replay. A small TypeScript example, and what LinkedIn and Uber learned running it.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Running Next.js on a 2GB VPS: what broke in our CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Two Next.js apps on one small Vultr server: GitHub Actions, nginx, a GHCR 403 we couldn't fix, a stray IPv6 record, and a CSS bug from sharing one domain.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy buffers: the contracts that make edge AI ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, scheduling, and the real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"How I structure video AI on embedded chips: pipeline stages, bounded queues, which hardware runs what, and why memory bandwidth and heat usually limit you before the NPU does.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker basics: how it works and the commands I actually use","date":"2026-03-10T00:00:00.000Z","excerpt":"Containers vs virtual machines, the everyday Docker commands, networking, Compose, and a short checklist.","tags":["Docker","DevOps","Architecture"],"featured":false},{"slug":"ops-blueprint-universal-deployment-playbook","title":"A deployment playbook you can reuse across projects","date":"2025-12-16T00:00:00.000Z","excerpt":"How I ship web apps and APIs with Docker: repeatable builds, matching prod, handling secrets, rolling back, and what to do when something looks wrong.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false}],"activeSlug":"measuring-sqlite-in-swiftui-log-viewer","basePath":"/systems","sidebarTitle":"All Articles","variant":"mobile"}],"$La"]}]
+c:T3a22,
+A log viewer looks simple: a table of rows that you can sort, search, filter, and scroll through. Under that table is a database doing most of the work. How it does that work decides whether the list feels instant or slow as the log grows.
+
+This post looks at the SQLite layer behind SnifLeaf, an open-source native macOS HTTP inspector written in SwiftUI. I read the schema and the queries the app builds with GRDB, and ran `EXPLAIN QUERY PLAN` on them to see how SQLite runs each one. The goal is a set of lessons you can apply to any paged list backed by SQLite.
+
+**Scope.** This post covers the SQLite layer only: schema, indexes, query shapes, and paging. It doesn't measure the UI or the capture path. For the app as a whole, see [Inside SnifLeaf: the architecture and design decisions](/systems/snifleaf-architecture-design-decisions).
+
+## Contents
+
+1. [The access pattern](#1-the-access-pattern)
+2. [The schema and its indexes](#2-the-schema-and-its-indexes)
+3. [How I read the plans](#3-how-i-read-the-plans)
+4. [Lesson 1: an index must match the collation](#4-lesson-1-an-index-must-match-the-collation)
+5. [Lesson 2: OFFSET vs keyset pagination](#5-lesson-2-offset-vs-keyset-pagination)
+6. [Lesson 3: wide rows and temporary sorts](#6-lesson-3-wide-rows-and-temporary-sorts)
+7. [Lesson 4: substring search and the cost of counting](#7-lesson-4-substring-search-and-the-cost-of-counting)
+8. [Lesson 5: aggregates, filters, and covering indexes](#8-lesson-5-aggregates-filters-and-covering-indexes)
+9. [Lesson 6: one transaction per row](#9-lesson-6-one-transaction-per-row)
+10. [Lesson 7: plan for file size](#10-lesson-7-plan-for-file-size)
+11. [Checklist](#11-checklist)
+
+## 1. The access pattern
+
+A log viewer has a few access patterns that repeat:
+
+- **A paged, sortable list.** The user sees the newest rows first, or sorts by host, method, status, latency, or size, and loads more as they scroll.
+- **Search.** A substring match across a few columns.
+- **Filters.** Chips for method and status class, and a host picked from a sidebar.
+- **Summaries.** A status bar with counts by status class and the average latency, and a list of the hosts with the most requests.
+- **A steady stream of inserts.** New rows arrive while the user reads.
+
+The rows are wide. A captured request stores headers and bodies, so one row can be several kilobytes. List queries read these rows, so row width affects sorting and paging.
+
+## 2. The schema and its indexes
+
+SnifLeaf stores everything in one table, `log_entries`, through GRDB:
+
+```sql
+CREATE TABLE log_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    timestamp DATETIME NOT NULL,
+    method TEXT NOT NULL,
+    url TEXT NOT NULL,
+    host TEXT NOT NULL,
+    path TEXT,
+    queryParams TEXT,
+    requestSize INTEGER NOT NULL,
+    responseSize INTEGER NOT NULL,
+    statusCode INTEGER NOT NULL,
+    latency DOUBLE NOT NULL,
+    request_headers TEXT,
+    response_headers TEXT,
+    request_body_content BLOB,
+    response_body_content BLOB,
+    traffic_category TEXT NOT NULL COLLATE NOCASE
+);
+```
+
+It adds a unique index on `(timestamp DESC, id DESC)` for the default order. It also adds one index each on url, host, path, method, statusCode, latency, queryParams, requestSize, and responseSize. Most of these columns are used for sorting, search, or filters. `queryParams` is the exception: no list query uses that index today.
+
+A page is loaded like this, with GRDB building the SQL:
+
+```swift
+let query = applyLogFilters(
+    to: LogEntry.all().order(orderings(for: sort)),
+    searchText: searchText, host: host, filter: filter
+)
+return try query.limit(limit, offset: offset).fetchAll(db)
+```
+
+The Live Logs list uses 50 rows per page. The sort column comes from a `LogSortKey` enum, and the text columns host, method, and path are compared with `COLLATE NOCASE`. The row id is always the last sort term, so rows with equal values keep a stable order between pages.
+
+## 3. How I read the plans
+
+I made a copy of a database created by the app, so the real file was never opened for writing. The copy has the app's table and all of its indexes. I added synthetic rows until it held 50,158, then ran `EXPLAIN QUERY PLAN` with the macOS `sqlite3` tool (SQLite 3.51.0) for each query shape the app builds.
+
+A plan tells you how SQLite finds and orders rows. It doesn't tell you how long that takes. So this post talks about what each plan does, not about timings. To know the real cost on your data, measure it at the sizes you expect.
+
+| Query | EXPLAIN QUERY PLAN |
+| :--- | :--- |
+| Default sort, with OFFSET | `SCAN log_entries USING INDEX idx_logEntries_timestamp_id` |
+| Default sort, keyset | `SEARCH log_entries USING INDEX idx_logEntries_timestamp_id (timestamp<?)` |
+| Host, method, or path sort (`NOCASE`) | `SCAN log_entries` and `USE TEMP B-TREE FOR ORDER BY` |
+| Host sort, with a `NOCASE` index added | `SCAN log_entries USING INDEX bench_host_nocase` |
+| Search, first page | `SCAN log_entries USING INDEX idx_logEntries_timestamp_id` |
+| Search, count | `SCAN log_entries` |
+| Filter chips, first page | `MULTI-INDEX OR` on `idx_log_entries_statusCode` and `USE TEMP B-TREE FOR ORDER BY` |
+| Status bar summary | `SCAN log_entries` |
+| Top hosts | `SCAN log_entries USING COVERING INDEX idx_log_entries_host` and `USE TEMP B-TREE FOR ORDER BY` |
+
+## 4. Lesson 1: an index must match the collation
+
+The default sort can use `idx_logEntries_timestamp_id`. SQLite walks that index in the order the query asks for, including the id tiebreaker, and stops after one page.
+
+The host sort behaves differently. The query is:
+
+```sql
+SELECT * FROM log_entries
+ORDER BY host COLLATE NOCASE ASC, id ASC
+LIMIT 50 OFFSET ?;
+```
+
+There is an index on `host`, but it was created with the default binary collation:
+
+```sql
+CREATE INDEX idx_log_entries_host ON log_entries (host);
+```
+
+A binary index orders "Zebra" before "apple", because upper case letters come first in ASCII. A `NOCASE` sort orders "apple" before "Zebra". The orders differ, so SQLite can't walk the binary index to answer a `NOCASE` sort. The plan shows it: `SCAN log_entries` and `USE TEMP B-TREE FOR ORDER BY`. SQLite reads every row and sorts them in a temporary structure. The method and path sorts have the same mismatch.
+
+The right index for this sort uses the same collation as the query, and includes the tiebreaker:
+
+```sql
+CREATE INDEX bench_host_nocase
+ON log_entries (host COLLATE NOCASE, id);
+```
+
+With that index added to the copy, the plan becomes `SCAN log_entries USING INDEX bench_host_nocase`, with no temporary B-tree.
+
+When you add an index for a sort, check that its collation matches the `ORDER BY`. Then confirm with `EXPLAIN QUERY PLAN`: if you see `USE TEMP B-TREE FOR ORDER BY`, the index is not serving the sort.
+
+## 5. Lesson 2: OFFSET vs keyset pagination
+
+OFFSET paging asks SQLite to skip rows:
+
+```sql
+SELECT * FROM log_entries
+ORDER BY timestamp DESC, id DESC
+LIMIT 50 OFFSET 45000;
+```
+
+With the default sort, SQLite walks the index past the skipped entries before it returns 50. The work grows with the offset. SnifLeaf pages this way today, tracking how many rows it has loaded.
+
+With keyset pagination, you remember the last row of the previous page and ask for the rows after it:
+
+```sql
+SELECT * FROM log_entries
+WHERE (timestamp, id) < (?, ?)
+ORDER BY timestamp DESC, id DESC
+LIMIT 50;
+```
+
+The plan is a `SEARCH` that jumps straight to the right place in the index.
+
+```swift
+// OFFSET: page number decides the start
+query.limit(50, offset: page * 50)
+// Keyset: the last row of the previous page decides the start
+LogEntry
+    .filter(sql: "(timestamp, id) < (?, ?)", arguments: [lastTimestamp, lastID])
+    .order(Column("timestamp").desc, Column("id").desc)
+    .limit(50)
+```
+
+Keyset has a second benefit for a live list. When new rows are inserted at the top while the user scrolls, every row moves down. With OFFSET, the next page starts one row too early and can repeat a row. SnifLeaf handles that by skipping ids it already shows. With keyset, the next page starts after a specific row, so inserts above don't shift it.
+
+The trade-off is that keyset can't jump to an arbitrary page number, and it needs the sort key of the last row. For infinite scrolling, that is rarely a problem.
+
+## 6. Lesson 3: wide rows and temporary sorts
+
+The host sort uses `SELECT *`, so it reads full rows, including headers and bodies. When SQLite builds a temporary B-tree to sort, wide rows may make that sort heavier. I didn't measure this, so treat it as a reason to test, not a result.
+
+Selecting only the columns a list row needs doesn't remove the sort. It may make the sort lighter, but I didn't measure that either:
+
+```sql
+SELECT id, timestamp, method, url, host, path, queryParams,
+       requestSize, responseSize, statusCode, latency, traffic_category
+FROM log_entries
+ORDER BY host COLLATE NOCASE ASC, id ASC
+LIMIT 50 OFFSET ?;
+```
+
+```swift
+// Load only what the list shows. Fetch bodies when the detail view opens.
+let rows = try LogEntry
+    .select(listColumns)
+    .order(Column("host").collating(.nocase), Column("id"))
+    .limit(50, offset: offset)
+    .fetchAll(db)
+```
+
+There are two ways to keep bodies out of list queries. One is to select only list columns, as above. The other is to store bodies in a separate table, keyed by the log id, and load them only for the detail view. Either way, list queries stay small. Fixing the collation, as in lesson 1, removes the temporary sort entirely, which is the better fix when it applies.
+
+## 7. Lesson 4: substring search and the cost of counting
+
+Search matches a substring in four columns:
+
+```sql
+SELECT * FROM log_entries
+WHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?)
+ORDER BY timestamp DESC, id DESC
+LIMIT 50 OFFSET 0;
+```
+
+A leading `%` means no index can help with the match itself. Still, the first page can be quick. The plan walks the timestamp index from newest to oldest, so SQLite can stop as soon as it has 50 matches. With a common term, that happens early. With a rare term, SQLite may walk most of the index before it finds 50 matches, or before it learns there are none.
+
+The count can't stop early, because it must look at every row:
+
+```sql
+SELECT COUNT(*) FROM log_entries
+WHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?);
+```
+
+The plan is `SCAN log_entries`.
+
+For a list UI, the lesson is to treat the count as optional. Show "50+" or load the count in the background, and don't block the first page on it. Full-text search with FTS5 is the usual next step when substring search on large tables becomes common.
+
+## 8. Lesson 5: aggregates, filters, and covering indexes
+
+The status bar summary computes totals in one query:
+
+```sql
+SELECT
+    COUNT(*) AS total,
+    COALESCE(SUM(statusCode BETWEEN 200 AND 299), 0) AS success,
+    COALESCE(SUM(statusCode BETWEEN 300 AND 399), 0) AS redirect,
+    COALESCE(SUM(statusCode BETWEEN 400 AND 499), 0) AS clientError,
+    COALESCE(SUM(statusCode BETWEEN 500 AND 599), 0) AS serverError,
+    COALESCE(AVG(latency), 0) AS averageLatency
+FROM log_entries;
+```
+
+The plan is `SCAN log_entries`. It reads every row, but it doesn't load bodies into Swift, and the work grows with the table. If a summary refreshes often, one option is to refresh it less often.
+
+The top hosts query groups by host:
+
+```sql
+SELECT host, COUNT(*) AS count
+FROM log_entries
+WHERE host IS NOT NULL AND host != ''
+GROUP BY host
+ORDER BY count DESC, host ASC
+LIMIT ?;
+```
+
+Its plan uses a covering index: `SCAN log_entries USING COVERING INDEX idx_log_entries_host`. SQLite reads only the index, not the table rows with their bodies. A covering index is a good fit for aggregates over one or two small columns.
+
+The filter chips combine method and status conditions:
+
+```sql
+SELECT * FROM log_entries
+WHERE (UPPER("method") IN (?, ?))
+  AND (("statusCode" >= ? AND "statusCode" < ?)
+    OR ("statusCode" >= ? AND "statusCode" < ?))
+ORDER BY timestamp DESC, id DESC
+LIMIT 50 OFFSET 0;
+```
+
+SQLite uses the statusCode index to find rows in the 4xx and 5xx ranges, then sorts them by time in a temporary B-tree. For very large tables, an index that combines the filter column with the sort order, such as `(statusCode, timestamp DESC, id DESC)`, is worth testing.
+
+## 9. Lesson 6: one transaction per row
+
+Each write in its own transaction has to make the change durable on its own. Doing that once per row is more work than doing it once per batch.
+
+In SnifLeaf, `LogProcessor` stores each entry through `CategorizeAndStoreLogUseCase`, which calls `append`. That ends in `insertLogEntryAsync`, which runs one `dbPool.write` per row. The repository also has `appendBatch`, but it loops and calls `append` for each log, and nothing in the app calls it. So the buffer in `MitmProcessManager` groups entries for handoff, but each row is still its own transaction.
+
+```swift
+// One transaction per row
+for log in batch {
+    try await dbPool.write { db in try log.insert(db) }
+}
+
+// One transaction for the whole batch
+try await dbPool.write { db in
+    for log in batch { try log.insert(db) }
+}
+```
+
+For a log viewer that already buffers incoming records, the buffer is a natural batch. Writing each flush as one transaction uses that buffer well.
+
+## 10. Lesson 7: plan for file size
+
+Rows with headers and bodies take space, and indexes add more. As the log grows, the file grows with it.
+
+For a log viewer, file size is also a design question. Options include a retention rule that deletes rows older than a chosen age, a size cap, storing bodies separately so they can be removed on their own, and compressing large bodies. SnifLeaf's data layer has `deleteOldLogs(before:)`, which deletes rows older than a date, but nothing calls it yet. It's the kind of hook a retention setting needs.
+
+## 11. Checklist
+
+- Run `EXPLAIN QUERY PLAN` on every list query, with sorting and filters applied.
+- If you see `USE TEMP B-TREE FOR ORDER BY`, check whether an index can serve the sort.
+- Match the index collation to the `ORDER BY` collation. A `NOCASE` sort needs a `NOCASE` index.
+- Include the tiebreaker column, such as `id`, in the index used for paging.
+- Consider keyset pagination for long lists, especially when new rows arrive at the top.
+- Keep large columns, such as bodies, out of list queries. Select list columns only, or store bodies in a separate table.
+- Treat `COUNT(*)` with substring search as optional, and don't block the first page on it.
+- Use covering indexes for aggregates over small columns.
+- Write buffered records in one transaction per batch.
+- Plan for file size: retention, caps, or separate body storage.
+- Measure at realistic sizes. A plan tells you how a query runs, not how long it takes.
+
+None of the changes above is measured yet at real sizes. If you try them, check the plan first, then time the query on data the size you expect.
+6:["$","$Lb",null,{"content":"$c"}]
+7:["$","footer",null,{"children":["$","div",null,{"className":"site-footer-inner","children":[["$","div",null,{"className":"home-links","children":[["$","a",null,{"href":"https://stackoverflow.com/users/12345813/hgq287","target":"_blank","rel":"noopener noreferrer","children":"↗ stackoverflow"}],["$","span",null,{"className":"home-links-sep","children":"/"}],["$","a",null,{"href":"https://github.com/hgq287","target":"_blank","rel":"noopener noreferrer","children":"↗ github"}],["$","span",null,{"className":"home-links-sep","children":"/"}],["$","a",null,{"href":"https://github.com/hgq287/hgq287.github.io","target":"_blank","rel":"noopener noreferrer","children":"↗ view source"}]]}],["$","div",null,{"className":"home-footer-second-row","children":["$","span",null,{"className":"home-footer-copy","children":["© ",2026," MIT Licensed"]}]}]]}]}]
+8:["$","script","script-0",{"src":"/_next/static/chunks/3c82362000d007a2.js","async":true}]
+9:["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]
+a:["$","article",null,{"children":[["$","h1",null,{"className":"blog-article-title","children":"SQLite in a SwiftUI log viewer: indexes, paging, and the queries behind SnifLeaf"}],["$","div",null,{"className":"blog-article-meta","children":["$","$L10",null,{"date":"2026-12-12T00:00:00.000Z","tags":"$5:props:children:0:props:allPostsMetadata:1:tags","tagBasePath":"/systems"}]}],["$","div",null,{"className":"blog-prose","children":["$","div",null,{"className":"prose prose-neutral dark:prose-invert max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-strong:font-semibold prose-li:mb-1.5 prose-a:text-accent-fg prose-a:no-underline hover:prose-a:underline prose-text-foreground","children":[["$","p","p-0",{"children":"A log viewer looks simple: a table of rows that you can sort, search, filter, and scroll through. Under that table is a database doing most of the work. How it does that work decides whether the list feels instant or slow as the log grows."}],"\n",["$","p","p-1",{"children":["This post looks at the SQLite layer behind SnifLeaf, an open-source native macOS HTTP inspector written in SwiftUI. I read the schema and the queries the app builds with GRDB, and ran ",["$","code","code-0",{"children":"EXPLAIN QUERY PLAN"}]," on them to see how SQLite runs each one. The goal is a set of lessons you can apply to any paged list backed by SQLite."]}],"\n",["$","p","p-2",{"children":[["$","strong","strong-0",{"children":"Scope."}]," This post covers the SQLite layer only: schema, indexes, query shapes, and paging. It doesn't measure the UI or the capture path. For the app as a whole, see ",["$","a","a-0",{"href":"/systems/snifleaf-architecture-design-decisions","children":"Inside SnifLeaf: the architecture and design decisions"}],"."]}],"\n",["$","h2","h2-0",{"id":"contents","className":"pt-20 -mt-20","children":"Contents"}],"\n",["$","ol","ol-0",{"children":["\n",["$","li","li-0",{"children":["$","a","a-0",{"href":"#1-the-access-pattern","children":"The access pattern"}]}],"\n",["$","li","li-1",{"children":["$","a","a-0",{"href":"#2-the-schema-and-its-indexes","children":"The schema and its indexes"}]}],"\n",["$","li","li-2",{"children":["$","a","a-0",{"href":"#3-how-i-read-the-plans","children":"How I read the plans"}]}],"\n",["$","li","li-3",{"children":["$","a","a-0",{"href":"#4-lesson-1-an-index-must-match-the-collation","children":"Lesson 1: an index must match the collation"}]}],"\n",["$","li","li-4",{"children":["$","a","a-0",{"href":"#5-lesson-2-offset-vs-keyset-pagination","children":"Lesson 2: OFFSET vs keyset pagination"}]}],"\n",["$","li","li-5",{"children":["$","a","a-0",{"href":"#6-lesson-3-wide-rows-and-temporary-sorts","children":"Lesson 3: wide rows and temporary sorts"}]}],"\n",["$","li","li-6",{"children":["$","a","a-0",{"href":"#7-lesson-4-substring-search-and-the-cost-of-counting","children":"Lesson 4: substring search and the cost of counting"}]}],"\n",["$","li","li-7",{"children":["$","a","a-0",{"href":"#8-lesson-5-aggregates-filters-and-covering-indexes","children":"Lesson 5: aggregates, filters, and covering indexes"}]}],"\n",["$","li","li-8",{"children":["$","a","a-0",{"href":"#9-lesson-6-one-transaction-per-row","children":"Lesson 6: one transaction per row"}]}],"\n",["$","li","li-9",{"children":["$","a","a-0",{"href":"#10-lesson-7-plan-for-file-size","children":"Lesson 7: plan for file size"}]}],"\n",["$","li","li-10",{"children":["$","a","a-0",{"href":"#11-checklist","children":"Checklist"}]}],"\n"]}],"\n",["$","h2","h2-1",{"id":"1-the-access-pattern","className":"pt-20 -mt-20","children":"1. The access pattern"}],"\n",["$","p","p-3",{"children":"A log viewer has a few access patterns that repeat:"}],"\n",["$","ul","ul-0",{"children":["\n",["$","li","li-0",{"children":[["$","strong","strong-0",{"children":"A paged, sortable list."}]," The user sees the newest rows first, or sorts by host, method, status, latency, or size, and loads more as they scroll."]}],"\n","$L11","\n","$L12","\n","$L13","\n","$L14","\n"]}],"\n","$L15","\n","$L16","\n","$L17","\n","$L18","\n","$L19","\n","$L1a","\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48","\n","$L49","\n","$L4a","\n","$L4b","\n","$L4c","\n","$L4d","\n","$L4e","\n","$L4f","\n","$L50","\n","$L51","\n","$L52","\n","$L53","\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58"]}]}]]}]
+f:null
+11:["$","li","li-1",{"children":[["$","strong","strong-0",{"children":"Search."}]," A substring match across a few columns."]}]
+12:["$","li","li-2",{"children":[["$","strong","strong-0",{"children":"Filters."}]," Chips for method and status class, and a host picked from a sidebar."]}]
+13:["$","li","li-3",{"children":[["$","strong","strong-0",{"children":"Summaries."}]," A status bar with counts by status class and the average latency, and a list of the hosts with the most requests."]}]
+14:["$","li","li-4",{"children":[["$","strong","strong-0",{"children":"A steady stream of inserts."}]," New rows arrive while the user reads."]}]
+15:["$","p","p-4",{"children":"The rows are wide. A captured request stores headers and bodies, so one row can be several kilobytes. List queries read these rows, so row width affects sorting and paging."}]
+16:["$","h2","h2-2",{"id":"2-the-schema-and-its-indexes","className":"pt-20 -mt-20","children":"2. The schema and its indexes"}]
+17:["$","p","p-5",{"children":["SnifLeaf stores everything in one table, ",["$","code","code-0",{"children":"log_entries"}],", through GRDB:"]}]
+18:["$","$L59","pre-0",{"code":"CREATE TABLE log_entries (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    timestamp DATETIME NOT NULL,\n    method TEXT NOT NULL,\n    url TEXT NOT NULL,\n    host TEXT NOT NULL,\n    path TEXT,\n    queryParams TEXT,\n    requestSize INTEGER NOT NULL,\n    responseSize INTEGER NOT NULL,\n    statusCode INTEGER NOT NULL,\n    latency DOUBLE NOT NULL,\n    request_headers TEXT,\n    response_headers TEXT,\n    request_body_content BLOB,\n    response_body_content BLOB,\n    traffic_category TEXT NOT NULL COLLATE NOCASE\n);\n","children":["$","code","code-0",{"className":"language-sql","children":"CREATE TABLE log_entries (\n    id INTEGER PRIMARY KEY AUTOINCREMENT,\n    timestamp DATETIME NOT NULL,\n    method TEXT NOT NULL,\n    url TEXT NOT NULL,\n    host TEXT NOT NULL,\n    path TEXT,\n    queryParams TEXT,\n    requestSize INTEGER NOT NULL,\n    responseSize INTEGER NOT NULL,\n    statusCode INTEGER NOT NULL,\n    latency DOUBLE NOT NULL,\n    request_headers TEXT,\n    response_headers TEXT,\n    request_body_content BLOB,\n    response_body_content BLOB,\n    traffic_category TEXT NOT NULL COLLATE NOCASE\n);\n"}]}]
+19:["$","p","p-6",{"children":["It adds a unique index on ",["$","code","code-0",{"children":"(timestamp DESC, id DESC)"}]," for the default order. It also adds one index each on url, host, path, method, statusCode, latency, queryParams, requestSize, and responseSize. Most of these columns are used for sorting, search, or filters. ",["$","code","code-1",{"children":"queryParams"}]," is the exception: no list query uses that index today."]}]
+1a:["$","p","p-7",{"children":"A page is loaded like this, with GRDB building the SQL:"}]
+1b:["$","$L59","pre-1",{"code":"let query = applyLogFilters(\n    to: LogEntry.all().order(orderings(for: sort)),\n    searchText: searchText, host: host, filter: filter\n)\nreturn try query.limit(limit, offset: offset).fetchAll(db)\n","children":["$","code","code-0",{"className":"language-swift","children":"let query = applyLogFilters(\n    to: LogEntry.all().order(orderings(for: sort)),\n    searchText: searchText, host: host, filter: filter\n)\nreturn try query.limit(limit, offset: offset).fetchAll(db)\n"}]}]
+1c:["$","p","p-8",{"children":["The Live Logs list uses 50 rows per page. The sort column comes from a ",["$","code","code-0",{"children":"LogSortKey"}]," enum, and the text columns host, method, and path are compared with ",["$","code","code-1",{"children":"COLLATE NOCASE"}],". The row id is always the last sort term, so rows with equal values keep a stable order between pages."]}]
+1d:["$","h2","h2-3",{"id":"3-how-i-read-the-plans","className":"pt-20 -mt-20","children":"3. How I read the plans"}]
+1e:["$","p","p-9",{"children":["I made a copy of a database created by the app, so the real file was never opened for writing. The copy has the app's table and all of its indexes. I added synthetic rows until it held 50,158, then ran ",["$","code","code-0",{"children":"EXPLAIN QUERY PLAN"}]," with the macOS ",["$","code","code-1",{"children":"sqlite3"}]," tool (SQLite 3.51.0) for each query shape the app builds."]}]
+1f:["$","p","p-10",{"children":"A plan tells you how SQLite finds and orders rows. It doesn't tell you how long that takes. So this post talks about what each plan does, not about timings. To know the real cost on your data, measure it at the sizes you expect."}]
+20:["$","table","table-0",{"children":[["$","thead","thead-0",{"children":["$","tr","tr-0",{"children":[["$","th","th-0",{"style":{"textAlign":"left"},"children":"Query"}],["$","th","th-1",{"style":{"textAlign":"left"},"children":"EXPLAIN QUERY PLAN"}]]}]}],["$","tbody","tbody-0",{"children":[["$","tr","tr-0",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":"Default sort, with OFFSET"}],["$","td","td-1",{"style":{"textAlign":"left"},"children":["$","code","code-0",{"children":"SCAN log_entries USING INDEX idx_logEntries_timestamp_id"}]}]]}],["$","tr","tr-1",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":"Default sort, keyset"}],["$","td","td-1",{"style":{"textAlign":"left"},"children":["$","code","code-0",{"children":"SEARCH log_entries USING INDEX idx_logEntries_timestamp_id (timestamp<?)"}]}]]}],["$","tr","tr-2",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":["Host, method, or path sort (",["$","code","code-0",{"children":"NOCASE"}],")"]}],["$","td","td-1",{"style":{"textAlign":"left"},"children":[["$","code","code-0",{"children":"SCAN log_entries"}]," and ",["$","code","code-1",{"children":"USE TEMP B-TREE FOR ORDER BY"}]]}]]}],["$","tr","tr-3",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":["Host sort, with a ",["$","code","code-0",{"children":"NOCASE"}]," index added"]}],["$","td","td-1",{"style":{"textAlign":"left"},"children":["$","code","code-0",{"children":"SCAN log_entries USING INDEX bench_host_nocase"}]}]]}],["$","tr","tr-4",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":"Search, first page"}],["$","td","td-1",{"style":{"textAlign":"left"},"children":["$","code","code-0",{"children":"SCAN log_entries USING INDEX idx_logEntries_timestamp_id"}]}]]}],["$","tr","tr-5",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":"Search, count"}],["$","td","td-1",{"style":{"textAlign":"left"},"children":["$","code","code-0",{"children":"SCAN log_entries"}]}]]}],["$","tr","tr-6",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":"Filter chips, first page"}],["$","td","td-1",{"style":{"textAlign":"left"},"children":[["$","code","code-0",{"children":"MULTI-INDEX OR"}]," on ",["$","code","code-1",{"children":"idx_log_entries_statusCode"}]," and ",["$","code","code-2",{"children":"USE TEMP B-TREE FOR ORDER BY"}]]}]]}],["$","tr","tr-7",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":"Status bar summary"}],["$","td","td-1",{"style":{"textAlign":"left"},"children":["$","code","code-0",{"children":"SCAN log_entries"}]}]]}],["$","tr","tr-8",{"children":[["$","td","td-0",{"style":{"textAlign":"left"},"children":"Top hosts"}],["$","td","td-1",{"style":{"textAlign":"left"},"children":[["$","code","code-0",{"children":"SCAN log_entries USING COVERING INDEX idx_log_entries_host"}]," and ",["$","code","code-1",{"children":"USE TEMP B-TREE FOR ORDER BY"}]]}]]}]]}]]}]
+21:["$","h2","h2-4",{"id":"4-lesson-1-an-index-must-match-the-collation","className":"pt-20 -mt-20","children":"4. Lesson 1: an index must match the collation"}]
+22:["$","p","p-11",{"children":["The default sort can use ",["$","code","code-0",{"children":"idx_logEntries_timestamp_id"}],". SQLite walks that index in the order the query asks for, including the id tiebreaker, and stops after one page."]}]
+23:["$","p","p-12",{"children":"The host sort behaves differently. The query is:"}]
+24:["$","$L59","pre-2",{"code":"SELECT * FROM log_entries\nORDER BY host COLLATE NOCASE ASC, id ASC\nLIMIT 50 OFFSET ?;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT * FROM log_entries\nORDER BY host COLLATE NOCASE ASC, id ASC\nLIMIT 50 OFFSET ?;\n"}]}]
+25:["$","p","p-13",{"children":["There is an index on ",["$","code","code-0",{"children":"host"}],", but it was created with the default binary collation:"]}]
+26:["$","$L59","pre-3",{"code":"CREATE INDEX idx_log_entries_host ON log_entries (host);\n","children":["$","code","code-0",{"className":"language-sql","children":"CREATE INDEX idx_log_entries_host ON log_entries (host);\n"}]}]
+27:["$","p","p-14",{"children":["A binary index orders \"Zebra\" before \"apple\", because upper case letters come first in ASCII. A ",["$","code","code-0",{"children":"NOCASE"}]," sort orders \"apple\" before \"Zebra\". The orders differ, so SQLite can't walk the binary index to answer a ",["$","code","code-1",{"children":"NOCASE"}]," sort. The plan shows it: ",["$","code","code-2",{"children":"SCAN log_entries"}]," and ",["$","code","code-3",{"children":"USE TEMP B-TREE FOR ORDER BY"}],". SQLite reads every row and sorts them in a temporary structure. The method and path sorts have the same mismatch."]}]
+28:["$","p","p-15",{"children":"The right index for this sort uses the same collation as the query, and includes the tiebreaker:"}]
+29:["$","$L59","pre-4",{"code":"CREATE INDEX bench_host_nocase\nON log_entries (host COLLATE NOCASE, id);\n","children":["$","code","code-0",{"className":"language-sql","children":"CREATE INDEX bench_host_nocase\nON log_entries (host COLLATE NOCASE, id);\n"}]}]
+2a:["$","p","p-16",{"children":["With that index added to the copy, the plan becomes ",["$","code","code-0",{"children":"SCAN log_entries USING INDEX bench_host_nocase"}],", with no temporary B-tree."]}]
+2b:["$","p","p-17",{"children":["When you add an index for a sort, check that its collation matches the ",["$","code","code-0",{"children":"ORDER BY"}],". Then confirm with ",["$","code","code-1",{"children":"EXPLAIN QUERY PLAN"}],": if you see ",["$","code","code-2",{"children":"USE TEMP B-TREE FOR ORDER BY"}],", the index is not serving the sort."]}]
+2c:["$","h2","h2-5",{"id":"5-lesson-2-offset-vs-keyset-pagination","className":"pt-20 -mt-20","children":"5. Lesson 2: OFFSET vs keyset pagination"}]
+2d:["$","p","p-18",{"children":"OFFSET paging asks SQLite to skip rows:"}]
+2e:["$","$L59","pre-5",{"code":"SELECT * FROM log_entries\nORDER BY timestamp DESC, id DESC\nLIMIT 50 OFFSET 45000;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT * FROM log_entries\nORDER BY timestamp DESC, id DESC\nLIMIT 50 OFFSET 45000;\n"}]}]
+2f:["$","p","p-19",{"children":"With the default sort, SQLite walks the index past the skipped entries before it returns 50. The work grows with the offset. SnifLeaf pages this way today, tracking how many rows it has loaded."}]
+30:["$","p","p-20",{"children":"With keyset pagination, you remember the last row of the previous page and ask for the rows after it:"}]
+31:["$","$L59","pre-6",{"code":"SELECT * FROM log_entries\nWHERE (timestamp, id) < (?, ?)\nORDER BY timestamp DESC, id DESC\nLIMIT 50;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT * FROM log_entries\nWHERE (timestamp, id) < (?, ?)\nORDER BY timestamp DESC, id DESC\nLIMIT 50;\n"}]}]
+32:["$","p","p-21",{"children":["The plan is a ",["$","code","code-0",{"children":"SEARCH"}]," that jumps straight to the right place in the index."]}]
+33:["$","$L59","pre-7",{"code":"// OFFSET: page number decides the start\nquery.limit(50, offset: page * 50)\n// Keyset: the last row of the previous page decides the start\nLogEntry\n    .filter(sql: \"(timestamp, id) < (?, ?)\", arguments: [lastTimestamp, lastID])\n    .order(Column(\"timestamp\").desc, Column(\"id\").desc)\n    .limit(50)\n","children":["$","code","code-0",{"className":"language-swift","children":"// OFFSET: page number decides the start\nquery.limit(50, offset: page * 50)\n// Keyset: the last row of the previous page decides the start\nLogEntry\n    .filter(sql: \"(timestamp, id) < (?, ?)\", arguments: [lastTimestamp, lastID])\n    .order(Column(\"timestamp\").desc, Column(\"id\").desc)\n    .limit(50)\n"}]}]
+34:["$","p","p-22",{"children":"Keyset has a second benefit for a live list. When new rows are inserted at the top while the user scrolls, every row moves down. With OFFSET, the next page starts one row too early and can repeat a row. SnifLeaf handles that by skipping ids it already shows. With keyset, the next page starts after a specific row, so inserts above don't shift it."}]
+35:["$","p","p-23",{"children":"The trade-off is that keyset can't jump to an arbitrary page number, and it needs the sort key of the last row. For infinite scrolling, that is rarely a problem."}]
+36:["$","h2","h2-6",{"id":"6-lesson-3-wide-rows-and-temporary-sorts","className":"pt-20 -mt-20","children":"6. Lesson 3: wide rows and temporary sorts"}]
+37:["$","p","p-24",{"children":["The host sort uses ",["$","code","code-0",{"children":"SELECT *"}],", so it reads full rows, including headers and bodies. When SQLite builds a temporary B-tree to sort, wide rows may make that sort heavier. I didn't measure this, so treat it as a reason to test, not a result."]}]
+38:["$","p","p-25",{"children":"Selecting only the columns a list row needs doesn't remove the sort. It may make the sort lighter, but I didn't measure that either:"}]
+39:["$","$L59","pre-8",{"code":"SELECT id, timestamp, method, url, host, path, queryParams,\n       requestSize, responseSize, statusCode, latency, traffic_category\nFROM log_entries\nORDER BY host COLLATE NOCASE ASC, id ASC\nLIMIT 50 OFFSET ?;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT id, timestamp, method, url, host, path, queryParams,\n       requestSize, responseSize, statusCode, latency, traffic_category\nFROM log_entries\nORDER BY host COLLATE NOCASE ASC, id ASC\nLIMIT 50 OFFSET ?;\n"}]}]
+3a:["$","$L59","pre-9",{"code":"// Load only what the list shows. Fetch bodies when the detail view opens.\nlet rows = try LogEntry\n    .select(listColumns)\n    .order(Column(\"host\").collating(.nocase), Column(\"id\"))\n    .limit(50, offset: offset)\n    .fetchAll(db)\n","children":["$","code","code-0",{"className":"language-swift","children":"// Load only what the list shows. Fetch bodies when the detail view opens.\nlet rows = try LogEntry\n    .select(listColumns)\n    .order(Column(\"host\").collating(.nocase), Column(\"id\"))\n    .limit(50, offset: offset)\n    .fetchAll(db)\n"}]}]
+3b:["$","p","p-26",{"children":"There are two ways to keep bodies out of list queries. One is to select only list columns, as above. The other is to store bodies in a separate table, keyed by the log id, and load them only for the detail view. Either way, list queries stay small. Fixing the collation, as in lesson 1, removes the temporary sort entirely, which is the better fix when it applies."}]
+3c:["$","h2","h2-7",{"id":"7-lesson-4-substring-search-and-the-cost-of-counting","className":"pt-20 -mt-20","children":"7. Lesson 4: substring search and the cost of counting"}]
+3d:["$","p","p-27",{"children":"Search matches a substring in four columns:"}]
+3e:["$","$L59","pre-10",{"code":"SELECT * FROM log_entries\nWHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?)\nORDER BY timestamp DESC, id DESC\nLIMIT 50 OFFSET 0;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT * FROM log_entries\nWHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?)\nORDER BY timestamp DESC, id DESC\nLIMIT 50 OFFSET 0;\n"}]}]
+3f:["$","p","p-28",{"children":["A leading ",["$","code","code-0",{"children":"%"}]," means no index can help with the match itself. Still, the first page can be quick. The plan walks the timestamp index from newest to oldest, so SQLite can stop as soon as it has 50 matches. With a common term, that happens early. With a rare term, SQLite may walk most of the index before it finds 50 matches, or before it learns there are none."]}]
+40:["$","p","p-29",{"children":"The count can't stop early, because it must look at every row:"}]
+41:["$","$L59","pre-11",{"code":"SELECT COUNT(*) FROM log_entries\nWHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?);\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT COUNT(*) FROM log_entries\nWHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?);\n"}]}]
+42:["$","p","p-30",{"children":["The plan is ",["$","code","code-0",{"children":"SCAN log_entries"}],"."]}]
+43:["$","p","p-31",{"children":"For a list UI, the lesson is to treat the count as optional. Show \"50+\" or load the count in the background, and don't block the first page on it. Full-text search with FTS5 is the usual next step when substring search on large tables becomes common."}]
+44:["$","h2","h2-8",{"id":"8-lesson-5-aggregates-filters-and-covering-indexes","className":"pt-20 -mt-20","children":"8. Lesson 5: aggregates, filters, and covering indexes"}]
+45:["$","p","p-32",{"children":"The status bar summary computes totals in one query:"}]
+46:["$","$L59","pre-12",{"code":"SELECT\n    COUNT(*) AS total,\n    COALESCE(SUM(statusCode BETWEEN 200 AND 299), 0) AS success,\n    COALESCE(SUM(statusCode BETWEEN 300 AND 399), 0) AS redirect,\n    COALESCE(SUM(statusCode BETWEEN 400 AND 499), 0) AS clientError,\n    COALESCE(SUM(statusCode BETWEEN 500 AND 599), 0) AS serverError,\n    COALESCE(AVG(latency), 0) AS averageLatency\nFROM log_entries;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT\n    COUNT(*) AS total,\n    COALESCE(SUM(statusCode BETWEEN 200 AND 299), 0) AS success,\n    COALESCE(SUM(statusCode BETWEEN 300 AND 399), 0) AS redirect,\n    COALESCE(SUM(statusCode BETWEEN 400 AND 499), 0) AS clientError,\n    COALESCE(SUM(statusCode BETWEEN 500 AND 599), 0) AS serverError,\n    COALESCE(AVG(latency), 0) AS averageLatency\nFROM log_entries;\n"}]}]
+47:["$","p","p-33",{"children":["The plan is ",["$","code","code-0",{"children":"SCAN log_entries"}],". It reads every row, but it doesn't load bodies into Swift, and the work grows with the table. If a summary refreshes often, one option is to refresh it less often."]}]
+48:["$","p","p-34",{"children":"The top hosts query groups by host:"}]
+49:["$","$L59","pre-13",{"code":"SELECT host, COUNT(*) AS count\nFROM log_entries\nWHERE host IS NOT NULL AND host != ''\nGROUP BY host\nORDER BY count DESC, host ASC\nLIMIT ?;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT host, COUNT(*) AS count\nFROM log_entries\nWHERE host IS NOT NULL AND host != ''\nGROUP BY host\nORDER BY count DESC, host ASC\nLIMIT ?;\n"}]}]
+4a:["$","p","p-35",{"children":["Its plan uses a covering index: ",["$","code","code-0",{"children":"SCAN log_entries USING COVERING INDEX idx_log_entries_host"}],". SQLite reads only the index, not the table rows with their bodies. A covering index is a good fit for aggregates over one or two small columns."]}]
+4b:["$","p","p-36",{"children":"The filter chips combine method and status conditions:"}]
+4c:["$","$L59","pre-14",{"code":"SELECT * FROM log_entries\nWHERE (UPPER(\"method\") IN (?, ?))\n  AND ((\"statusCode\" >= ? AND \"statusCode\" < ?)\n    OR (\"statusCode\" >= ? AND \"statusCode\" < ?))\nORDER BY timestamp DESC, id DESC\nLIMIT 50 OFFSET 0;\n","children":["$","code","code-0",{"className":"language-sql","children":"SELECT * FROM log_entries\nWHERE (UPPER(\"method\") IN (?, ?))\n  AND ((\"statusCode\" >= ? AND \"statusCode\" < ?)\n    OR (\"statusCode\" >= ? AND \"statusCode\" < ?))\nORDER BY timestamp DESC, id DESC\nLIMIT 50 OFFSET 0;\n"}]}]
+4d:["$","p","p-37",{"children":["SQLite uses the statusCode index to find rows in the 4xx and 5xx ranges, then sorts them by time in a temporary B-tree. For very large tables, an index that combines the filter column with the sort order, such as ",["$","code","code-0",{"children":"(statusCode, timestamp DESC, id DESC)"}],", is worth testing."]}]
+4e:["$","h2","h2-9",{"id":"9-lesson-6-one-transaction-per-row","className":"pt-20 -mt-20","children":"9. Lesson 6: one transaction per row"}]
+4f:["$","p","p-38",{"children":"Each write in its own transaction has to make the change durable on its own. Doing that once per row is more work than doing it once per batch."}]
+50:["$","p","p-39",{"children":["In SnifLeaf, ",["$","code","code-0",{"children":"LogProcessor"}]," stores each entry through ",["$","code","code-1",{"children":"CategorizeAndStoreLogUseCase"}],", which calls ",["$","code","code-2",{"children":"append"}],". That ends in ",["$","code","code-3",{"children":"insertLogEntryAsync"}],", which runs one ",["$","code","code-4",{"children":"dbPool.write"}]," per row. The repository also has ",["$","code","code-5",{"children":"appendBatch"}],", but it loops and calls ",["$","code","code-6",{"children":"append"}]," for each log, and nothing in the app calls it. So the buffer in ",["$","code","code-7",{"children":"MitmProcessManager"}]," groups entries for handoff, but each row is still its own transaction."]}]
+51:["$","$L59","pre-15",{"code":"// One transaction per row\nfor log in batch {\n    try await dbPool.write { db in try log.insert(db) }\n}\n\n// One transaction for the whole batch\ntry await dbPool.write { db in\n    for log in batch { try log.insert(db) }\n}\n","children":["$","code","code-0",{"className":"language-swift","children":"// One transaction per row\nfor log in batch {\n    try await dbPool.write { db in try log.insert(db) }\n}\n\n// One transaction for the whole batch\ntry await dbPool.write { db in\n    for log in batch { try log.insert(db) }\n}\n"}]}]
+52:["$","p","p-40",{"children":"For a log viewer that already buffers incoming records, the buffer is a natural batch. Writing each flush as one transaction uses that buffer well."}]
+53:["$","h2","h2-10",{"id":"10-lesson-7-plan-for-file-size","className":"pt-20 -mt-20","children":"10. Lesson 7: plan for file size"}]
+54:["$","p","p-41",{"children":"Rows with headers and bodies take space, and indexes add more. As the log grows, the file grows with it."}]
+55:["$","p","p-42",{"children":["For a log viewer, file size is also a design question. Options include a retention rule that deletes rows older than a chosen age, a size cap, storing bodies separately so they can be removed on their own, and compressing large bodies. SnifLeaf's data layer has ",["$","code","code-0",{"children":"deleteOldLogs(before:)"}],", which deletes rows older than a date, but nothing calls it yet. It's the kind of hook a retention setting needs."]}]
+56:["$","h2","h2-11",{"id":"11-checklist","className":"pt-20 -mt-20","children":"11. Checklist"}]
+57:["$","ul","ul-1",{"children":["\n",["$","li","li-0",{"children":["Run ",["$","code","code-0",{"children":"EXPLAIN QUERY PLAN"}]," on every list query, with sorting and filters applied."]}],"\n",["$","li","li-1",{"children":["If you see ",["$","code","code-0",{"children":"USE TEMP B-TREE FOR ORDER BY"}],", check whether an index can serve the sort."]}],"\n",["$","li","li-2",{"children":["Match the index collation to the ",["$","code","code-0",{"children":"ORDER BY"}]," collation. A ",["$","code","code-1",{"children":"NOCASE"}]," sort needs a ",["$","code","code-2",{"children":"NOCASE"}]," index."]}],"\n",["$","li","li-3",{"children":["Include the tiebreaker column, such as ",["$","code","code-0",{"children":"id"}],", in the index used for paging."]}],"\n",["$","li","li-4",{"children":"Consider keyset pagination for long lists, especially when new rows arrive at the top."}],"\n",["$","li","li-5",{"children":"Keep large columns, such as bodies, out of list queries. Select list columns only, or store bodies in a separate table."}],"\n",["$","li","li-6",{"children":["Treat ",["$","code","code-0",{"children":"COUNT(*)"}]," with substring search as optional, and don't block the first page on it."]}],"\n",["$","li","li-7",{"children":"Use covering indexes for aggregates over small columns."}],"\n",["$","li","li-8",{"children":"Write buffered records in one transaction per batch."}],"\n",["$","li","li-9",{"children":"Plan for file size: retention, caps, or separate body storage."}],"\n",["$","li","li-10",{"children":"Measure at realistic sizes. A plan tells you how a query runs, not how long it takes."}],"\n"]}]
+58:["$","p","p-43",{"children":"None of the changes above is measured yet at real sizes. If you try them, check the plan first, then time the query on data the size you expect."}]

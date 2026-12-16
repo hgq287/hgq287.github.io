@@ -1,8 +1,801 @@
 1:"$Sreact.fragment"
 2:"$Sreact.suspense"
 3:I[11997,["/_next/static/chunks/58689c96b0676c41.js","/_next/static/chunks/a22b040cde76a1a9.js","/_next/static/chunks/3c86dd9086b2f598.js"],"default"]
-f:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"OutletBoundary"]
-4:T59ee,
+13:I[97367,["/_next/static/chunks/ff1a16fafef87110.js","/_next/static/chunks/c81db6e24f0cfdeb.js"],"OutletBoundary"]
+4:T1dc5,
+In the [previous post](/systems/snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui) I walked through how SnifLeaf moves captured traffic from mitmproxy to SwiftUI as JSON lines. The next question was simple: does that path work with real traffic, and does the output match what the Swift decoder expects?
+
+This post is about how I checked that, what worked, and what I learned by comparing the real output with the code.
+
+## Contents
+
+1. [The setup](#1-the-setup)
+2. [What worked](#2-what-worked)
+3. [Lesson 1: test the producer outside the app](#3-lesson-1-test-the-producer-outside-the-app)
+4. [Lesson 2: a clean decode doesn't mean correct data](#4-lesson-2-a-clean-decode-doesnt-mean-correct-data)
+5. [Lesson 3: silent failures hide problems](#5-lesson-3-silent-failures-hide-problems)
+6. [Lesson 4: missing rows are harder to notice than wrong rows](#6-lesson-4-missing-rows-are-harder-to-notice-than-wrong-rows)
+7. [Lesson 5: small losses of detail add up](#7-lesson-5-small-losses-of-detail-add-up)
+8. [Findings at a glance](#8-findings-at-a-glance)
+9. [Checklist](#9-checklist)
+
+## 1. The setup
+
+I wanted to test the capture path without the app in the way. So I ran `mitmdump` by hand with the addon, using a temporary mitmproxy config folder, and sent requests through it with `curl -x`:
+
+```bash
+curl -x http://127.0.0.1:8080 http://example.com/
+```
+
+The rules for this check were strict on purpose: no system proxy changes, no certificate install or trust, no app launch, and no writes to the app's database. That keeps the test about the pipeline itself, and it also means it only covers plain HTTP for now. HTTPS needs the mitmproxy CA to be trusted, which is a separate step.
+
+The three requests were:
+
+- `GET http://example.com/`, which returns HTML
+- `GET http://httpbin.org/get?foo=bar&x=1`, which returns JSON and has a query string
+- `POST http://httpbin.org/post` with a small JSON body
+
+## 2. What worked
+
+All three flows produced one JSON line each. I decoded each line with the same `SnifLeafDomain.LogEntry` decoder the app uses, with `secondsSince1970` for dates. All three decoded without errors, and all 16 fields were present.
+
+The fields looked right for these requests. The method, URL, host, path, and status code matched what `curl` sent and received. The query string came through as a JSON object string. The POST body was kept as sent, and the response bodies were readable text.
+
+So the basic contract between the Python addon and the Swift decoder holds.
+
+## 3. Lesson 1: test the producer outside the app
+
+Running `mitmdump` on its own was the most useful part of the check. The output is plain text, so you can see exactly what the app would receive, save a sample, and decode it with the real model.
+
+If you only test through the UI, a missing or changed row can have many causes: the proxy, the addon, the decoder, the database, or the list view. Testing the producer first removes most of them.
+
+It also makes it easy to keep the real environment untouched. A temporary config folder means mitmproxy creates its files there instead of in its default folder.
+
+## 4. Lesson 2: a clean decode doesn't mean correct data
+
+The body fields are where decoding can succeed and still give the wrong result. The addon sends a body as UTF-8 text when it can, and as base64 only when the bytes aren't valid UTF-8. The Swift side does the reverse:
+
+```swift
+responseBodyContent = Data(base64Encoded: bodyString) ?? bodyString.data(using: .utf8)
+```
+
+It tries base64 first. Most text bodies fail that check and fall back to UTF-8, so they come out fine. But a plain text body made only of base64 characters, with a length that is a multiple of 4, is valid base64. For that body, `Data(base64Encoded:)` succeeds and returns different bytes, and the text shown in the inspector is garbled.
+
+The three test requests didn't hit this case, and decoding still reported success. That's the point: a successful decode only tells you the shape was right, not that the content survived.
+
+## 5. Lesson 3: silent failures hide problems
+
+In `handleIncomingLine`, a line that fails to decode is caught and ignored:
+
+```swift
+} catch {
+    // Ignore non-JSON output from mitmdump
+}
+```
+
+This makes sense for mitmdump's normal log lines, which share the same pipe. But the addon also writes its own errors to stderr, and stderr goes to that pipe too. If the addon fails on a flow, the error line is skipped the same way, with nothing recorded. A flow that breaks inside the addon just never shows up.
+
+A small counter, or a log of lines that start like JSON but fail to decode, would make this visible.
+
+## 6. Lesson 4: missing rows are harder to notice than wrong rows
+
+Some flows are never printed at all:
+
+- **Failed flows.** The addon only uses the `response` hook, and only writes a line when `flow.response` exists. A request that fails to connect, or ends without a response, produces no line. Those are often the requests you most want to inspect.
+- **Static content.** The addon skips responses whose `Content-Type` contains image, font, javascript, css, video, audio, zip, octet-stream, or `application/pdf`. That keeps the log focused on API traffic, but the skip is silent, so a missing asset request looks the same as a request that was never made.
+
+For both cases, the user can't tell "nothing happened" from "something happened and was dropped".
+
+## 7. Lesson 5: small losses of detail add up
+
+A few smaller details change or drop data without any error:
+
+| Where | What happens |
+| :--- | :--- |
+| Large bodies | A body over 100 KB is replaced with a note like `[Content Truncated: ... bytes]`, so the real content isn't stored |
+| Timestamps | The addon writes `int(flow.request.timestamp_start)`, so the time keeps whole seconds only |
+| Repeated query keys | `parse_qs` keeps a list of values per key, but the addon keeps only `v[0]`, so `?tag=a&tag=b` keeps just `a` |
+
+None of these break decoding. They only matter when you rely on the stored value, for example to order requests that happened within the same second, or to inspect a filter that repeats a query key.
+
+## 8. Findings at a glance
+
+| Finding | Visible in the UI? | Where it comes from |
+| :--- | :--- | :--- |
+| Text that looks like base64 can be decoded as base64 | Body looks garbled | `LogEntry.init(from:)` tries base64 first |
+| Decode errors are swallowed | No | Empty `catch` in `handleIncomingLine` |
+| Failed flows are never emitted | No | Addon only handles flows with a response |
+| Static content types are dropped | No | Addon filter on `Content-Type` |
+| Bodies over 100 KB are truncated | Yes, as a note | Addon size check |
+| Timestamps keep whole seconds only | Partly | `int(...)` in the addon |
+| Repeated query keys keep the first value | No | `v[0]` in the addon |
+
+## 9. Checklist
+
+For verifying a capture pipeline like this one:
+
+1. Run the producer by hand and save a sample of its output.
+2. Decode the sample with the same model and decoder the app uses.
+3. Check the content of each field, not only that decoding succeeded.
+4. Send edge cases on purpose: base64-like text, binary bodies, large bodies, repeated query keys, and requests that fail.
+5. Look for places where errors or skipped flows leave no trace.
+6. Keep the test isolated: a temporary config folder, no system proxy changes, and no writes to real data.
+
+The happy path works: plain HTTP flows go from `curl` through mitmdump and the addon, and decode into `LogEntry` with every field. The work left is mostly about honesty in the log, making sure dropped, failed, or changed data can be seen instead of quietly disappearing.
+5:T3a22,
+A log viewer looks simple: a table of rows that you can sort, search, filter, and scroll through. Under that table is a database doing most of the work. How it does that work decides whether the list feels instant or slow as the log grows.
+
+This post looks at the SQLite layer behind SnifLeaf, an open-source native macOS HTTP inspector written in SwiftUI. I read the schema and the queries the app builds with GRDB, and ran `EXPLAIN QUERY PLAN` on them to see how SQLite runs each one. The goal is a set of lessons you can apply to any paged list backed by SQLite.
+
+**Scope.** This post covers the SQLite layer only: schema, indexes, query shapes, and paging. It doesn't measure the UI or the capture path. For the app as a whole, see [Inside SnifLeaf: the architecture and design decisions](/systems/snifleaf-architecture-design-decisions).
+
+## Contents
+
+1. [The access pattern](#1-the-access-pattern)
+2. [The schema and its indexes](#2-the-schema-and-its-indexes)
+3. [How I read the plans](#3-how-i-read-the-plans)
+4. [Lesson 1: an index must match the collation](#4-lesson-1-an-index-must-match-the-collation)
+5. [Lesson 2: OFFSET vs keyset pagination](#5-lesson-2-offset-vs-keyset-pagination)
+6. [Lesson 3: wide rows and temporary sorts](#6-lesson-3-wide-rows-and-temporary-sorts)
+7. [Lesson 4: substring search and the cost of counting](#7-lesson-4-substring-search-and-the-cost-of-counting)
+8. [Lesson 5: aggregates, filters, and covering indexes](#8-lesson-5-aggregates-filters-and-covering-indexes)
+9. [Lesson 6: one transaction per row](#9-lesson-6-one-transaction-per-row)
+10. [Lesson 7: plan for file size](#10-lesson-7-plan-for-file-size)
+11. [Checklist](#11-checklist)
+
+## 1. The access pattern
+
+A log viewer has a few access patterns that repeat:
+
+- **A paged, sortable list.** The user sees the newest rows first, or sorts by host, method, status, latency, or size, and loads more as they scroll.
+- **Search.** A substring match across a few columns.
+- **Filters.** Chips for method and status class, and a host picked from a sidebar.
+- **Summaries.** A status bar with counts by status class and the average latency, and a list of the hosts with the most requests.
+- **A steady stream of inserts.** New rows arrive while the user reads.
+
+The rows are wide. A captured request stores headers and bodies, so one row can be several kilobytes. List queries read these rows, so row width affects sorting and paging.
+
+## 2. The schema and its indexes
+
+SnifLeaf stores everything in one table, `log_entries`, through GRDB:
+
+```sql
+CREATE TABLE log_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    timestamp DATETIME NOT NULL,
+    method TEXT NOT NULL,
+    url TEXT NOT NULL,
+    host TEXT NOT NULL,
+    path TEXT,
+    queryParams TEXT,
+    requestSize INTEGER NOT NULL,
+    responseSize INTEGER NOT NULL,
+    statusCode INTEGER NOT NULL,
+    latency DOUBLE NOT NULL,
+    request_headers TEXT,
+    response_headers TEXT,
+    request_body_content BLOB,
+    response_body_content BLOB,
+    traffic_category TEXT NOT NULL COLLATE NOCASE
+);
+```
+
+It adds a unique index on `(timestamp DESC, id DESC)` for the default order. It also adds one index each on url, host, path, method, statusCode, latency, queryParams, requestSize, and responseSize. Most of these columns are used for sorting, search, or filters. `queryParams` is the exception: no list query uses that index today.
+
+A page is loaded like this, with GRDB building the SQL:
+
+```swift
+let query = applyLogFilters(
+    to: LogEntry.all().order(orderings(for: sort)),
+    searchText: searchText, host: host, filter: filter
+)
+return try query.limit(limit, offset: offset).fetchAll(db)
+```
+
+The Live Logs list uses 50 rows per page. The sort column comes from a `LogSortKey` enum, and the text columns host, method, and path are compared with `COLLATE NOCASE`. The row id is always the last sort term, so rows with equal values keep a stable order between pages.
+
+## 3. How I read the plans
+
+I made a copy of a database created by the app, so the real file was never opened for writing. The copy has the app's table and all of its indexes. I added synthetic rows until it held 50,158, then ran `EXPLAIN QUERY PLAN` with the macOS `sqlite3` tool (SQLite 3.51.0) for each query shape the app builds.
+
+A plan tells you how SQLite finds and orders rows. It doesn't tell you how long that takes. So this post talks about what each plan does, not about timings. To know the real cost on your data, measure it at the sizes you expect.
+
+| Query | EXPLAIN QUERY PLAN |
+| :--- | :--- |
+| Default sort, with OFFSET | `SCAN log_entries USING INDEX idx_logEntries_timestamp_id` |
+| Default sort, keyset | `SEARCH log_entries USING INDEX idx_logEntries_timestamp_id (timestamp<?)` |
+| Host, method, or path sort (`NOCASE`) | `SCAN log_entries` and `USE TEMP B-TREE FOR ORDER BY` |
+| Host sort, with a `NOCASE` index added | `SCAN log_entries USING INDEX bench_host_nocase` |
+| Search, first page | `SCAN log_entries USING INDEX idx_logEntries_timestamp_id` |
+| Search, count | `SCAN log_entries` |
+| Filter chips, first page | `MULTI-INDEX OR` on `idx_log_entries_statusCode` and `USE TEMP B-TREE FOR ORDER BY` |
+| Status bar summary | `SCAN log_entries` |
+| Top hosts | `SCAN log_entries USING COVERING INDEX idx_log_entries_host` and `USE TEMP B-TREE FOR ORDER BY` |
+
+## 4. Lesson 1: an index must match the collation
+
+The default sort can use `idx_logEntries_timestamp_id`. SQLite walks that index in the order the query asks for, including the id tiebreaker, and stops after one page.
+
+The host sort behaves differently. The query is:
+
+```sql
+SELECT * FROM log_entries
+ORDER BY host COLLATE NOCASE ASC, id ASC
+LIMIT 50 OFFSET ?;
+```
+
+There is an index on `host`, but it was created with the default binary collation:
+
+```sql
+CREATE INDEX idx_log_entries_host ON log_entries (host);
+```
+
+A binary index orders "Zebra" before "apple", because upper case letters come first in ASCII. A `NOCASE` sort orders "apple" before "Zebra". The orders differ, so SQLite can't walk the binary index to answer a `NOCASE` sort. The plan shows it: `SCAN log_entries` and `USE TEMP B-TREE FOR ORDER BY`. SQLite reads every row and sorts them in a temporary structure. The method and path sorts have the same mismatch.
+
+The right index for this sort uses the same collation as the query, and includes the tiebreaker:
+
+```sql
+CREATE INDEX bench_host_nocase
+ON log_entries (host COLLATE NOCASE, id);
+```
+
+With that index added to the copy, the plan becomes `SCAN log_entries USING INDEX bench_host_nocase`, with no temporary B-tree.
+
+When you add an index for a sort, check that its collation matches the `ORDER BY`. Then confirm with `EXPLAIN QUERY PLAN`: if you see `USE TEMP B-TREE FOR ORDER BY`, the index is not serving the sort.
+
+## 5. Lesson 2: OFFSET vs keyset pagination
+
+OFFSET paging asks SQLite to skip rows:
+
+```sql
+SELECT * FROM log_entries
+ORDER BY timestamp DESC, id DESC
+LIMIT 50 OFFSET 45000;
+```
+
+With the default sort, SQLite walks the index past the skipped entries before it returns 50. The work grows with the offset. SnifLeaf pages this way today, tracking how many rows it has loaded.
+
+With keyset pagination, you remember the last row of the previous page and ask for the rows after it:
+
+```sql
+SELECT * FROM log_entries
+WHERE (timestamp, id) < (?, ?)
+ORDER BY timestamp DESC, id DESC
+LIMIT 50;
+```
+
+The plan is a `SEARCH` that jumps straight to the right place in the index.
+
+```swift
+// OFFSET: page number decides the start
+query.limit(50, offset: page * 50)
+// Keyset: the last row of the previous page decides the start
+LogEntry
+    .filter(sql: "(timestamp, id) < (?, ?)", arguments: [lastTimestamp, lastID])
+    .order(Column("timestamp").desc, Column("id").desc)
+    .limit(50)
+```
+
+Keyset has a second benefit for a live list. When new rows are inserted at the top while the user scrolls, every row moves down. With OFFSET, the next page starts one row too early and can repeat a row. SnifLeaf handles that by skipping ids it already shows. With keyset, the next page starts after a specific row, so inserts above don't shift it.
+
+The trade-off is that keyset can't jump to an arbitrary page number, and it needs the sort key of the last row. For infinite scrolling, that is rarely a problem.
+
+## 6. Lesson 3: wide rows and temporary sorts
+
+The host sort uses `SELECT *`, so it reads full rows, including headers and bodies. When SQLite builds a temporary B-tree to sort, wide rows may make that sort heavier. I didn't measure this, so treat it as a reason to test, not a result.
+
+Selecting only the columns a list row needs doesn't remove the sort. It may make the sort lighter, but I didn't measure that either:
+
+```sql
+SELECT id, timestamp, method, url, host, path, queryParams,
+       requestSize, responseSize, statusCode, latency, traffic_category
+FROM log_entries
+ORDER BY host COLLATE NOCASE ASC, id ASC
+LIMIT 50 OFFSET ?;
+```
+
+```swift
+// Load only what the list shows. Fetch bodies when the detail view opens.
+let rows = try LogEntry
+    .select(listColumns)
+    .order(Column("host").collating(.nocase), Column("id"))
+    .limit(50, offset: offset)
+    .fetchAll(db)
+```
+
+There are two ways to keep bodies out of list queries. One is to select only list columns, as above. The other is to store bodies in a separate table, keyed by the log id, and load them only for the detail view. Either way, list queries stay small. Fixing the collation, as in lesson 1, removes the temporary sort entirely, which is the better fix when it applies.
+
+## 7. Lesson 4: substring search and the cost of counting
+
+Search matches a substring in four columns:
+
+```sql
+SELECT * FROM log_entries
+WHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?)
+ORDER BY timestamp DESC, id DESC
+LIMIT 50 OFFSET 0;
+```
+
+A leading `%` means no index can help with the match itself. Still, the first page can be quick. The plan walks the timestamp index from newest to oldest, so SQLite can stop as soon as it has 50 matches. With a common term, that happens early. With a rare term, SQLite may walk most of the index before it finds 50 matches, or before it learns there are none.
+
+The count can't stop early, because it must look at every row:
+
+```sql
+SELECT COUNT(*) FROM log_entries
+WHERE (url LIKE ? OR host LIKE ? OR method LIKE ? OR statusCode LIKE ?);
+```
+
+The plan is `SCAN log_entries`.
+
+For a list UI, the lesson is to treat the count as optional. Show "50+" or load the count in the background, and don't block the first page on it. Full-text search with FTS5 is the usual next step when substring search on large tables becomes common.
+
+## 8. Lesson 5: aggregates, filters, and covering indexes
+
+The status bar summary computes totals in one query:
+
+```sql
+SELECT
+    COUNT(*) AS total,
+    COALESCE(SUM(statusCode BETWEEN 200 AND 299), 0) AS success,
+    COALESCE(SUM(statusCode BETWEEN 300 AND 399), 0) AS redirect,
+    COALESCE(SUM(statusCode BETWEEN 400 AND 499), 0) AS clientError,
+    COALESCE(SUM(statusCode BETWEEN 500 AND 599), 0) AS serverError,
+    COALESCE(AVG(latency), 0) AS averageLatency
+FROM log_entries;
+```
+
+The plan is `SCAN log_entries`. It reads every row, but it doesn't load bodies into Swift, and the work grows with the table. If a summary refreshes often, one option is to refresh it less often.
+
+The top hosts query groups by host:
+
+```sql
+SELECT host, COUNT(*) AS count
+FROM log_entries
+WHERE host IS NOT NULL AND host != ''
+GROUP BY host
+ORDER BY count DESC, host ASC
+LIMIT ?;
+```
+
+Its plan uses a covering index: `SCAN log_entries USING COVERING INDEX idx_log_entries_host`. SQLite reads only the index, not the table rows with their bodies. A covering index is a good fit for aggregates over one or two small columns.
+
+The filter chips combine method and status conditions:
+
+```sql
+SELECT * FROM log_entries
+WHERE (UPPER("method") IN (?, ?))
+  AND (("statusCode" >= ? AND "statusCode" < ?)
+    OR ("statusCode" >= ? AND "statusCode" < ?))
+ORDER BY timestamp DESC, id DESC
+LIMIT 50 OFFSET 0;
+```
+
+SQLite uses the statusCode index to find rows in the 4xx and 5xx ranges, then sorts them by time in a temporary B-tree. For very large tables, an index that combines the filter column with the sort order, such as `(statusCode, timestamp DESC, id DESC)`, is worth testing.
+
+## 9. Lesson 6: one transaction per row
+
+Each write in its own transaction has to make the change durable on its own. Doing that once per row is more work than doing it once per batch.
+
+In SnifLeaf, `LogProcessor` stores each entry through `CategorizeAndStoreLogUseCase`, which calls `append`. That ends in `insertLogEntryAsync`, which runs one `dbPool.write` per row. The repository also has `appendBatch`, but it loops and calls `append` for each log, and nothing in the app calls it. So the buffer in `MitmProcessManager` groups entries for handoff, but each row is still its own transaction.
+
+```swift
+// One transaction per row
+for log in batch {
+    try await dbPool.write { db in try log.insert(db) }
+}
+
+// One transaction for the whole batch
+try await dbPool.write { db in
+    for log in batch { try log.insert(db) }
+}
+```
+
+For a log viewer that already buffers incoming records, the buffer is a natural batch. Writing each flush as one transaction uses that buffer well.
+
+## 10. Lesson 7: plan for file size
+
+Rows with headers and bodies take space, and indexes add more. As the log grows, the file grows with it.
+
+For a log viewer, file size is also a design question. Options include a retention rule that deletes rows older than a chosen age, a size cap, storing bodies separately so they can be removed on their own, and compressing large bodies. SnifLeaf's data layer has `deleteOldLogs(before:)`, which deletes rows older than a date, but nothing calls it yet. It's the kind of hook a retention setting needs.
+
+## 11. Checklist
+
+- Run `EXPLAIN QUERY PLAN` on every list query, with sorting and filters applied.
+- If you see `USE TEMP B-TREE FOR ORDER BY`, check whether an index can serve the sort.
+- Match the index collation to the `ORDER BY` collation. A `NOCASE` sort needs a `NOCASE` index.
+- Include the tiebreaker column, such as `id`, in the index used for paging.
+- Consider keyset pagination for long lists, especially when new rows arrive at the top.
+- Keep large columns, such as bodies, out of list queries. Select list columns only, or store bodies in a separate table.
+- Treat `COUNT(*)` with substring search as optional, and don't block the first page on it.
+- Use covering indexes for aggregates over small columns.
+- Write buffered records in one transaction per batch.
+- Plan for file size: retention, caps, or separate body storage.
+- Measure at realistic sizes. A plan tells you how a query runs, not how long it takes.
+
+None of the changes above is measured yet at real sizes. If you try them, check the plan first, then time the query on data the size you expect.
+6:T267c,
+SnifLeaf is a native macOS HTTP and HTTPS inspector built with SwiftUI. It doesn't implement a proxy itself. It starts `mitmdump`, the command line version of mitmproxy, as a child process, and lets mitmproxy do the hard part of speaking HTTP and TLS.
+
+The interesting part is the boundary between the two. A Python addon inside mitmdump and a Swift app have to agree on a format, and they do it with the simplest thing that works: one JSON object per line on stdout.
+
+This post walks through that path, from the mitmdump arguments to the row that ends up in SQLite.
+
+## Contents
+
+1. [The path in one table](#1-the-path-in-one-table)
+2. [Starting mitmdump](#2-starting-mitmdump)
+3. [The addon: one JSON line per flow](#3-the-addon-one-json-line-per-flow)
+4. [Reading stdout line by line](#4-reading-stdout-line-by-line)
+5. [Decoding into LogEntry](#5-decoding-into-logentry)
+6. [Buffering and storing](#6-buffering-and-storing)
+7. [Why JSON lines](#7-why-json-lines)
+8. [Checklist](#8-checklist)
+
+## 1. The path in one table
+
+| Step | Where | What happens |
+| :--- | :--- | :--- |
+| Start | `MitmProcessManager.startProxy()` | Launches `mitmdump` with the addon, in regular mode on `127.0.0.1:8080` |
+| Capture | mitmdump | Acts as an HTTP proxy for clients pointed at it |
+| Convert | `snifleaf_inspector.py`, `response` hook | Builds a JSON object for each finished flow and prints it |
+| Read | `MitmProcessManager.listenToStream` | Reads the process output line by line from a `Pipe` |
+| Decode | `handleIncomingLine` | Decodes the line into a `LogEntry` and adds it to a buffer |
+| Store | `LogProcessor` and `CategorizeAndStoreLogUseCase` | Sets the traffic category and writes the row to SQLite |
+| Show | Repository `onLogInserted` | Tells the live log list that a new row arrived |
+
+## 2. Starting mitmdump
+
+`MitmProcessManager` lives in the `Shared` framework. When the proxy starts, it builds a `Process`:
+
+```swift
+newTask.executableURL = URL(fileURLWithPath: try resolveMitmdumpPath())
+
+let scriptURL = Bundle.main.url(forResource: "snifleaf_inspector", withExtension: "py")
+
+newTask.arguments = [
+    "-s", scriptURL?.path ?? "",
+    "--mode", "regular",
+    "--listen-host", "127.0.0.1",
+    "--listen-port", "8080",
+    "--set", "block_global=false"
+]
+
+newTask.standardOutput = pipe
+newTask.standardError = pipe
+```
+
+A few details matter here:
+
+- `resolveMitmdumpPath()` looks for `mitmproxy.app/Contents/MacOS/mitmdump` inside the app bundle. If it isn't there, starting the proxy fails with "mitmdump missing".
+- The addon script is also expected in the app bundle, as `snifleaf_inspector.py`.
+- In `regular` mode, mitmdump is a plain HTTP proxy on localhost. Traffic only reaches it when a client is pointed at it.
+- stdout and stderr go to the same pipe. That keeps the reading code simple, but it also means mitmdump's own log lines and the addon's error messages arrive mixed in with the JSON lines.
+
+## 3. The addon: one JSON line per flow
+
+The addon is short. It defines a `response` hook, which mitmproxy calls after a flow has a response:
+
+```python
+def response(flow: http.HTTPFlow):
+    if flow.response:
+        try:
+            # Filter unnecessary requests
+            #   - Skip static requests, e.g., images, fonts, CSS, and JS.
+            content_type = flow.response.headers.get("Content-Type", "").lower()
+            excluded_types = ["image", "font", "javascript", "css", "video", "audio", "zip", "octet-stream", "application/pdf"]
+            if any(x in content_type for x in excluded_types):
+                return
+```
+
+For each flow it keeps, it splits the URL into host, path, and query, turns headers into JSON strings, and picks a body. Bodies up to 100 KB are decoded as UTF-8. If that fails, the body is base64 encoded. Bigger bodies are replaced with a note:
+
+```python
+if len(response_content) <= 102400:
+    response_body_content = response_content.decode('utf-8')
+else:
+    response_body_content = f"[Content Truncated: {len(response_content)} bytes]"
+```
+
+At the end it prints one line and flushes, so the app sees it right away:
+
+```python
+print(json.dumps(log_entry, ensure_ascii=False), flush=True)
+```
+
+If anything goes wrong while building the entry, the addon prints the error to stderr.
+
+Here is one real line from a manual run, sending `curl` through the proxy to `http://httpbin.org/get?foo=bar&x=1`. The HTML and JSON bodies are shortened here for readability:
+
+```json
+{"id": null, "timestamp": 1797425843, "method": "GET", "url": "http://httpbin.org/get?foo=bar&x=1", "host": "httpbin.org", "path": "/get", "queryParams": "{\"foo\": \"bar\", \"x\": \"1\"}", "requestSize": 0, "responseSize": 245, "statusCode": 200, "latency": 0.524224042892456, "requestHeaders": "{\"Host\": \"httpbin.org\", \"User-Agent\": \"curl/8.7.1\", \"Accept\": \"*/*\", \"Proxy-Connection\": \"Keep-Alive\"}", "responseHeaders": "{...}", "requestBodyContent": null, "responseBodyContent": "{...}", "trafficCategory": "Unknown"}
+```
+
+Notice that `queryParams`, `requestHeaders`, and `responseHeaders` are JSON inside JSON. They're strings that hold a serialized object, not nested objects.
+
+## 4. Reading stdout line by line
+
+On the Swift side, the pipe is read as a stream of lines:
+
+```swift
+for try await line in handle.bytes.lines {
+    await self.handleIncomingLine(line)
+}
+```
+
+Each line goes through `handleIncomingLine`:
+
+```swift
+let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
+guard !trimmed.isEmpty else { return }
+
+self.latestMitmLog = String(trimmed.prefix(100))
+
+guard let data = trimmed.data(using: .utf8) else { return }
+
+do {
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .secondsSince1970
+    let entry = try decoder.decode(LogEntry.self, from: data)
+    logEntryBuffer.append(entry)
+    if logEntryBuffer.count >= maxBufferCount {
+        await flush()
+    }
+} catch {
+    // Ignore non-JSON output from mitmdump
+}
+```
+
+Every non-empty line, JSON or not, becomes the latest console line shown in the proxy control screen, cut to 100 characters. Then the code tries to decode it. A line that isn't a `LogEntry` is skipped. That's how mitmdump's normal log output stays out of the database.
+
+## 5. Decoding into LogEntry
+
+`LogEntry` is the domain entity in `SnifLeafDomain`. Its custom `init(from:)` maps the JSON keys one by one. These are the 16 fields:
+
+| JSON key | Swift type | Notes |
+| :--- | :--- | :--- |
+| `id` | `Int64?` | Always `null` from the addon. SQLite assigns it on insert. |
+| `timestamp` | `Date` | Unix seconds, read with `secondsSince1970` |
+| `method` | `String` | For example `GET` or `POST` |
+| `url` | `String` | The full URL |
+| `host`, `path` | `String?` | Split from the URL by the addon |
+| `queryParams` | `String?` | A JSON object stored as a string, or `null` |
+| `requestSize`, `responseSize` | `Int` | Body sizes in bytes |
+| `statusCode` | `Int` | The response status |
+| `latency` | `Double` | Seconds, from request start to response end |
+| `requestHeaders`, `responseHeaders` | `String?` | JSON objects stored as strings |
+| `requestBodyContent`, `responseBodyContent` | `Data?` | Sent as text by the addon, stored as `Data` |
+| `trafficCategory` | `TrafficCategory` | Always `"Unknown"` from the addon |
+
+The body fields are the unusual ones. The addon sends a string, but the app stores `Data`:
+
+```swift
+if let bodyString = try container.decodeIfPresent(String.self, forKey: .responseBodyContent) {
+    responseBodyContent = Data(base64Encoded: bodyString) ?? bodyString.data(using: .utf8)
+} else {
+    responseBodyContent = nil
+}
+```
+
+The decoder tries base64 first, and falls back to treating the string as UTF-8 text.
+
+## 6. Buffering and storing
+
+Decoded entries don't go to the database one by one. They wait in a small buffer that is flushed when it holds 100 entries, or once a second by a timer:
+
+```swift
+private let flushInterval: TimeInterval = 1.0
+private let maxBufferCount = 100
+```
+
+`flush()` hands the batch to `LogProcessor`, which passes each entry to `CategorizeAndStoreLogUseCase`. That use case sets `trafficCategory` from a short list of URL rules, then writes the row through the `LogEntryWriter` protocol. So the `"Unknown"` value from the addon is replaced before the row is stored.
+
+After an insert, the repository calls its `onLogInserted` closure. `AppState` connects that closure to a Combine subject, and the live log list and status bar observe it. The UI updates when a row is stored, without polling the database.
+
+## 7. Why JSON lines
+
+A socket, XPC, or a shared file could carry the same data. JSON lines over stdout keep the contract very small:
+
+- **Easy to test by hand.** You can run `mitmdump` with the addon in a terminal and read the output directly, without launching the app.
+- **Easy to inspect.** Each line is one flow, and `jq` or any text tool can read it.
+- **No extra protocol.** Line breaks separate records, and `JSONDecoder` does the rest.
+
+The cost is that stdout is also where other output goes. Anything that isn't a valid `LogEntry` line is dropped, which is fine for normal mitmdump logs but means a broken record looks the same as a log message.
+
+## 8. Checklist
+
+If you build a similar bridge between a tool and a native app, these are worth checking:
+
+1. The producer flushes every line, or output can be delayed by buffering.
+2. stdout and stderr are handled on purpose. Know which one carries errors.
+3. The JSON keys and types match the decoder exactly, including optional fields.
+4. Nested data sent as a string, like headers here, is documented as such.
+5. Lines that fail to decode are counted or logged somewhere, not only skipped.
+6. The format can be tested outside the app, by running the producer alone.
+
+The next post looks at what happened when I ran this pipeline by hand with real HTTP requests, and the small problems that showed up.
+7:T3798,
+Desktop apps and AI coding tools talk to the network all the time. They call APIs, download packages, and send data as context. Most of the time you can't see any of it. When something is slow, fails, or sends more than you expect, the only way to know is to look at the traffic.
+
+SnifLeaf is a free, open-source macOS app for that. It captures HTTP and HTTPS traffic through mitmproxy, saves each request in a local SQLite database, and shows it in a native SwiftUI interface with live logs, an inspector, and latency benchmarks.
+
+This post covers the module layout, the main design decisions and their alternatives, how the app manages a child process, privacy, and testing. The capture path itself has its own post, [Inside SnifLeaf's capture pipeline](/systems/snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui), and the storage layer is covered in [SQLite in a SwiftUI log viewer](/systems/measuring-sqlite-in-swiftui-log-viewer).
+
+## Contents
+
+1. [The big picture](#1-the-big-picture)
+2. [Why mitmproxy runs as a child process](#2-why-mitmproxy-runs-as-a-child-process)
+3. [Why GRDB and SQLite instead of SwiftData or Core Data](#3-why-grdb-and-sqlite-instead-of-swiftdata-or-core-data)
+4. [JSON lines over stdout](#4-json-lines-over-stdout)
+5. [Sort and filter in SQL, not in memory](#5-sort-and-filter-in-sql-not-in-memory)
+6. [A custom table instead of SwiftUI Table](#6-a-custom-table-instead-of-swiftui-table)
+7. [Owning the child process](#7-owning-the-child-process)
+8. [Privacy](#8-privacy)
+9. [Testing](#9-testing)
+10. [The Anomalies screen](#10-the-anomalies-screen)
+11. [What's next](#11-whats-next)
+12. [Checklist](#12-checklist)
+
+## 1. The big picture
+
+The Xcode project is generated by XcodeGen from `project.yml`. It has four frameworks and the app:
+
+| Module | What it holds | Depends on |
+| :--- | :--- | :--- |
+| `SnifLeafDomain` | Entities such as `LogEntry`, `LogQueryFilter`, and `LogSortOrder`, plus repository and use case protocols | Foundation only |
+| `SnifLeafApplication` | Use cases and the traffic categorization policy | `SnifLeafDomain` |
+| `SnifLeafCore` | GRDB repositories, the SQLite manager, the SQL filter builder, benchmark queries | `SnifLeafDomain`, GRDB, Alamofire |
+| `Shared` | `MitmProcessManager`, which runs mitmdump, and `LogProcessor` | `SnifLeafDomain` |
+| `SnifLeaf-macOS` | SwiftUI views, interactors, `AppState`, theme | All of the above |
+
+![SnifLeaf modules, data flow and dependencies](/images/systems/snifleaf-module-architecture.svg)
+
+The domain sits in the middle and knows nothing about databases, processes, or UI. The other frameworks depend on it, not on each other. I'd call this a small version of clean architecture. The part I like most is that the capture code in `Shared` never imports GRDB. It writes logs through `LogEntryWriter`, a protocol defined by the domain, so you can change storage without touching capture.
+
+`AppState` is the composition root. It opens the database, builds the repositories, wraps them in use cases, and hands those to the interactors the views observe. Dependencies are created in one place and passed in.
+
+## 2. Why mitmproxy runs as a child process
+
+SnifLeaf doesn't implement its own proxy. It runs `mitmdump`, the command line version of mitmproxy, as a child process.
+
+The alternatives were writing a proxy on SwiftNIO, or building a Network Extension.
+
+A proxy that can read HTTPS needs TLS interception, a generated certificate for each host, HTTP/2, WebSockets, and many edge cases. mitmproxy already does all of that and is widely used. Rebuilding it on SwiftNIO would add a lot of work and risk.
+
+A Network Extension needs special entitlements, signing, and user approval, and it still needs a TLS interceptor behind it. There is also a middle path. The `mitmproxy.app` in `Vendors/` includes `Mitmproxy Redirector.app.tar`, the helper mitmproxy uses on macOS for its local capture mode. So capturing one app at a time can likely be built on mitmproxy too, without SnifLeaf writing its own extension. That still has to be tested on real machines.
+
+The price is a second runtime. The app has to ship and manage a Python program, the bundle gets bigger, and the boundary between two processes needs care. Section 7 covers that part.
+
+`resolveMitmdumpPath()` looks for `mitmproxy.app` inside the app bundle and runs `Contents/MacOS/mitmdump` from there. If it isn't found, starting the proxy fails with "mitmdump missing". So `mitmproxy.app` and the addon script have to be copied into the bundle at build time.
+
+## 3. Why GRDB and SQLite instead of SwiftData or Core Data
+
+`Docs/specs.md` gives the reasons for GRDB: a type-safe query builder, native Swift integration, good performance for frequent writes, and a built-in migration system.
+
+The code shows another practical reason. The app wants exact control over SQL. It sorts text columns with a `NOCASE` collation, keeps a unique index on `(timestamp DESC, id DESC)`, computes counts and averages with aggregates, and builds custom `WHERE` clauses for the filter chips. Core Data and SwiftData hide SQL, which makes it harder to see and tune how a query runs. GRDB's `DatabasePool` uses WAL mode, so readers don't wait for the writer. In a log viewer, new rows are written while the user scrolls and filters, so this matters.
+
+In return, SnifLeaf owns its schema. There is one setting I'd change before other people rely on the app. The migrator sets `eraseDatabaseOnSchemaChange = true`, and it isn't limited to Debug builds. If a migration is removed or renamed, or the stored schema differs from what the migrations create, GRDB wipes the database and runs all migrations again. That deletes the stored logs. GRDB's own documentation recommends turning this flag on only in Debug builds.
+
+## 4. JSON lines over stdout
+
+The addon prints one JSON object per line, and the app reads those lines from a pipe. It's easy to debug: run mitmdump with the script in a terminal and you see exactly what the app receives. The downsides are that newlines are the only framing, and the app can't send commands back to mitmdump.
+
+![From a request to a row in the live log list](/images/systems/snifleaf-capture-flow.svg)
+
+For the full path, including the JSON fields and how `LogEntry` decodes them, see [Inside SnifLeaf's capture pipeline](/systems/snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui).
+
+## 5. Sort and filter in SQL, not in memory
+
+The Live Logs list loads 50 rows per page, with the sort, search, host, and filter chips applied in SQL. The alternative is to load all rows and sort them in Swift. That would read every body into memory, and the cost would grow with every request captured.
+
+Doing it in SQL brings one risk: SQL built from UI input. SnifLeaf avoids that by making the sort field an enum, not a string. A `switch` maps each case to a fixed column:
+
+```swift
+public enum LogSortKey: String, CaseIterable, Sendable {
+    case time
+    case method
+    case status
+    case host
+    case path
+    case latency
+    case requestSize
+    case responseSize
+}
+```
+
+The row id is added as the last sort term, in the same direction, so rows with equal values keep a stable order between pages:
+
+```swift
+if sort.ascending {
+    return [expression.asc, LogEntry.Columns.id.asc]
+}
+return [expression.desc, LogEntry.Columns.id.desc]
+```
+
+The chips are OR within a group and AND across groups, for example GET or POST, and 4xx or 5xx. `LogFilterSQL` writes only fixed column names and `?` placeholders into the SQL text, and passes the chip values as arguments:
+
+```swift
+terms.append("UPPER(\(methodColumn)) IN (\(placeholders(named.count)))")
+```
+
+So no text from the UI can shape the SQL, and the same filter always produces the same SQL. If you build a filtered list on SQLite, I'd copy this part. Making the sort key an enum is a small change, and after that no sort string from the UI can reach the SQL. Whether every sort can use its index is a separate question, and the SQLite post looks at that.
+
+## 6. A custom table instead of SwiftUI Table
+
+The Live Logs table is a `ScrollView` with a `LazyVStack`, plus a custom header and custom rows. The repo doesn't say why it was built this way, so what follows is my reading of the code.
+
+The custom table handles column width, order, and visibility, which are saved in `UserDefaults`. It also handles row striping, search highlights, a banner for new requests, and keyboard navigation with the arrow keys.
+
+The cost is that behavior a built-in table would provide has to be built and maintained by hand. With this many custom behaviors, I can see why a custom table made sense, but I can't confirm that was the reason.
+
+## 7. Owning the child process
+
+If your app starts another process, you have to manage it from start to finish. Here's how SnifLeaf does it.
+
+**One place owns the process.** `MitmProcessManager` holds the `Process`, starts it, stops it, and publishes `isProxyRunning`. Views call `startProxy()` and `stopProxy()` instead of touching the process.
+
+**Start is idempotent.** `startProxy()` first calls `stopProxy()`, so starting again doesn't leave an older process running.
+
+**Exit is observed.** A `terminationHandler` sets `isProxyRunning` back to false and cancels the flush timer when mitmdump ends. The Proxy Control console records the change as "Proxy stopped.".
+
+**The proxy follows the window.** `ContentView` calls `appState.startup()` when it appears, which starts the proxy, and `appState.shutdown()` when it disappears, which stops mitmdump.
+
+**Output is read as a stream.** The pipe is read with `handle.bytes.lines`, which splits on newlines. Lines that aren't a `LogEntry` are skipped. The latest line is kept, cut to 100 characters, and shown in the Proxy Control console.
+
+**Writes are smoothed.** Decoded entries are buffered and flushed at 100 entries or every second, whichever comes first.
+
+**Errors stay local.** A failed insert is logged and doesn't stop the stream.
+
+There are two gaps. `stopProxy()` cancels the flush timer but doesn't flush the buffer, so entries decoded just before a stop can be left unwritten. And only `ContentView.onDisappear` stops mitmdump. `SnifLeafApp` has no quit handler. So if the app quits without that view disappearing, nothing in the code stops the child process.
+
+## 8. Privacy
+
+A traffic inspector sees sensitive data: headers, cookies, and request bodies, including prompts and code sent by AI tools.
+
+**Data stays local.** Captured traffic is stored in a SQLite file in the Documents folder. I found no code that sends it anywhere.
+
+**Listen on the local machine only.** mitmdump is started with `--listen-host 127.0.0.1`, so other computers on the network can't use it as a proxy.
+
+**The user controls certificate trust.** Reading HTTPS needs the mitmproxy root certificate to be trusted, and that is the user's choice. mitmproxy keeps this CA and its private key in its config folder, `~/.mitmproxy` by default. To remove trust later, delete the "mitmproxy" certificate in Keychain Access, and delete the config folder if you no longer need it.
+
+**Bodies are not fully stored when large.** Bodies over 100 KB are replaced with a short note, and static content types aren't logged.
+
+**Planned: secret masking.** The roadmap includes detecting API keys, tokens, and passwords, and masking them before they are written to SQLite.
+
+## 9. Testing
+
+`SnifLeaf-macOSTests` has 101 test methods. GitHub Actions builds the macOS app on every push to `main` and every pull request. The workflow also has a test step, but it uses the `SnifLeaf-macOS` scheme, and that scheme lists no test targets. So the workflow file doesn't show the tests being run in CI.
+
+Several UI rules live in files that import only Foundation: `BenchmarkPresentation`, `AnomalyPresentation`, `InspectorFormatting`, `InspectorState`, `LogColumnLayout`, and `ProxyConsoleLog`. They cover things like formatting numbers, laying out columns, and building the console log. Because they don't import SwiftUI, they can be tested as plain functions.
+
+On the data side, `LogFilterSQLTests` check the SQL and arguments built for the chips, and `GRDBManagerTests` run queries against a real database.
+
+Debug builds can also show fake requests, sample anomalies, or a running proxy state through the `SNIFLEAF_FAKE_LIVE_LOGS`, `SNIFLEAF_FAKE_ANOMALIES`, and `SNIFLEAF_PREVIEW_PROXY_RUNNING` environment variables. The fake live logs are never written to the database.
+
+## 10. The Anomalies screen
+
+The Anomalies screen is an experiment. It runs up to the 500 newest requests through an on-device Core ML model and shows each flagged request next to the median latency for the same host. It runs locally, and if the model can't load, the screen says so.
+
+## 11. What's next
+
+These items come from the roadmap. Most are not built yet.
+
+- **Verify first.** Check real capture end to end, including HTTPS with a trusted certificate and apps that pin certificates. The first results are in [Verifying real capture in SnifLeaf](/systems/snifleaf-verifying-real-capture-lessons).
+- **A daily-use build.** Make sure a fresh build can start the proxy and run without extra setup.
+- **Per-app capture.** Capture the traffic of one app, such as Cursor, Claude Code, or Codex, without changing the system proxy.
+- **Inspector features.** Body search, replay, and export.
+- **Secret detection and masking.**
+- **Local AI.** Explain or summarize requests on the device.
+
+## 12. Checklist
+
+- **Use a mature tool for the hard part.** mitmproxy already handles HTTPS interception. SnifLeaf adds value in how it stores, filters, and shows the traffic.
+- **Depend on protocols at module boundaries.** Capture writes through a domain protocol, so it doesn't know about GRDB.
+- **Make UI input a type, not a string.** A sort key enum removes a whole class of SQL problems.
+- **Own the child process.** Give it one owner, make start idempotent, and observe when it exits.
+- **Flush the buffer before you stop.** If you buffer writes, write them out on stop. SnifLeaf doesn't do this yet.
+- **Keep rules out of views.** Foundation-only presentation logic makes UI rules easy to test.
+- **Know what you store.** A traffic log can hold secrets, so plan retention and masking early.
+8:T59ee,
 A lot of desktop advice still assumes you'll build a native UI for each OS and hope the two versions stay in sync. We didn't want that. We wanted one design, one engine, and two installers.
 
 This is the stack I'd pick again for a local utility, the kind of app that scans files, sorts them by rules, calls OS APIs, and maybe runs a small on-device model: Tauri 2 for the window, React for the interface, and Rust for everything that could damage a user's files.
@@ -385,7 +1178,7 @@ Before you take this stack to a design review, check that:
 8. Mobile, if you do it, reuses the core. It isn't the Mac file scanner squeezed onto a phone.
 
 If your app is a website in a window, stay with Electron (and maybe Capacitor on phones). If your app is OS APIs plus a set of rules, Tauri and Rust is the desktop stack I'd defend in any design review. Mobile can wait until that's true.
-5:T1fee,
+9:T1fee,
 Kafka is at its best when work can happen after a request, without making the user wait.
 
 If you remember one sentence from this post, make it this one: Kafka is a durable event log that many consumers can read, each at its own pace.
@@ -552,7 +1345,7 @@ Before choosing Kafka for a workflow, check that:
 5. You can operate it: lag, retries, partitions, and retention.
 
 If you need an immediate answer with a strict time limit, use gRPC instead.
-6:T1ce9,
+a:T1ce9,
 You usually reach for gRPC when one service needs an answer from another right now, not later.
 
 This isn't a framework tour. It's about the three things that make gRPC worth it in production:
@@ -730,7 +1523,7 @@ Before choosing gRPC for a service boundary, check that:
 3. You can keep a shared `.proto` contract stable and versioned.
 4. You have a plan for observability: status codes, latency, and tracing.
 5. If browsers need access, you have a plan for a gateway.
-7:T2567,
+b:T2567,
 Our production site runs on a small Vultr server with 1 CPU and 2GB of RAM. Google Cloud Run is there only as a backup. Nothing is built on the server itself: we push to `main` and GitHub Actions does the rest.
 
 These are notes from a real deployment: what worked, what broke, and what we changed.
@@ -917,7 +1710,7 @@ Keep the full copy-paste commands in a runbook in your repo, for example `docs/P
 
 Production is a lot more than `docker run`. It's DNS, nginx, TLS, registry permissions, and routing two Next.js apps on one domain, and tutorials rarely match how your org has set up GHCR.
 
-A 2GB server is enough if you build in CI, handle TLS in nginx, and remember that a GHCR 403 usually means an org or package permission problem, not just a missing token.8:T1834,
+A 2GB server is enough if you build in CI, handle TLS in nginx, and remember that a GHCR 403 usually means an org or package permission problem, not just a missing token.c:T1834,
 This is a follow-up to [Edge video AI pipelines: queues, scheduling, and the real bottlenecks](/systems/edge-ai-pipeline-dag-runtime-bottlenecks). That post was about throughput and scheduling. This one is about the model files, memory, and making the same pipeline run on different chips. It works with any inference runtime: TensorRT, Qualcomm's QNN, OpenVINO, or whatever your board ships with.
 
 The idea is simple: treat model export, calibration, and buffer ownership as carefully as you treat CI and deployment.
@@ -1038,7 +1831,7 @@ When the engine plans a model, it reads these flags and picks the backends. Prod
 ---
 
 This is an architecture sketch. Backend names are examples, so check them against your vendor SDKs and safety requirements.
-9:T1ba1,
+d:T1ba1,
 Getting a video AI model to run on an embedded chip is the easy part. Keeping it stable for hours, under real load, on a device that's getting hot, is the hard part. These are the notes I use when designing that kind of pipeline. They aren't tied to any vendor SDK: swap in your own decoder, NPU runtime, and queue rules.
 
 The goal is to treat latency, dropped frames, and jitter the way you'd treat OS scheduling or memory: find the actual bottleneck, then fix the path that matters.
@@ -1174,7 +1967,7 @@ Speeding up code that isn't on the critical path is one of the easiest ways to l
 ---
 
 This is an architecture sketch. Tune the numbers and policies to your chip, OS, and product requirements.
-a:T120a,
+e:T120a,
 This is the short Docker guide I share with engineers joining a project. It covers why containers are fast, the commands you'll use every day, how containers talk to each other, and a few habits that save trouble later.
 
 ## 1. Containers vs virtual machines
@@ -1319,7 +2112,7 @@ A few notes on this file. The top-level `version` field is no longer needed, and
 
 - Order your Dockerfile so the slow, rarely changing steps come first. Copy `package.json` and the lockfile, run `npm ci`, and only then copy the rest of the code. That way, editing code doesn't trigger a full reinstall.
 - Add a `.dockerignore` that excludes `node_modules`, `.git`, and build output. A smaller build context means faster builds.
-b:T2cd3,
+f:T2cd3,
 Every team I work with ships software a little differently. That's fine for the app code, but deployment is where small differences turn into outages. This is the playbook I use to keep it the same across projects, whether it's a single web app, an API, or a stack of containers. It isn't tied to any framework: swap in your own service names, paths, and environment variables.
 
 ## Contents
@@ -1645,8 +2438,8 @@ docker compose --env-file deploy/.env -f deploy/docker-compose.yaml up -d
 ## Related diagram
 
 ![Docker vs virtual machine architecture](/images/systems/docker-vm-architecture.svg)
-0:{"buildId":"EmaQgXk5SXus7jVS_ca4c","rsc":["$","$1","c",{"children":[["$","$2",null,{"fallback":null,"children":["$","$L3",null,{"posts":[{"slug":"tauri-rust-desktop-apps","title":"One desktop app on Mac and Windows: Tauri, Rust, and what I wouldn't do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I'd do differently, and the CI setup that ships to Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false,"content":"$4"},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka isn't just a queue. It's a durable event log that lets many systems react, recover, and replay. A small TypeScript example, and what LinkedIn and Uber learned running it.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false,"content":"$5"},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false,"content":"$6"},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Running Next.js on a 2GB VPS: what broke in our CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Two Next.js apps on one small Vultr server: GitHub Actions, nginx, a GHCR 403 we couldn't fix, a stray IPv6 record, and a CSS bug from sharing one domain.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false,"content":"$7"},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy buffers: the contracts that make edge AI ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true,"content":"$8"},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, scheduling, and the real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"How I structure video AI on embedded chips: pipeline stages, bounded queues, which hardware runs what, and why memory bandwidth and heat usually limit you before the NPU does.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true,"content":"$9"},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker basics: how it works and the commands I actually use","date":"2026-03-10T00:00:00.000Z","excerpt":"Containers vs virtual machines, the everyday Docker commands, networking, Compose, and a short checklist.","tags":["Docker","DevOps","Architecture"],"featured":false,"content":"$a"},{"slug":"ops-blueprint-universal-deployment-playbook","title":"A deployment playbook you can reuse across projects","date":"2025-12-16T00:00:00.000Z","excerpt":"How I ship web apps and APIs with Docker: repeatable builds, matching prod, handling secrets, rolling back, and what to do when something looks wrong.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false,"content":"$b"}],"basePath":"/systems","sectionTitle":"Systems","sidebarTitle":"All Articles","emptyLabel":"articles"}]}],["$Lc","$Ld"],"$Le"]}],"loading":null,"isPartial":false}
-c:["$","script","script-0",{"src":"/_next/static/chunks/a22b040cde76a1a9.js","async":true}]
-d:["$","script","script-1",{"src":"/_next/static/chunks/3c86dd9086b2f598.js","async":true}]
-e:["$","$Lf",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]
-10:null
+0:{"buildId":"Whf6mdmj1S1cX2nNM_tO0","rsc":["$","$1","c",{"children":[["$","$2",null,{"fallback":null,"children":["$","$L3",null,{"posts":[{"slug":"snifleaf-verifying-real-capture-lessons","title":"Verifying real capture in SnifLeaf: what three HTTP requests showed","date":"2026-12-12T00:00:00.000Z","excerpt":"I ran mitmdump with SnifLeaf's addon by hand and sent three plain HTTP requests through it with curl. The JSON lines decoded cleanly, and reading the code next to the output turned up a few quiet ways a log can lose or change data.","tags":["SnifLeaf","macOS","mitmproxy","Testing","Debugging"],"featured":false,"content":"$4"},{"slug":"measuring-sqlite-in-swiftui-log-viewer","title":"SQLite in a SwiftUI log viewer: indexes, paging, and the queries behind SnifLeaf","date":"2026-12-12T00:00:00.000Z","excerpt":"A log viewer is mostly a database problem. Looking at SnifLeaf's SQLite schema and query plans shows why the default sort is cheap, why sorting by host can't use its index, and where OFFSET paging and SELECT * do more work as the log grows.","tags":["SnifLeaf","SQLite","GRDB","SwiftUI","Performance"],"featured":false,"content":"$5"},{"slug":"snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui","title":"Inside SnifLeaf's capture pipeline: from mitmproxy to SwiftUI over JSON lines","date":"2026-12-06T00:00:00.000Z","excerpt":"SnifLeaf doesn't write its own proxy. It runs mitmdump with a small Python addon, reads one JSON line per flow from stdout, and turns each line into a LogEntry. Here's how that path works, field by field.","tags":["SnifLeaf","macOS","SwiftUI","mitmproxy","Architecture"],"featured":false,"content":"$6"},{"slug":"snifleaf-architecture-design-decisions","title":"Inside SnifLeaf: the architecture and design decisions of a native macOS traffic inspector","date":"2026-12-06T00:00:00.000Z","excerpt":"How SnifLeaf is put together: four frameworks around a small domain, mitmproxy as a child process, GRDB for storage, and SQL that never contains text from the UI. The choices, the alternatives, and the trade-offs.","tags":["SnifLeaf","macOS","SwiftUI","Architecture","mitmproxy","SQLite"],"featured":false,"content":"$7"},{"slug":"tauri-rust-desktop-apps","title":"One desktop app on Mac and Windows: Tauri, Rust, and what I wouldn't do twice","date":"2026-08-21T00:00:00.000Z","excerpt":"One React UI, one Rust engine, two signed installers. Why we picked Tauri over SwiftUI or Electron, what I'd do differently, and the CI setup that ships to Mac and Windows.","tags":["Tauri","Rust","Desktop","Architecture","ONNX","GitHub Actions"],"featured":false,"content":"$8"},{"slug":"kafka-real-systems-event-log-consumer-groups-replay","title":"Kafka in real systems: the event log, consumer groups, and replay","date":"2026-07-02T00:00:00.000Z","excerpt":"Kafka isn't just a queue. It's a durable event log that lets many systems react, recover, and replay. A small TypeScript example, and what LinkedIn and Uber learned running it.","tags":["Kafka","EventStreaming","Architecture","TypeScript","Backend"],"featured":false,"content":"$9"},{"slug":"grpc-real-systems-contracts-deadlines-streaming","title":"gRPC in real systems: contracts, deadlines, and streaming","date":"2026-06-12T00:00:00.000Z","excerpt":"When one service needs a fast answer from another, gRPC is a strong fit. A small TypeScript example, the mistakes teams make early, and what Netflix and Uber learned at scale.","tags":["gRPC","Microservices","Architecture","TypeScript","Backend"],"featured":false,"content":"$a"},{"slug":"nextjs-vps-2gb-cicd-real-world-runbook","title":"Running Next.js on a 2GB VPS: what broke in our CI/CD","date":"2026-05-18T00:00:00.000Z","excerpt":"Two Next.js apps on one small Vultr server: GitHub Actions, nginx, a GHCR 403 we couldn't fix, a stray IPv6 record, and a CSS bug from sharing one domain.","tags":["Next.js","VPS","CI/CD","GitHub Actions","Docker","nginx","DevOps"],"featured":false,"content":"$b"},{"slug":"edge-ai-quantization-zero-copy-data-plane","title":"Quantized models and zero-copy buffers: the contracts that make edge AI ship","date":"2026-04-18T00:00:00.000Z","excerpt":"INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips.","tags":["EdgeAI","Quantization","Inference","Memory","SystemsArchitecture"],"featured":true,"content":"$c"},{"slug":"edge-ai-pipeline-dag-runtime-bottlenecks","title":"Edge video AI pipelines: queues, scheduling, and the real bottlenecks","date":"2026-03-24T00:00:00.000Z","excerpt":"How I structure video AI on embedded chips: pipeline stages, bounded queues, which hardware runs what, and why memory bandwidth and heat usually limit you before the NPU does.","tags":["EdgeAI","SystemsArchitecture","VideoAnalytics","RealTime","C++"],"featured":true,"content":"$d"},{"slug":"docker-blueprint-architecture-command-lab","title":"Docker basics: how it works and the commands I actually use","date":"2026-03-10T00:00:00.000Z","excerpt":"Containers vs virtual machines, the everyday Docker commands, networking, Compose, and a short checklist.","tags":["Docker","DevOps","Architecture"],"featured":false,"content":"$e"},{"slug":"ops-blueprint-universal-deployment-playbook","title":"A deployment playbook you can reuse across projects","date":"2025-12-16T00:00:00.000Z","excerpt":"How I ship web apps and APIs with Docker: repeatable builds, matching prod, handling secrets, rolling back, and what to do when something looks wrong.","tags":["DevOps","Deployment","Docker","Security","IncidentResponse"],"featured":false,"content":"$f"}],"basePath":"/systems","sectionTitle":"Systems","sidebarTitle":"All Articles","emptyLabel":"articles"}]}],["$L10","$L11"],"$L12"]}],"loading":null,"isPartial":false}
+10:["$","script","script-0",{"src":"/_next/static/chunks/a22b040cde76a1a9.js","async":true}]
+11:["$","script","script-1",{"src":"/_next/static/chunks/3c86dd9086b2f598.js","async":true}]
+12:["$","$L13",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]
+14:null
