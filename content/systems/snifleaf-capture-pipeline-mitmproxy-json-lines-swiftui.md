@@ -11,7 +11,9 @@ tags:
   - Architecture
 ---
 
-SnifLeaf is a native macOS HTTP and HTTPS inspector built with SwiftUI. It doesn't implement a proxy itself. It starts `mitmdump`, the command line version of mitmproxy, as a child process, and lets mitmproxy do the hard part of speaking HTTP and TLS.
+[SnifLeaf](https://github.com/hgq287/SnifLeaf) is a free and open-source macOS app that captures HTTP and HTTPS traffic with mitmproxy and shows it in a native SwiftUI window.
+
+SnifLeaf doesn't implement a proxy itself. It starts `mitmdump`, the command line version of mitmproxy, as a child process, and lets mitmproxy do the hard part of speaking HTTP and TLS.
 
 The interesting part is the boundary between the two. A Python addon inside mitmdump and a Swift app have to agree on a format, and they do it with the simplest thing that works: one JSON object per line on stdout.
 

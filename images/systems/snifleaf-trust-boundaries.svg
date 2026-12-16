@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="620" viewBox="0 0 1480 620" role="img" aria-label="SnifLeaf trust boundaries: client apps send traffic to mitmdump on 127.0.0.1 port 8080, mitmdump is a child process of the SnifLeaf app and talks to the internet, the app writes a plain SQLite log, and the mitmproxy CA key lives in the mitmproxy config folder">
+  <defs>
+    <style>
+      .bg { fill: #f5f7fb; }
+      .title { font: 700 28px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2937; }
+      .section { font: 600 18px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #4b5563; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .zone { fill: none; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 8 6; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; }
+      .capture { fill: #e0e7ff; stroke: #6366f1; stroke-width: 2; }
+      .store { fill: #dcfce7; stroke: #22c55e; stroke-width: 2; }
+      .warn { fill: #fff7ed; stroke: #fb923c; stroke-width: 2; }
+      .txt { font: 600 18px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2937; }
+      .small { font: 500 14px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #475569; }
+      .note { font: 500 14px Inter, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c2410c; }
+      .line { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#ah); }
+      .dash { stroke-dasharray: 6 6; }
+    </style>
+    <marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1480" height="620" rx="18" />
+  <text class="title" x="40" y="48">Trust boundaries and process ownership</text>
+
+  <rect class="zone" x="30" y="80" width="1130" height="440" rx="16" />
+  <text class="section" x="50" y="108">Your Mac, one user</text>
+
+  <rect class="box" x="60" y="140" width="220" height="100" rx="12" />
+  <text class="txt" x="85" y="182">Client apps</text>
+  <text class="small" x="85" y="208">browser, CLI, AI tools</text>
+
+  <rect class="panel" x="360" y="130" width="420" height="250" rx="14" />
+  <text class="section" x="380" y="158">SnifLeaf.app (sandbox entitlement on)</text>
+  <rect class="capture" x="380" y="175" width="380" height="70" rx="10" />
+  <text class="txt" x="395" y="205">MitmProcessManager</text>
+  <text class="small" x="395" y="230">starts, stops, reads stdout</text>
+  <rect class="box" x="380" y="290" width="380" height="70" rx="10" />
+  <text class="txt" x="395" y="320">mitmdump (child process)</text>
+  <text class="small" x="395" y="345">127.0.0.1:8080, no proxy auth</text>
+
+  <rect class="store" x="860" y="140" width="270" height="100" rx="12" />
+  <text class="txt" x="880" y="180">SQLite log</text>
+  <text class="small" x="880" y="205">headers and bodies</text>
+  <text class="small" x="880" y="225">not encrypted</text>
+
+  <rect class="warn" x="860" y="290" width="270" height="100" rx="12" />
+  <text class="txt" x="880" y="330">mitmproxy CA key</text>
+  <text class="small" x="880" y="355">~/.mitmproxy by default</text>
+  <text class="small" x="880" y="375">can sign trusted certs</text>
+
+  <rect class="box" x="60" y="410" width="220" height="80" rx="12" />
+  <text class="txt" x="85" y="445">Keychain</text>
+  <text class="small" x="85" y="470">trusts the CA, set by you</text>
+
+  <rect class="box" x="1220" y="280" width="220" height="100" rx="12" />
+  <text class="txt" x="1250" y="322">Internet</text>
+  <text class="small" x="1250" y="348">real servers</text>
+
+  <path class="line" d="M280 190 H320 V325 H375" />
+  <text class="small" x="290" y="270">proxy traffic</text>
+  <path class="line" d="M570 245 V285" />
+  <text class="small" x="580" y="272">start, SIGTERM</text>
+  <path class="line dash" d="M760 325 H800 V215 H765" />
+  <text class="small" x="805" y="270">stdout</text>
+  <path class="line" d="M760 200 H855" />
+  <text class="small" x="785" y="190">write</text>
+  <path class="line dash" d="M760 345 H855" />
+  <text class="small" x="785" y="372">reads key</text>
+  <path class="line" d="M570 360 V560 H1330 V385" />
+  <text class="small" x="1180" y="550">TLS to servers</text>
+
+  <path class="line dash" d="M280 450 H995 V395" />
+  <text class="small" x="700" y="440">trusts</text>
+
+  <text class="small" x="40" y="595">Dashed outline: the machine boundary. Solid lines carry traffic or commands. Dashed lines read or stream data.</text>
+</svg>
