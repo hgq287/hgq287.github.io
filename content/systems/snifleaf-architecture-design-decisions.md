@@ -10,6 +10,8 @@ tags:
   - Architecture
   - mitmproxy
   - Security
+series: snifleaf
+seriesOrder: 1
 ---
 
 [SnifLeaf](https://github.com/hgq287/SnifLeaf) is a free and open-source macOS app that captures HTTP and HTTPS traffic with mitmproxy and shows it in a native SwiftUI window.

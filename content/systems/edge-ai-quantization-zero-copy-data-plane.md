@@ -2,7 +2,6 @@
 slug: "edge-ai-quantization-zero-copy-data-plane"
 title: "Quantized models and zero-copy buffers: the contracts that make edge AI ship"
 date: "2026-04-18"
-featured: true
 excerpt: "INT8 and FP16 models, what each layer of the stack must agree on, who owns each buffer, and why zero-copy still needs explicit sync on edge chips."
 tags:
   - EdgeAI

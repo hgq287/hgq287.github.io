@@ -9,6 +9,7 @@ tags:
   - Architecture
   - TypeScript
   - Backend
+featured: true
 ---
 
 You usually reach for gRPC when one service needs an answer from another right now, not later.

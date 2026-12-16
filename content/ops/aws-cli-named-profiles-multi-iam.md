@@ -11,7 +11,6 @@ tags:
   - Credentials
   - ECR
   - DevOps
-featured: true
 ---
 
 It's normal to work with more than one AWS IAM user: a sandbox and a client account, a personal and a company account, or a read-only user and a deploy user. The AWS CLI handles this with **named profiles**. When a command runs against the wrong account, it's rarely anything mysterious in AWS. Usually it's the wrong profile, leftover environment variables, or the Console and the CLI looking at different accounts or regions.

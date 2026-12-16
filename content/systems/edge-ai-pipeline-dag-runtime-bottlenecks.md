@@ -2,7 +2,6 @@
 slug: "edge-ai-pipeline-dag-runtime-bottlenecks"
 title: "Edge video AI pipelines: queues, scheduling, and the real bottlenecks"
 date: "2026-03-24"
-featured: true
 excerpt: "How I structure video AI on embedded chips: pipeline stages, bounded queues, which hardware runs what, and why memory bandwidth and heat usually limit you before the NPU does."
 tags:
   - EdgeAI

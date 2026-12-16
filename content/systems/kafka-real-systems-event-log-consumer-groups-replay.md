@@ -9,6 +9,7 @@ tags:
   - Architecture
   - TypeScript
   - Backend
+featured: true
 ---
 
 Kafka is at its best when work can happen after a request, without making the user wait.

@@ -12,7 +12,6 @@ tags:
   - CloudFront
   - Cost optimization
   - Free Tier
-featured: true
 ---
 
 When people try to run something cheaply on AWS, they often think there are only two options: a Kubernetes cluster they don't need, or one server that keeps them up at night.
