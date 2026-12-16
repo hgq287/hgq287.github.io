@@ -1,7 +1,7 @@
 ---
 slug: "snifleaf-sqlite-storage-design-log-viewer"
 title: "Storage design for a SwiftUI log viewer: SQLite schema, indexes, and paging in SnifLeaf"
-date: "2026-12-12"
+date: "2026-12-10"
 excerpt: "A log viewer is an append-heavy table that the UI reads in a few fixed ways. Here's how I'd shape SnifLeaf's SQLite storage around those reads: small list rows, indexes that match the sorts, keyset paging, batched writes, and a plan for how data ages out."
 tags:
   - SnifLeaf

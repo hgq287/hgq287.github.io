@@ -1,7 +1,7 @@
 ---
 slug: "snifleaf-capture-pipeline-mitmproxy-json-lines-swiftui"
 title: "Inside SnifLeaf's capture pipeline: from mitmproxy to SwiftUI over JSON lines"
-date: "2026-12-06"
+date: "2026-12-08"
 excerpt: "SnifLeaf doesn't write its own proxy. It runs mitmdump with a small Python addon, reads one JSON line per flow from stdout, and turns each line into a LogEntry. Here's how that path works, field by field."
 tags:
   - SnifLeaf
